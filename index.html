@@ -23,7 +23,6 @@
 <link rel="apple-touch-icon" href="assets/brand/icon-512.png" />
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
-<link rel="preload" as="image" href="assets/reel-poster.jpg" />
 
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -148,15 +147,13 @@
   .ca{ display:grid; place-items:center; width:24px; height:24px; border-radius:50%; font:600 9.5px/1 var(--display); letter-spacing:.02em;
     color:var(--on-accent); background:var(--accent); }
 
-  /* ---------- ON SET: the studio reel behind the quiz, viewfinder corners and a camera HUD ---------- */
-  .stage{ position:fixed; inset:0; z-index:-2; transition:opacity .6s ease; }
-  .stage img, .stage video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .stage video{ opacity:0; transition:opacity 1s ease; }
-  .stage video.on{ opacity:1; }
+  /* ---------- ON SET: a plain dark set behind the quiz, viewfinder corners and a camera HUD ---------- */
+  .stage{ position:fixed; inset:0; z-index:-2; background:#0a0a0a; transition:opacity .6s ease; }
   .stage-shade{ position:absolute; inset:0;
-    background:radial-gradient(70% 60% at 25% 35%, rgba(10,10,10,.5), rgba(10,10,10,.7) 70%), linear-gradient(to bottom, rgba(10,10,10,.55), rgba(10,10,10,.82) 60%, #0a0a0a); }
-  .stage-dim{ position:absolute; inset:0; background:rgba(10,10,10,.5); opacity:0; transition:opacity .6s ease; }
-  body[data-s="quiz"] .stage-dim, body[data-s="gate"] .stage-dim{ opacity:1; }
+    background:radial-gradient(60% 50% at 20% 18%, rgba(255,255,255,.055), transparent 70%),
+               radial-gradient(50% 45% at 85% 80%, rgba(255,255,255,.035), transparent 70%); }
+  .stage-grain{ position:absolute; inset:0; opacity:.07; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .vf i{ position:fixed; z-index:45; width:22px; height:22px; border:0 solid rgba(246,242,234,.5); pointer-events:none; transition:opacity .5s ease; }
   .vf .tl{ top:72px; left:12px; border-top-width:2px; border-left-width:2px; }
   .vf .tr{ top:72px; right:12px; border-top-width:2px; border-right-width:2px; }
@@ -359,12 +356,10 @@
 </style>
 </head>
 <body data-s="intro">
-<!-- On set: the studio reel plays behind the intro and the questions -->
+<!-- On set: a plain dark set behind the intro and the questions -->
 <div class="stage" aria-hidden="true">
-  <img src="assets/reel-poster.jpg" alt="" />
-  <video id="stageVid" muted loop playsinline preload="none"></video>
   <div class="stage-shade"></div>
-  <div class="stage-dim"></div>
+  <div class="stage-grain"></div>
 </div>
 <div class="vf" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
 <div class="hud" aria-hidden="true"><span class="rec"><b></b><span id="hudRec">STANDBY</span></span><span id="hudTake">CREATOR ARCHETYPE</span><span id="hudTc">00:00:00:00</span></div>
@@ -1035,28 +1030,12 @@
     const el = document.getElementById(id);
     el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter');
     window.scrollTo(0, 0);
-    stageVideo(id !== 's-result');
     hud(id);
     const f = el.querySelector('[data-focus]');
     if (f && id !== 's-intro') f.focus({ preventScroll: true });
   }
 
-  /* ---------- On set: background reel, HUD and timecode ---------- */
-  const stageVid = $('#stageVid');
-  const lowData = (navigator.connection && navigator.connection.saveData) || reduce;
-  let stageWanted = true;
-  function stageVideo(on) {
-    stageWanted = on;
-    if (!stageVid.src) return;
-    if (on) stageVid.play().catch(() => {}); else stageVid.pause();
-  }
-  window.addEventListener('load', () => {
-    if (lowData) return;
-    stageVid.src = 'assets/reel-bg.mp4';
-    stageVid.addEventListener('playing', () => stageVid.classList.add('on'), { once: true });
-    if (stageWanted) stageVid.play().catch(() => {});
-  });
-
+  /* ---------- On set: HUD and timecode ---------- */
   const hudRec = $('#hudRec'), hudTake = $('#hudTake'), hudTc = $('#hudTc');
   let frames = 0, rolling = false;
   function hud(id) {
