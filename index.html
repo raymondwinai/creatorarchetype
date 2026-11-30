@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Which creator are you? | Creator Archetype</title>
-<meta name="description" content="Eight quick questions. Find your creator archetype, the famous creators you're most like, and the content formats that suit you. Free, about 2 minutes." />
+<meta name="description" content="Twelve quick questions. Find your creator archetype, the famous creators you're most like, and the content formats that suit you. Free, about 3 minutes." />
 <link rel="canonical" href="https://creatorarchetype.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://creatorarchetype.com/" />
 <meta property="og:site_name" content="Creator Archetype" />
 <meta property="og:title" content="There are 8 kinds of creator. Which one are you?" />
-<meta property="og:description" content="Find your creator archetype, the famous creators you're most like, and the content that suits you. Free, about 2 minutes." />
+<meta property="og:description" content="Find your creator archetype, the famous creators you're most like, and the content that suits you. Free, about 3 minutes." />
 <meta property="og:image" content="https://creatorarchetype.com/assets/og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -198,7 +198,7 @@
   .glyph svg{ width:46%; height:46%; }
 
   /* ---------- QUESTIONS ---------- */
-  .takes{ display:grid; grid-template-columns:repeat(8,1fr); gap:4px; }
+  .takes{ display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; }
   .takes i{ display:block; height:3px; border-radius:3px; background:rgba(255,255,255,.16); overflow:hidden; }
   .takes b{ display:block; height:100%; background:var(--grad); transform-origin:left center; transform:scaleX(0); transition:transform .55s var(--ease); }
   .takes i.done b{ transform:scaleX(1); }
@@ -383,12 +383,12 @@
 <section id="s-intro" class="screen">
   <div class="wrap pt-16 md:pt-24 pb-16 md:pb-24">
     <div class="max-w-[760px]">
-      <div class="chip-glass enter"><span class="dotb" aria-hidden="true"></span>Creator Archetype quiz · 2 minutes</div>
+      <div class="chip-glass enter"><span class="dotb" aria-hidden="true"></span>Creator Archetype quiz · 3 minutes</div>
       <h1 class="t-hero mt-6 enter d1" tabindex="-1" data-focus><span class="soft">There are 8 kinds of creator.</span><br />Most people copy <span class="hl">the wrong one.</span></h1>
-      <p class="lead mt-5 max-w-[560px] enter d2">Eight quick questions. Find your creator type, the famous creators you're most like, and the content that suits you, so you stop forcing someone else's style.</p>
+      <p class="lead mt-5 max-w-[560px] enter d2">Twelve quick questions. Find your creator type, the famous creators you're most like, and the content that suits you, so you stop forcing someone else's style.</p>
       <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 enter d3">
         <button type="button" class="btn btn-primary" id="startBtn">Start the quiz <span aria-hidden="true">→</span></button>
-        <span class="hint">Free · 8 questions · about 2 minutes</span>
+        <span class="hint">Free · 12 questions · about 3 minutes</span>
       </div>
       <ul class="learn mt-10 max-w-[520px] enter d4" aria-label="What you'll find out">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your creator archetype, your character and your stats</span></li>
@@ -410,7 +410,7 @@
 <section id="s-quiz" class="screen" hidden>
   <div class="wrap max-w-[760px] pt-16 md:pt-20 pb-20">
     <div class="takes" id="takes" aria-hidden="true"></div>
-    <div class="mt-3"><span class="eyebrow" id="qPart">Part 1 · How you create</span><span class="sr-only" id="qCount" aria-live="polite">Question 1 of 8</span></div>
+    <div class="mt-3"><span class="eyebrow" id="qPart">Part 1 · You</span><span class="sr-only" id="qCount" aria-live="polite">Question 1 of 12</span></div>
     <div id="qSlide" class="mt-8 md:mt-12">
       <h2 class="qtext" id="qText" tabindex="-1" data-focus></h2>
       <div class="opts mt-7 md:mt-9" id="qOpts" role="group" aria-labelledby="qText"></div>
@@ -845,46 +845,72 @@
     }
   };
 
-  // m = mode vote, e/p = energy points, stage / need = what you need
+  // Everyday situations, not content habits, so the answers don't give away the type.
+  // m = mode vote (tie = order used to break a tie), e/p = energy points (etie breaks an energy tie),
+  // stage / need = the business questions. Answer order is mixed on purpose.
   const Q = [
-    { part: 1, q: 'When you\'ve got an idea to share, what do you do first?', o: [
-      ['Talk it through with someone, straight away.', { m: 'talk' }],
-      ['Write it down and work out what I really think.', { m: 'write' }],
-      ['Picture how it should look.', { m: 'show' }],
-      ['Break it into steps so people get it.', { m: 'teach' }] ] },
-    { part: 1, q: 'How do you come across when you\'re excited about something?', o: [
-      ['Big and animated. My voice and hands go up.', { e: 'spark', p: 2 }],
-      ['Quick and playful. I talk fast and joke around.', { e: 'spark', p: 1 }],
-      ['Warm and steady. I lean in and slow down.', { e: 'steady', p: 1 }],
-      ['Calm and precise. I choose every word.', { e: 'steady', p: 2 }] ] },
-    { part: 1, q: 'What do people usually come to you for?', o: [
-      ['“You\'re so easy to talk to.”', { m: 'talk' }],
-      ['“You said exactly what I was thinking.”', { m: 'write' }],
-      ['“How do you make everything look so good?”', { m: 'show' }],
-      ['“Now I finally get it.”', { m: 'teach' }] ] },
-    { part: 1, q: 'What usually stops you posting?', o: [
-      ['I have ideas, but I\'m not consistent.', { m: 'talk' }],
-      ['I overthink the words and never hit post.', { m: 'write' }],
-      ['I wait until it looks perfect.', { m: 'show' }],
-      ['I worry it\'ll come across too dry.', { m: 'teach' }] ] },
-    { part: 1, q: 'Which compliment would mean more to you?', o: [
-      ['“You light up every room.”', { e: 'spark', p: 1 }],
-      ['“You make people feel at ease.”', { e: 'steady', p: 1 }] ] },
-    { part: 1, q: 'Which would you rather make this week?', o: [
-      ['A video of me talking to camera.', { m: 'talk' }],
-      ['A short video of text over clips, or a carousel.', { m: 'write' }],
-      ['A beautifully shot short film.', { m: 'show' }],
-      ['A step-by-step explainer.', { m: 'teach' }] ] },
-    { part: 2, q: 'Where\'s your business right now?', o: [
-      ['Established. It brings in clients steadily.', { stage: 'est' }],
-      ['Growing. I have clients and want more people to know me.', { stage: 'grow' }],
-      ['Just starting out, or still shaping my offer.', { stage: 'start' }] ] },
-    { part: 2, q: 'What would help you most right now?', o: [
-      ['A team to plan, film, edit and post for me. I\'ll just show up.', { need: 'dfy' }],
-      ['Someone to show me what to post and how, so I can do it myself.', { need: 'coach' }],
-      ['A proper studio and crew when I\'ve got something to record.', { need: 'studio' }],
-      ['Honestly, I\'m not sure yet.', { need: 'unsure' }] ] }
+    { part: 1, tie: 3, q: 'A friend asks about the best trip you\'ve ever taken. What happens next?', o: [
+      ['They get the full story, with impressions of everyone I met.', { m: 'talk' }],
+      ['I send them my photos and a few videos.', { m: 'show' }],
+      ['I send them my itinerary so they can do it too.', { m: 'teach' }],
+      ['I send a long message later, once I\'ve thought about it.', { m: 'write' }] ] },
+    { part: 1, q: 'You walk into a party where you know nobody. You…', o: [
+      ['Find one person and have a proper chat.', { e: 'steady', p: 1 }],
+      ['Introduce yourself to the biggest group in the room.', { e: 'spark', p: 2 }],
+      ['Hang back by the food and let people come to you.', { e: 'steady', p: 2 }],
+      ['Find the host, crack a joke, see where the night goes.', { e: 'spark', p: 1 }] ] },
+    { part: 1, tie: 1, q: 'What do friends usually message you about?', o: [
+      ['Where to go, what to wear, how to make it look good.', { m: 'show' }],
+      ['Something on their mind they want to talk through.', { m: 'talk' }],
+      ['How to actually do the thing: forms, apps, plans.', { m: 'teach' }],
+      ['Help wording a tricky message.', { m: 'write' }] ] },
+    { part: 1, tie: 4, q: 'You\'re presenting to 50 people tomorrow. What\'s your secret weapon?', o: [
+      ['Slides that look incredible.', { m: 'show' }],
+      ['A clear framework they can take away.', { m: 'teach' }],
+      ['Nothing written down. I\'m better off the cuff.', { m: 'talk' }],
+      ['A script I\'ve rewritten five times.', { m: 'write' }] ] },
+    { part: 1, q: 'Your friends would say your stories are…', o: [
+      ['Calm and precise. Not a word wasted.', { e: 'steady', p: 2 }],
+      ['Funny, and the punchline always lands.', { e: 'spark', p: 1 }],
+      ['Warm, with the little details that matter.', { e: 'steady', p: 1 }],
+      ['Loud, fast and slightly exaggerated.', { e: 'spark', p: 2 }] ] },
+    { part: 1, tie: 5, q: 'Your flight\'s delayed three hours. How do you pass the time?', o: [
+      ['Notes app open: ideas, lists, half-finished thoughts.', { m: 'write' }],
+      ['Chatting to whoever\'s sitting next to me.', { m: 'talk' }],
+      ['Working out how the airline could run this better.', { m: 'teach' }],
+      ['Taking photos of the light, the people, the planes.', { m: 'show' }] ] },
+    { part: 1, etie: true, q: 'Something goes wrong in a meeting. You…', o: [
+      ['Jump in and rally everyone.', { e: 'spark', p: 2 }],
+      ['Quietly fix it afterwards.', { e: 'steady', p: 2 }],
+      ['Crack a joke to break the tension.', { e: 'spark', p: 1 }],
+      ['Stay calm and steady the room.', { e: 'steady', p: 1 }] ] },
+    { part: 1, tie: 6, q: 'Someone\'s wrong on the internet. What do you do?', o: [
+      ['Look up the facts and explain, politely.', { m: 'teach' }],
+      ['Make a meme about it.', { m: 'show' }],
+      ['Draft the perfect reply… then maybe delete it.', { m: 'write' }],
+      ['Rant about it to whoever\'s nearby.', { m: 'talk' }] ] },
+    { part: 1, q: 'Pick a weekend.', o: [
+      ['A festival: crowds, music, something new.', { e: 'spark', p: 1 }],
+      ['A long lunch with a few good people.', { e: 'steady', p: 1 }] ] },
+    { part: 1, tie: 2, q: 'Back in school, what came easiest?', o: [
+      ['Art, design, anything visual.', { m: 'show' }],
+      ['Debates and speaking up in class.', { m: 'talk' }],
+      ['Essays and creative writing.', { m: 'write' }],
+      ['Helping friends get the homework.', { m: 'teach' }] ] },
+    { part: 2, q: 'Be honest: how\'s business at the moment?', o: [
+      ['Busy. Referrals keep me booked.', { stage: 'est' }],
+      ['Good, but I want more people to know about me.', { stage: 'grow' }],
+      ['Early days. I\'m still getting started.', { stage: 'start' }] ] },
+    { part: 2, q: 'How do you feel about making content yourself?', o: [
+      ['I\'d rather someone else handled it. I\'ll just turn up.', { need: 'dfy' }],
+      ['I want to learn to do it well myself.', { need: 'coach' }],
+      ['I can do it. I just need a proper studio and crew.', { need: 'studio' }],
+      ['Not sure yet.', { need: 'unsure' }] ] }
   ];
+  const tagged = key => Q.map((q, i) => (key in q.o[0][1] ? i : -1)).filter(i => i >= 0);
+  const MODE_QS = tagged('m'), ENERGY_QS = tagged('e');
+  const TIE_QS = MODE_QS.slice().sort((a, b) => Q[a].tie - Q[b].tie);
+  const ENERGY_TIE_Q = Q.findIndex(q => q.etie), STAGE_Q = tagged('stage')[0], NEED_Q = tagged('need')[0];
 
   /* ---------- Lead Tracker (same endpoint and guard as winmediastudios.com; the script itself is not changed) ---------- */
   const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxHT6z8J7NA90MC_ejnlDq-Mvu7YkEK-Ag5TX404xtifSW_Eq1_YdyP6yMFcmPuJihIsA/exec';
@@ -939,20 +965,21 @@
   /* ---------- Scoring ---------- */
   function compute() {
     const votes = { talk: 0, write: 0, show: 0, teach: 0 };
-    [0, 2, 3, 5].forEach(i => { votes[pick(i).m]++; });
-    // Tie-break: the mode picked in Q3, then Q6, then Q1, then Q4.
-    const prio = [2, 5, 0, 3].map(i => pick(i).m);
+    MODE_QS.forEach(i => { votes[pick(i).m]++; });
+    // Tie-break: the mode picked in the questions tagged tie 1, 2, 3…
+    const prio = TIE_QS.map(i => pick(i).m);
     const rankOf = m => { const x = prio.indexOf(m); return x === -1 ? 9 + MODE_ORDER.indexOf(m) : x; };
     const ranked = MODE_ORDER.slice().sort((a, b) => (votes[b] - votes[a]) || (rankOf(a) - rankOf(b)));
     const mode = ranked[0];
-    const side = votes[ranked[1]] > 0 ? ranked[1] : null;
+    // A side needs at least two answers, so one stray answer doesn't count.
+    const side = votes[ranked[1]] >= 2 ? ranked[1] : null;
 
     let spark = 0, steady = 0;
-    [1, 4].forEach(i => { const o = pick(i); if (o.e === 'spark') spark += o.p; else steady += o.p; });
-    const energy = spark > steady ? 'spark' : steady > spark ? 'steady' : pick(4).e;
+    ENERGY_QS.forEach(i => { const o = pick(i); if (o.e === 'spark') spark += o.p; else steady += o.p; });
+    const energy = spark > steady ? 'spark' : steady > spark ? 'steady' : pick(ENERGY_TIE_Q).e;
 
     const key = mode + '_' + energy;
-    const stage = pick(6).stage, need = pick(7).need;
+    const stage = pick(STAGE_Q).stage, need = pick(NEED_Q).need;
     let offer, heldBack = false;
     if (need === 'studio') offer = 'studio';
     else if (need === 'coach') offer = 'coach';
@@ -1063,7 +1090,7 @@
   function renderQ(dir) {
     const q = Q[state.i];
     takes.forEach((t, n) => t.classList.toggle('done', n <= state.i));
-    $('#qPart').textContent = q.part === 1 ? 'Part 1 · How you create' : 'Part 2 · What you need';
+    $('#qPart').textContent = q.part === 1 ? 'Part 1 · You' : 'Part 2 · Your business';
     $('#qCount').textContent = 'Question ' + (state.i + 1) + ' of ' + Q.length;
     hudTake.textContent = 'TAKE ' + String(state.i + 1).padStart(2, '0') + '/' + String(Q.length).padStart(2, '0');
     qText.textContent = q.q;
@@ -1214,7 +1241,7 @@
       '<div class="split"><span class="' + (dom === 'spark' ? 'on' : '') + '">Spark ' + sp + '%</span><span class="' + (dom === 'steady' ? 'on' : '') + '">' + st + '% Steady</span></div>' +
       '<span class="sbar"><i class="' + (dom === 'steady' ? 'r' : '') + '" style="--w:' + ((dom === 'steady' ? st : sp) / 100) + '"></i></span></div>';
     const rows = MODE_ORDER.map(m => {
-      const pct = Math.round(100 * r.votes[m] / 4);
+      const pct = Math.round(100 * r.votes[m] / MODE_QS.length);
       const cls = m === r.mode ? ' top' : m === r.side ? ' side' : '';
       return '<div class="mrow' + cls + '"><span>' + MODES[m].label + '</span><span class="mbar"><i style="--w:' + (pct / 100) + '"></i></span><span class="pc">' + pct + '%</span></div>';
     }).join('');
@@ -1283,7 +1310,7 @@
     $('#rAsk').textContent = a.ask;
     $('#rSideText').textContent = r.side
       ? 'Your ' + MODES[r.side].side + ' side: ' + SIDES[r.side].text
-      : 'All your answers pointed the same way. Go all in on your top formats before adding anything else.';
+      : 'Your answers pointed clearly one way. Go all in on your top formats before adding anything else.';
 
     const o = OFFERS[r.offer];
     $('#oKicker').textContent = o.kicker;
@@ -1393,7 +1420,7 @@
     bar(ctx, P, y + 22, W - 2 * P, 18, (r.energy === 'steady' ? st : sp) / 100, r.energy === 'steady', bronze);
     y += 100;
     MODE_ORDER.forEach(m => {
-      const pct = Math.round(100 * r.votes[m] / 4);
+      const pct = Math.round(100 * r.votes[m] / MODE_QS.length);
       ctx.font = (m === r.mode ? '700' : '500') + ' 30px ' + SANS; ctx.fillStyle = m === r.mode ? '#f6f2ea' : '#aaa397';
       ctx.fillText(MODES[m].label, P, y + 14);
       bar(ctx, P + 150, y - 6, W - 2 * P - 150 - 110, 16, pct / 100, false, m === r.mode ? bronze : m === r.side ? 'rgba(224,145,58,.6)' : 'rgba(246,242,234,.35)');
