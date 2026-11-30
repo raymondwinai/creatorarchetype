@@ -467,6 +467,29 @@
   .dlist b{ flex:none; min-width:58px; font:600 11px/1.9 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); }
 
   /* ---------- RESULT: Core Studio early list ---------- */
+  /* You in a sentence */
+  .you-line p{ margin-top:8px; font:400 clamp(20px, 2.3vw, 24px)/1.45 var(--display); letter-spacing:-.015em; color:var(--mute); text-wrap:pretty; }
+  .you-line b{ font-weight:600; color:var(--ink); }
+  /* Try this */
+  .try-list{ display:grid; gap:0; counter-reset:t; }
+  .try-list li{ display:grid; grid-template-columns:34px 1fr; gap:12px; padding:14px 0; border-top:1px solid var(--hair); list-style:none; }
+  .try-list li::before{ counter-increment:t; content:counter(t); display:grid; place-items:center; width:30px; height:30px; border-radius:50%;
+    background:var(--accent-soft); color:var(--accent-ink); font:600 13px/1 var(--mono); }
+  .try-list b{ display:block; font:500 17px/1.3 var(--display); color:var(--ink); }
+  .try-list span{ display:block; margin-top:3px; font-size:15px; line-height:1.55; color:var(--mute); }
+  @media (min-width:900px){ .try-list{ grid-template-columns:repeat(3,1fr); gap:0 24px; } .try-list li{ grid-template-columns:1fr; gap:10px; } }
+  /* 30-day roadmap */
+  .rm{ display:grid; gap:12px; list-style:none; }
+  @media (min-width:768px){ .rm{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  @media (min-width:1100px){ .rm{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
+  .rm-w{ padding:20px 20px 22px; border-radius:var(--r); background:var(--card); border:1px solid var(--hair); box-shadow:var(--lift-1); }
+  .rm-w .wk{ display:flex; justify-content:space-between; gap:8px; font:600 10.5px/1.2 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); }
+  .rm-w .wk span{ color:var(--dim); }
+  .rm-w h3{ margin-top:10px; font:500 20px/1.2 var(--display); letter-spacing:-.015em; }
+  .rm-w ul{ margin-top:12px; display:grid; gap:9px; list-style:none; }
+  .rm-w li{ position:relative; padding-left:16px; font-size:14.5px; line-height:1.55; color:var(--mute); }
+  .rm-w li::before{ content:""; position:absolute; left:0; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+  .rm-w li b{ color:var(--ink); font-weight:600; }
   .core-strip{ display:flex; flex-direction:column; gap:14px; padding:18px 22px; border-radius:var(--r); border:1px dashed rgba(224,145,58,.4); background:rgba(224,145,58,.05); }
   @media (min-width:768px){ .core-strip{ flex-direction:row; align-items:center; justify-content:space-between; } }
   .join-btn.joined{ pointer-events:none; background:var(--accent-soft); color:var(--accent-ink); border-color:rgba(224,145,58,.45); box-shadow:none; }
@@ -664,7 +687,7 @@
           <span class="chip"><small>Element</small><span id="rEnergy">Water</span></span>
         </div>
         <p class="t-large mt-5" id="rHead"></p>
-        <p class="lead mt-4 max-w-[60ch]" id="rAbout"></p>
+        <div class="you-line mt-5"><div class="eyebrow">You in a sentence</div><p id="rSentence"></p></div>
 
         <div class="card card-pad mt-8 stats" id="stats">
           <div class="flex items-baseline justify-between gap-4"><div class="eyebrow">Your stats</div><span class="hint">From your answers</span></div>
@@ -702,6 +725,13 @@
         <p class="body mt-2" id="rDont"></p>
         <p class="hint mt-3" id="rDontLike"></p>
       </div>
+    </div>
+
+    <!-- Try this: three things to do this week -->
+    <div class="card glow card-pad md:!p-10 mt-4 try-card">
+      <div class="eyebrow">Try this</div>
+      <h3 class="t-card mt-2">Three things to do this week</h3>
+      <ol class="try-list mt-5" id="rTry"></ol>
     </div>
 
     <!-- Your sub-type: your superpower + your strength -->
@@ -747,34 +777,42 @@
     </div>
 
     <!-- The recommendation -->
+    <!-- Your 30-day roadmap -->
+    <section class="mt-16 md:mt-20" id="roadmap" aria-labelledby="rmTitle">
+      <div class="eyebrow">Your 30-day roadmap</div>
+      <h2 class="t-large mt-2" id="rmTitle">30 days to post like you</h2>
+      <p class="lead mt-3 max-w-[60ch]">One focus a week. Small, rough and posted beats big and saved.</p>
+      <ol class="rm mt-7" id="rmWeeks"></ol>
+    </section>
+
+    <!-- Your next step: the 30-day camera challenge, with Core Studio as the second option -->
     <div class="mt-16 md:mt-20" id="rec">
       <div class="eyebrow">Your next step</div>
       <div class="card glow float card-pad md:!p-10 mt-4 grid lg:grid-cols-12 gap-8 lg:gap-10">
         <div class="lg:col-span-7">
-          <span class="pill pill-accent" id="oKicker">Core Studio</span>
-          <h2 class="t-large mt-4" id="oTitle"></h2>
-          <p class="body mt-4 !text-[16px]" id="oGet"></p>
+          <span class="pill pill-accent">30-Day Camera Confidence Challenge</span>
+          <h2 class="t-large mt-4">Do your 30 days with us.</h2>
+          <p class="body mt-4 !text-[16px]">One post a day for 30 days, with a prompt every morning, an optional live call and a small group doing exactly the same thing. You stop freezing on camera, and you finish with 30 posts and a format that's yours.</p>
           <div class="start-box mt-6">
-            <div class="eyebrow !text-[11.5px]">Where we'd start</div>
+            <div class="eyebrow !text-[11.5px]">Your day 1</div>
             <p class="mt-1.5 text-[15.5px] leading-[1.6]" id="oStart"></p>
           </div>
           <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a class="btn btn-primary" id="oMain" href="#"><span id="oMainLabel">Book a call</span> <span aria-hidden="true">→</span></a>
-            <button type="button" class="btn btn-primary join-btn" id="oJoin" hidden>Join the early list <span aria-hidden="true">→</span></button>
-            <a class="lnk text-[15px] font-semibold" id="oSmall" href="#"></a>
+            <button type="button" class="btn btn-primary join-btn" id="chJoin">Join the waitlist <span aria-hidden="true">→</span></button>
           </div>
-          <p class="hint mt-3" id="oJoinNote" aria-live="polite"></p>
+          <p class="hint mt-3" id="chNote" aria-live="polite"></p>
         </div>
         <div class="lg:col-span-5">
-          <h3 class="t-card">Why we picked this for you</h3>
+          <h3 class="t-card">Why it fits you</h3>
           <ul class="why mt-3" id="oWhy"></ul>
         </div>
       </div>
-      <!-- Everyone else can still get on the Core Studio list -->
-      <div class="core-strip mt-4" id="coreStrip" hidden>
-        <p class="body"><b class="text-[var(--ink)] font-semibold">Want to make it yourself later?</b> Core Studio is the app we're building that starts from your type. It isn't open yet.</p>
+      <!-- Or make it yourself: Core Studio early list -->
+      <div class="core-strip mt-4" id="coreStrip">
+        <p class="body"><b class="text-[var(--ink)] font-semibold">Or make it yourself, with the right tools.</b> Core Studio is the app we're building to plan, script, film and edit your content, starting from your type. It isn't open yet.</p>
         <button type="button" class="btn btn-ghost join-btn flex-none" id="stripJoin">Join the early list</button>
       </div>
+      <p class="hint mt-3" id="coreNote" aria-live="polite"></p>
     </div>
 
     <!-- All 8 -->
@@ -805,8 +843,6 @@
   <div class="wrap py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 hint">
     <span>© <span id="year">2026</span> creatorarchetype.com · Powered by <a href="https://winmediastudios.com/" class="nav-link !text-[13px] !text-[var(--mute)]">Win Media Studios</a></span>
     <span class="flex flex-wrap gap-x-5 gap-y-1">
-      <a href="https://winmediastudios.com/#services" class="nav-link !text-[13px]">Done for you</a>
-      <a href="https://winmediastudios.com/studio.html" class="nav-link !text-[13px]">Studio hire</a>
       <a href="https://wa.me/6582644989" target="_blank" rel="noopener" class="nav-link !text-[13px]">WhatsApp +65 8264 4989</a>
     </span>
   </div>
@@ -1119,28 +1155,8 @@
   const WMS = 'https://winmediastudios.com/';
   // Each offer is one result: an entry here and a rule in compute(). Core Studio isn't open yet, so its button
   // adds the person to the early list (a second Lead Tracker row) instead of linking out.
-  const OFFERS = {
-    core: {
-      short: 'Core Studio', kicker: 'Core Studio · early access',
-      title: 'Make your own content, in an app that starts from your type.',
-      get: 'Core Studio is the app we\'re building for creators who want to do it themselves: plan, script, film, edit and review your content in one place, starting from this result. It isn\'t open yet. Join the early list and you\'ll be among the first in, with your result already set up.',
-      join: true
-    },
-    dfy: {
-      short: 'Done for you', kicker: 'Done for you',
-      title: 'Hand us your content.',
-      get: 'We work out your message, film you once or twice a month, then edit, post and put ads behind what works. The only thing on your plate is showing up.',
-      main: ['Book a discovery call', WMS + '#call-done-for-you'],
-      small: ['See client results →', WMS + '#results']
-    },
-    studio: {
-      short: 'Studio hire', kicker: 'Studio hire',
-      title: 'Book the studio. Our crew runs the rest.',
-      get: 'Three lit sets in Kallang, with cameras and sound run by our crew. $250 for the 1st hour, then $220/hr after. Studio time covers filming and raw footage; editing is priced separately.',
-      main: ['See times and book', WMS + 'studio.html#book'],
-      small: ['See the studio →', WMS + 'studio.html']
-    }
-  };
+  // The 30-day camera challenge. Set the page link here once it's live; until then the button adds them to the waitlist.
+  const CHALLENGE = { name: '30-Day Camera Confidence Challenge', url: '' };
 
   // Plain, everyday questions (several adapted from the first Creator Archetype quiz), so people who
   // don't post yet can still answer. Answers are shuffled for each person, so A isn't always the same type.
@@ -1302,12 +1318,8 @@
     const key = mode + '_' + energy;
     const stage = pick(STAGE_Q).stage, need = pick(NEED_Q).need;
     const cam = pick(CAM_Q).cam, imp = pick(IMP_Q).imp;
-    // Make it yourself leads to the Core Studio early list; done for you and the studio are for help right now.
-    let offer, heldBack = false;
-    if (need === 'studio') offer = 'studio';
-    else if (need === 'diy') offer = 'core';
-    else if (need === 'dfy') { if (stage === 'start') { offer = 'core'; heldBack = true; } else offer = 'dfy'; }
-    else offer = (stage === 'est') ? 'dfy' : 'core';
+    // Everyone's next step is the same pair: the 30-day camera challenge, with Core Studio as the second option.
+    const offer = 'challenge';
 
     // Zones, top to bottom: superpower (top), strength (needs 2+ answers), room to grow, hand it off (the lowest).
     const low = Math.min.apply(null, MODE_ORDER.map(m => votes[m]));
@@ -1324,39 +1336,64 @@
     raw.forEach(([m, v]) => { pct[m] = Math.floor(v); left -= pct[m]; });
     raw.slice().sort((a, b) => (b[1] % 1) - (a[1] % 1)).slice(0, left).forEach(([m]) => { pct[m]++; });
 
-    return { key, a: ARCH[key], mode, side, energy, stage, need, cam, imp, offer, heldBack, votes, pct, spark, steady, ranked, zone, handOff };
+    return { key, a: ARCH[key], mode, side, energy, stage, need, cam, imp, offer, votes, pct, spark, steady, ranked, zone, handOff };
   }
 
+  // Why the challenge fits: their camera answer, their inner voice, and their roadmap.
   function reasons(r) {
-    const out = [];
-    const stageLine = { est: 'Your business or brand is already doing well, and you want to be the face of it.', grow: 'You\'re up and running and want more people to know your name.' };
-    if (r.offer === 'dfy') {
-      if (stageLine[r.stage]) out.push(stageLine[r.stage]);
-      out.push(r.need === 'dfy'
-        ? 'You\'d rather hand it to a team and just show up.'
-        : 'You\'re not sure yet. With an established business, a team running it for you is the simplest way to start.');
-      out.push('Your content gets built around how you naturally come across, as ' + r.a.name + '.');
-    } else if (r.offer === 'core') {
-      if (r.heldBack) out.push('A team works best once your offer is set. Until then, build the habit yourself.');
-      if (r.need === 'diy') out.push('You want to make your own content, with the right tools.');
-      if (r.need === 'unsure') out.push('You\'re not sure yet, so start free: your result is already the first page of your Core.');
-      if (r.stage === 'grow') out.push(stageLine.grow);
-      else if (r.stage === 'start') out.push('You\'re just starting out, a good time to build your own system.');
-      else if (r.stage === 'est') out.push(stageLine.est);
-      out.push('Core Studio starts from your type, so what it suggests fits ' + aName(r.key) + '.');
-    } else {
-      out.push('You want a proper studio and crew when you\'ve got something to record.');
-      out.push(r.mode === 'talk'
-        ? 'As ' + r.a.name + ', sit-down conversations and podcasts suit you.'
-        : 'Our crew runs the cameras and sound, so you can focus on what you\'re saying.');
-      if (stageLine[r.stage]) out.push(stageLine[r.stage]);
-    }
-    return out.slice(0, 3);
+    const cam = {
+      love: 'You already enjoy the camera. Thirty days turns that into a habit people can count on.',
+      warm: 'You warm up after a minute. A month of daily reps makes that minute disappear.',
+      voice: 'You\'d rather talk over footage. The challenge lets you start there and build up.',
+      avoid: 'You\'d rather not be on camera. The first days are tiny on purpose, so it never feels like a leap.'
+    };
+    return [cam[r.cam],
+      'When the voice says "' + IMP[r.imp][0].replace(/[.?]$/, '') + '", you\'ll have a group posting right alongside you.',
+      'Your roadmap is built for ' + aName(r.key) + ', so every week has a job that fits you.'];
   }
 
   const listJoin = arr => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
   const shortName = key => ARCH[key].name.replace(/^The /, '');
   const aName = key => (/^[AEIOU]/.test(shortName(key)) ? 'an ' : 'a ') + shortName(key);
+  // You in a sentence: who they are in one line, with the key phrases in bold (**like this**).
+  const SENTENCE = {
+    talk_spark: 'You are built to **light up a room and a camera**, to think out loud, to **turn small moments into a show**, and to **win people over with energy, not polish**.',
+    talk_steady: 'You are built to **make one person feel heard**, to ask the question nobody asks, to **go deep instead of loud**, and to **earn trust one honest story at a time**.',
+    write_spark: 'You are built to **say what everyone\'s thinking, first**, to take a clear side, to **turn strong opinions into sharp words**, and to **start the conversation others join**.',
+    write_steady: 'You are built to **put into words what people only feel**, to notice the small truths, to **write the line people save**, and to **let one good idea do the work of ten**.',
+    show_spark: 'You are built to **think in shots**, to **show before you tell**, to move fast when an idea is real, and to **make things people can\'t scroll past**.',
+    show_steady: 'You are built to **notice light, colour and detail**, to give your feed **a mood people know at a glance**, to say more with less, and to **build trust with calm, beautiful work**.',
+    teach_spark: 'You are built to **make people want to act now**, to turn what you know into energy, to **push people past their excuses**, and to **lead from the front**.',
+    teach_steady: 'You are built to **make the confusing parts clear**, to break big ideas into steps, to **teach so well people save it**, and to **become the go-to person in your field**.'
+  };
+  const boldMarks = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  // Try this: three things to do this week, aimed at each type's blind spot.
+  const TRY = {
+    talk_spark: [['Say the point first.', 'Open with what you do or what they\'ll get, then bring the energy.'],
+      ['One take, like you\'re live.', 'Don\'t re-film the fun out of it. Energy beats polish.'],
+      ['Pick one thing to be known for.', 'Come back to the same topic every week, so the laughs lead somewhere.']],
+    talk_steady: [['Say what you do, out loud.', 'Once in every video, say plainly who you help and how to start with you.'],
+      ['Talk to one person.', 'Picture one real person behind the lens and talk to them.'],
+      ['Turn a chat into content.', 'Record one real conversation this week and post the best two minutes.']],
+    write_spark: [['Back every take with proof.', 'One example, number or story per opinion. Edge plus proof builds trust.'],
+      ['Say what you\'re for.', 'For every "stop doing this", give the better way.'],
+      ['Write it, then say it.', 'Turn your sharpest line into a 30-second clip to camera.']],
+    write_steady: [['Post the draft.', 'Pick one idea from your notes and post it today, before it\'s perfect.'],
+      ['One line, one picture.', 'Put your best line on a simple photo or short clip.'],
+      ['Read it out loud.', 'Record yourself reading one piece. Your voice makes the words land.']],
+    show_spark: [['Shoot the idea, not the masterpiece.', 'A 20-second phone version this week beats a perfect film next month.'],
+      ['Turn the sound off and watch.', 'If the point still lands, it\'s ready to post.'],
+      ['Keep a shot list on your phone.', 'When a frame grabs you, note it. That\'s your idea bank.']],
+    show_steady: [['Put the message on screen.', 'Add one line of text that says what you do or what they\'ll learn.'],
+      ['Keep one look.', 'Same colours, same light, same pace in every post, so people know it\'s you.'],
+      ['Show the work behind the work.', 'Film your process quietly. People trust what they can watch.']],
+    teach_spark: [['Give one real step.', 'End every video with one thing they can do in the next 10 minutes.'],
+      ['Show the proof.', 'Share one result, yours or someone you helped, with the numbers.'],
+      ['Go deeper once a week.', 'Make one longer piece that teaches properly, not just fires people up.']],
+    teach_steady: [['Put your face on it.', 'Start each lesson with 5 seconds of you, talking to camera.'],
+      ['Share why you care.', 'Tell one personal story about your topic. People choose the person they know.'],
+      ['Cut it in half.', 'Teach one step per post, not the whole course.']]
+  };
   // Sub-types: your superpower (top way) + your strength (next way). 12 pairs, each with its own name.
   const SUBS = {
     talk_write: { name: 'The Podcaster', essence: 'You talk it out, then sharpen it into words.',
@@ -1671,15 +1708,14 @@
     const name = form.fName.value.trim(), phone = form.fPhone.value.trim(), email = form.fEmail.value.trim();
     store.set('localStorage', LEAD_KEY, { name, phone, email, at: Date.now() });
 
-    const offerShort = OFFERS[r.offer].short;
     // The live Lead Tracker keeps only its old columns: B "Booking date" (also shown in the WhatsApp alert),
     // H "Looking for" (commitment), I "Business / Instagram" (revenue), J "Running paid ads" (ads).
     const lead = {
-      date: 'Creator quiz: ' + offerShort + ', ' + typeLabelOf(r),
+      date: 'Creator quiz: ' + typeLabelOf(r),
       time: '',
       name, phone, whatsapp: '(same as phone)', email,
-      interest: 'Quiz: ' + offerShort,
-      commitment: 'Quiz: ' + offerShort,
+      interest: 'Creator quiz result',
+      commitment: 'Creator quiz result',
       revenue: '-',
       ads: detailsOf(r),
       source: 'quiz'
@@ -1706,11 +1742,20 @@
     return 'M' + RING.cx + ' ' + (RING.cy - R) + ' A' + R + ' ' + R + ' 0 ' + (deg > 180 ? 1 : 0) + ' 1 ' + x.toFixed(2) + ' ' + y.toFixed(2);
   }
   function ringsHTML(r) {
+    const placed = [];
     const rows = r.ranked.map((m, n) => {
       const R = RING.r[n], pct = r.pct[m], z = r.zone[m], deg = RING.max * pct / 100;
       // the % sits just inside the end of the arc; on a short or empty arc it sits on the track just past it
-      const inside = deg >= 24, at = (inside ? deg - 9 * 34 / R : deg + 13 * 34 / R) * Math.PI / 180;
-      const tx = RING.cx + R * Math.sin(at), ty = RING.cy - R * Math.cos(at);
+      const inside = deg >= 24;
+      let atDeg = inside ? deg - 9 * 34 / R : deg + 13 * 34 / R, tx, ty;
+      // if two rings end at the same spot, slide this label back along its ring so the numbers don't touch
+      for (let k = 0; k < 6; k++) {
+        const at = atDeg * Math.PI / 180;
+        tx = RING.cx + R * Math.sin(at); ty = RING.cy - R * Math.cos(at);
+        if (!placed.some(p => Math.hypot(p[0] - tx, p[1] - ty) < 30) || !inside || atDeg < 14) break;
+        atDeg -= 9;
+      }
+      placed.push([tx, ty]);
       const ink = inside ? (z === 'hand' ? '#f6f2ea' : '#1a1206') : 'var(--mute)';
       const label = '<text class="nm" x="' + (RING.cx - 18) + '" y="' + (RING.cy - R) + '"><tspan class="zn' + (z === 'lane' || z === 'side' ? ' hot' : '') + '">' + ZONES[z] + '</tspan><tspan dx="7">' + MODES[m].label + '</tspan></text>';
       return '<path class="trk" d="' + arcPath(R, RING.max) + '"/>' + label +
@@ -1826,12 +1871,11 @@
   const isJoined = () => joinedNow || !!store.get('localStorage', CORE_KEY);
   function paintJoin() {
     const on = isJoined();
-    [$('#oJoin'), $('#stripJoin')].forEach(b => {
-      b.classList.toggle('joined', on);
-      b.setAttribute('aria-disabled', on ? 'true' : 'false');
-      b.innerHTML = on ? 'You\'re on the list ✓' : 'Join the early list' + (b.id === 'oJoin' ? ' <span aria-hidden="true">→</span>' : '');
-    });
-    $('#oJoinNote').textContent = on ? 'Done. We\'ll let you know when Core Studio opens.' : '';
+    const b = $('#stripJoin');
+    b.classList.toggle('joined', on);
+    b.setAttribute('aria-disabled', on ? 'true' : 'false');
+    b.textContent = on ? 'You\'re on the list ✓' : 'Join the early list';
+    $('#coreNote').textContent = on ? 'Done. We\'ll let you know when Core Studio opens.' : '';
   }
   function joinCore() {
     if (isJoined() || !current) return;
@@ -1848,8 +1892,61 @@
     store.set('localStorage', CORE_KEY, { at: Date.now() });
     paintJoin();
   }
-  $('#oJoin').addEventListener('click', joinCore);
   $('#stripJoin').addEventListener('click', joinCore);
+
+  // The 30-day roadmap: one focus a week, filled in from their own type, formats, sub-type and hand-off.
+  function roadmapHTML(r) {
+    const a = r.a, d = DEEP[r.key], sub = subOf(r), f = a.formats;
+    const li = t => '<li>' + t + '</li>';
+    const week = (n, days, title, items) => '<li class="rm-w"><div class="wk">Week ' + n + '<span>Days ' + days + '</span></div><h3>' + title + '</h3><ul>' + items.map(li).join('') + '</ul></li>';
+    return [
+      week(1, '1–7', 'Start rough', [
+        'Post <b>3 quick, rough versions of ' + esc(f[0][0]) + '</b>. No edit longer than 20 minutes.',
+        'Your first one: “' + esc(f[0][1]) + '”.',
+        'On camera: ' + esc(CAM_TIP[r.cam][1])]),
+      week(2, '8–14', 'Find your format', [
+        'Try all three: <b>' + esc(f[0][0]) + '</b>, <b>' + esc(f[1][0]) + '</b> and <b>' + esc(f[2][0]) + '</b>.',
+        'Post 3 times and note which one people react to most.',
+        'Before each post, ask: ' + esc(a.ask)]),
+      week(3, '15–21', sub ? 'Add your strength' : 'Go all in', [
+        sub ? 'Make your signature post as ' + esc(sub.name.replace(/^The /, 'a ')) + ': <b>' + esc(sub.post[0]) + '</b>.' : 'Post your best format 3 times. Same format, new idea each time.',
+        'Hand off what drains you: <b>' + esc(d.hand.charAt(0).toLowerCase() + d.hand.slice(1).replace(/\.$/, '')) + '</b>.',
+        'If a post flops: ' + esc(d.flopDo)]),
+      week(4, '22–30', 'Make it a system', [
+        'Pick the format that worked best and <b>batch-film 4 of them</b> in one sitting.',
+        'Plan next month: one bigger piece, plus three quick posts a week.',
+        'Look back: what felt easy? Do more of that next month.'])
+    ].join('');
+  }
+
+  // The camera challenge: link to its page once it's live, until then a waitlist row in the Lead Tracker.
+  const CH_KEY = 'wms_challenge_list';
+  let chJoinedNow = false;
+  const chJoined = () => chJoinedNow || !!store.get('localStorage', CH_KEY);
+  function paintChallenge() {
+    const b = $('#chJoin'), on = chJoined() && !CHALLENGE.url;
+    b.classList.toggle('joined', on);
+    b.setAttribute('aria-disabled', on ? 'true' : 'false');
+    b.innerHTML = CHALLENGE.url ? 'See the challenge <span aria-hidden="true">→</span>' : on ? 'You\'re on the waitlist ✓' : 'Join the waitlist <span aria-hidden="true">→</span>';
+    $('#chNote').textContent = on ? 'Done. We\'ll message you when the next round opens.' : '';
+  }
+  function joinChallenge() {
+    if (CHALLENGE.url) { window.open(CHALLENGE.url, '_blank', 'noopener'); return; }
+    if (chJoined() || !current) return;
+    const r = current, lead = store.get('localStorage', LEAD_KEY) || {};
+    if (lead.email || lead.phone) {
+      sendLead({
+        date: 'Camera challenge waitlist: ' + typeLabelOf(r), time: '',
+        name: lead.name || '', phone: lead.phone || '', whatsapp: '(same as phone)', email: lead.email || '',
+        interest: CHALLENGE.name + ' waitlist', commitment: CHALLENGE.name + ' waitlist', revenue: '-',
+        ads: detailsOf(r), source: 'quiz'
+      });
+    }
+    chJoinedNow = true;
+    store.set('localStorage', CH_KEY, { at: Date.now() });
+    paintChallenge();
+  }
+  $('#chJoin').addEventListener('click', joinChallenge);
 
   // Your sub-type card, and the map of all 12 with yours lit up.
   function paintSub(r) {
@@ -1897,7 +1994,10 @@
     $('#rSide').textContent = MODES[r.mode].side;
     $('#rEnergy').textContent = ENERGY[r.energy];
     $('#rHead').textContent = a.head;
-    $('#rAbout').textContent = a.about;
+    $('#rSentence').innerHTML = boldMarks(SENTENCE[r.key]);
+    $('#rTry').innerHTML = TRY[r.key].map(t => '<li><div><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></div></li>').join('');
+    $('#rmTitle').textContent = '30 days to post like ' + aName(r.key);
+    $('#rmWeeks').innerHTML = roadmapHTML(r);
     $('#statsBody').innerHTML = statsHTML(r);
     $('#stats').classList.remove('go');
     $('#rFam').innerHTML = famHTML(a.like);
@@ -1917,23 +2017,12 @@
     $('#dTitle').textContent = 'What being ' + aName(r.key) + ' really looks like';
     deepTab = 'cam'; paintDeep(false);
 
-    const o = OFFERS[r.offer];
-    $('#oKicker').textContent = o.kicker;
-    $('#oTitle').textContent = o.title;
-    $('#oGet').textContent = o.get;
-    $('#oStart').textContent = a.start;
-    $('#oMain').hidden = !!o.join;
-    $('#oJoin').hidden = !o.join;
-    if (o.main) { $('#oMainLabel').textContent = o.main[0]; $('#oMain').href = o.main[1]; }
-    $('#oSmall').hidden = !o.small;
-    if (o.small) { $('#oSmall').textContent = o.small[0]; $('#oSmall').href = o.small[1]; }
-    $('#coreStrip').hidden = !!o.join;
-    paintJoin();
+    $('#oStart').innerHTML = 'Start with <b>' + esc(a.formats[0][0]) + '</b>. Your first post: “' + esc(a.formats[0][1]) + '”. Posted counts more than perfect.';
+    paintJoin(); paintChallenge();
     $('#oWhy').innerHTML = reasons(r).map(t => '<li>' + CHECK + '<span>' + esc(t) + '</span></li>').join('');
     $('#resultCast').innerHTML = castHTML(r.key);
 
-    const wa = 'Hi WMS, I took the creator quiz. I\'m ' + a.name + ' (' + (r.side ? subOf(r).name.replace(/^The /, '') + ' sub-type' : 'pure') + ') and got matched with ' +
-      o.short + '. My question: ';
+    const wa = 'Hi WMS, I took the creator quiz. I\'m ' + a.name + ' (' + (r.side ? subOf(r).name.replace(/^The /, '') + ' sub-type' : 'pure') + '). My question: ';
     $('#waBtn').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(wa);
   }
 
