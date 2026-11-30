@@ -291,14 +291,13 @@
   .s-fig .glyph{ width:38%; margin-bottom:14%; }
   .s-row{ display:grid; grid-template-columns:64px 1fr; gap:12px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.1); align-items:baseline; }
   .s-row:last-child{ border-bottom:0; }
-  .s-row span{ font:600 10.5px/1 var(--mono); letter-spacing:.12em; color:var(--accent-ink); }
+  .s-row span{ font:600 10.5px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ink); }
   .s-row b{ font:500 21px/1.15 var(--display); letter-spacing:-.02em; }
   .s-row b.big{ font-size:clamp(30px,4vw,40px); }
   /* Phones and tablets: character beside the details, so the form isn't pushed far down */
   @media (max-width:1023px){
     .slate-body{ display:grid; grid-template-columns:40% minmax(0,1fr); column-gap:14px; align-items:center; padding:12px 16px 12px 8px; }
     .s-fig{ grid-row:1 / span 3; height:184px; margin:0; border-bottom:0; }
-    .s-row.s-prod{ display:none; }
     .s-row{ grid-template-columns:minmax(0,1fr); gap:6px; padding:9px 0; min-width:0; }
     .s-row b{ font-size:18px; }
     .s-row b.big{ font-size:clamp(22px,6.4vw,28px); }
@@ -539,10 +538,9 @@
           <div class="clap-base"></div>
           <div class="slate-body">
             <div class="s-fig" id="slFig"></div>
-            <div class="s-row s-prod"><span>PROD</span><b>Creator Archetype</b></div>
-            <div class="s-row"><span>SCENE</span><b class="big" id="slName">The Confidant</b></div>
-            <div class="s-row"><span>TAKE</span><b id="slTake">Writer side</b></div>
-            <div class="s-row"><span>ROLL</span><b class="mono !text-[16px]" id="slRoll">14 / 14</b></div>
+            <div class="s-row"><span>Type</span><b class="big" id="slName">The Confidant</b></div>
+            <div class="s-row"><span>Side</span><b id="slSide">Writer</b></div>
+            <div class="s-row"><span>Energy</span><b id="slEnergy">Steady</b></div>
           </div>
         </div>
       </div>
@@ -1431,8 +1429,8 @@
     const r = compute();
     $('#slName').textContent = r.a.name;
     $('#slFig').innerHTML = charHTML(r.key, { video: !reduce, eager: true });
-    $('#slRoll').textContent = String(Q.length).padStart(2, '0') + ' / ' + String(Q.length).padStart(2, '0');
-    $('#slTake').textContent = r.side ? MODES[r.side].side + ' side' : 'Pure ' + shortName(r.key);
+    $('#slSide').textContent = r.side ? MODES[r.side].side : 'None, pure ' + shortName(r.key);
+    $('#slEnergy').textContent = ENERGY[r.energy];
     $('#gName').textContent = r.a.name;
     $('#gSide').textContent = sideLabel(r);
     $('#gHead').textContent = r.a.head;
