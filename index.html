@@ -274,6 +274,16 @@
         color:var(--accent-ink); border:1px solid rgba(224,145,58,.5); }
   .opt.on{ background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
   .opt.on .k{ color:var(--on-accent); border-color:rgba(26,18,6,.35); }
+  /* "How you create" questions take an optional second pick: 1st is solid, 2nd is outlined */
+  .opt.on2{ background:rgba(224,145,58,.14); border-color:var(--accent); }
+  .opt.on2::after{ opacity:1; }
+  .opt .rk{ flex:none; margin-left:auto; padding:5px 9px; border-radius:980px; font:700 11px/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; }
+  .opt.on .rk{ background:rgba(26,18,6,.16); color:var(--on-accent); }
+  .opt.on2 .rk{ background:var(--accent-soft); color:var(--accent-ink); }
+  /* Back / Next stay on screen on short windows, so Next never hides below the fold */
+  .q-actions{ position:sticky; z-index:5; bottom:0; padding:12px 0 calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(to top, #0a0a0a 62%, rgba(10,10,10,0)); }
+  .qhint{ margin-top:12px; font-size:15px; line-height:1.5; color:var(--mute); }
+  .qhint b{ color:var(--ink); font-weight:600; }
   @media (min-width:768px){ .opt{ min-height:66px; padding:14px 20px 14px 14px; font-size:17px; } }
 
   /* ---------- SLATE (the end of the questions) ---------- */
@@ -525,11 +535,13 @@
     <div class="mt-3"><span class="eyebrow" id="qPart">Part 1 · You</span><span class="sr-only" id="qCount" aria-live="polite">Question 1 of 14</span></div>
     <div id="qSlide" class="mt-8 md:mt-12">
       <h2 class="qtext" id="qText" tabindex="-1" data-focus></h2>
+      <p class="qhint" id="qHint" hidden><b>Pick one, or two if you're torn.</b> Your first pick counts more.</p>
       <div class="opts mt-7 md:mt-9" id="qOpts" role="group" aria-labelledby="qText"></div>
     </div>
-    <div class="mt-6 flex items-center justify-between gap-4">
+    <div class="q-actions mt-6 flex items-center justify-between gap-4">
       <button type="button" class="text-btn" id="qBack">← Back</button>
-      <span class="hint hidden md:inline">Tip: press A–D</span>
+      <span class="hint hidden md:inline" id="qTip">Tip: press A–D</span>
+      <button type="button" class="btn btn-primary" id="qNext" hidden disabled>Next <span aria-hidden="true">→</span></button>
     </div>
   </div>
 </section>
@@ -1204,16 +1216,22 @@
     i: 0,
     answers: (saved && Array.isArray(saved.answers) && saved.answers.length === Q.length) ? saved.answers : new Array(Q.length).fill(null),
     order: saved && orderOk(saved.order) ? saved.order : newOrder(),
+    // optional second pick on the "how you create" questions (null when there isn't one)
+    second: (saved && Array.isArray(saved.second) && saved.second.length === Q.length) ? saved.second : new Array(Q.length).fill(null),
     unlocked: !!(saved && saved.unlocked)
   };
-  const save = () => store.set('sessionStorage', QUIZ_KEY, { answers: state.answers, order: state.order, unlocked: state.unlocked });
+  const save = () => store.set('sessionStorage', QUIZ_KEY, { answers: state.answers, second: state.second, order: state.order, unlocked: state.unlocked });
+  const isMulti = i => MODE_QS.includes(i);
   const pick = i => Q[i].o[state.answers[i]][1];
   const complete = () => state.answers.every(a => a !== null);
 
   /* ---------- Scoring ---------- */
   function compute() {
     const votes = { talk: 0, write: 0, show: 0, teach: 0 };
-    MODE_QS.forEach(i => { votes[pick(i).m]++; });
+    MODE_QS.forEach(i => {
+      votes[pick(i).m] += 1;
+      if (state.second[i] !== null) votes[Q[i].o[state.second[i]][1].m] += .5;
+    });
     // Tie-break: the mode picked in the questions tagged tie 1, 2, 3…
     const prio = TIE_QS.map(i => pick(i).m);
     const rankOf = m => { const x = prio.indexOf(m); return x === -1 ? 9 + MODE_ORDER.indexOf(m) : x; };
@@ -1244,7 +1262,14 @@
     });
     const handOff = ranked.filter(m => zone[m] === 'hand');
 
-    return { key, a: ARCH[key], mode, side, energy, stage, need, cam, imp, offer, heldBack, votes, spark, steady, ranked, zone, handOff };
+    // Each way's share of all points, rounded so the four always add up to 100.
+    const total = MODE_ORDER.reduce((t, m) => t + votes[m], 0) || 1;
+    const raw = MODE_ORDER.map(m => [m, 100 * votes[m] / total]);
+    const pct = {}; let left = 100;
+    raw.forEach(([m, v]) => { pct[m] = Math.floor(v); left -= pct[m]; });
+    raw.slice().sort((a, b) => (b[1] % 1) - (a[1] % 1)).slice(0, left).forEach(([m]) => { pct[m]++; });
+
+    return { key, a: ARCH[key], mode, side, energy, stage, need, cam, imp, offer, heldBack, votes, pct, spark, steady, ranked, zone, handOff };
   }
 
   function reasons(r) {
@@ -1364,20 +1389,23 @@
     hudTake.textContent = 'Question ' + (state.i + 1) + ' of ' + Q.length;
     qText.textContent = q.q;
     qOpts.innerHTML = '';
+    const multi = isMulti(state.i);
+    $('#qHint').hidden = !multi;
+    $('#qNext').hidden = !multi;
+    $('#qTip').classList.toggle('md:inline', !multi);
     state.order[state.i].forEach((idx, pos) => {
       const b = document.createElement('button');
-      const on = state.answers[state.i] === idx;
       b.type = 'button';
+      b.className = 'opt';
       b.dataset.idx = idx;
-      b.className = 'opt' + (on ? ' on' : '');
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.innerHTML = '<span class="k" aria-hidden="true">' + LETTERS[pos] + '</span><span class="t"></span>';
+      b.innerHTML = '<span class="k" aria-hidden="true">' + LETTERS[pos] + '</span><span class="t"></span><span class="rk" hidden></span>';
       b.querySelector('.t').textContent = q.o[idx][0];
       b.addEventListener('click', () => choose(idx));
       qOpts.appendChild(b);
       if (!reduce && b.animate) b.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
         { duration: 420, delay: 70 + pos * 50, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
     });
+    paintPicks();
     $('#qBack').textContent = state.i === 0 ? '← Back to start' : '← Back';
     if (!reduce && qSlide.animate && dir) {
       qSlide.animate([{ opacity: 0, transform: 'translateX(' + (dir * 36) + 'px)' }, { opacity: 1, transform: 'none' }],
@@ -1393,10 +1421,20 @@
     setTimeout(() => { then(); a.cancel(); }, 180);
   }
 
-  function choose(idx) {
-    if (advancing) return;
-    state.answers[state.i] = idx; save();
-    qOpts.querySelectorAll('.opt').forEach(b => { const on = Number(b.dataset.idx) === idx; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  // Show the 1st / 2nd picks on the buttons, and turn Next on once there's a first pick.
+  function paintPicks() {
+    const a = state.answers[state.i], b2 = state.second[state.i], multi = isMulti(state.i);
+    qOpts.querySelectorAll('.opt').forEach(b => {
+      const idx = Number(b.dataset.idx), first = a === idx, sec = multi && b2 === idx, rk = b.querySelector('.rk');
+      b.className = 'opt' + (first ? ' on' : sec ? ' on2' : '');
+      b.setAttribute('aria-pressed', first || sec ? 'true' : 'false');
+      rk.hidden = !(multi && (first || sec));
+      rk.textContent = first ? '1st' : sec ? '2nd' : '';
+    });
+    $('#qNext').disabled = a === null;
+  }
+
+  function advance(delay) {
     advancing = true;
     setTimeout(() => {
       leaveQ(1, () => {
@@ -1404,8 +1442,22 @@
         if (state.i < Q.length - 1) { state.i++; renderQ(1); qText.focus({ preventScroll: true }); window.scrollTo(0, 0); }
         else goGate();
       });
-    }, reduce ? 100 : 260);
+    }, reduce ? 100 : delay);
   }
+
+  function choose(idx) {
+    if (advancing) return;
+    const i = state.i;
+    if (!isMulti(i)) { state.answers[i] = idx; save(); paintPicks(); advance(260); return; }
+    // Tap a pick again to take it back; a third answer replaces the 2nd. Two picks moves on by itself.
+    if (state.answers[i] === idx) { state.answers[i] = state.second[i]; state.second[i] = null; }
+    else if (state.second[i] === idx) state.second[i] = null;
+    else if (state.answers[i] === null) state.answers[i] = idx;
+    else state.second[i] = idx;
+    save(); paintPicks();
+    if (state.answers[i] !== null && state.second[i] !== null) advance(520);
+  }
+  $('#qNext').addEventListener('click', () => { if (!advancing && state.answers[state.i] !== null) advance(0); });
 
   $('#startBtn').addEventListener('click', () => {
     const first = state.answers.indexOf(null);
@@ -1423,6 +1475,7 @@
     let n = parseInt(e.key, 10);
     if (isNaN(n)) n = 'abcd'.indexOf(String(e.key).toLowerCase()) + 1;
     if (n >= 1 && n <= Q[state.i].o.length) { e.preventDefault(); choose(state.order[state.i][n - 1]); }
+    else if (e.key === 'Enter' && isMulti(state.i) && state.answers[state.i] !== null && !(t && t.tagName === 'BUTTON')) { e.preventDefault(); if (!advancing) advance(0); }
   });
 
   /* ---------- That's a wrap: slate, then details ---------- */
@@ -1519,7 +1572,7 @@
   }
   function ringsHTML(r) {
     const rows = r.ranked.map((m, n) => {
-      const R = RING.r[n], pct = Math.round(100 * r.votes[m] / MODE_QS.length), z = r.zone[m], deg = RING.max * pct / 100;
+      const R = RING.r[n], pct = r.pct[m], z = r.zone[m], deg = RING.max * pct / 100;
       // the % sits just inside the end of the arc; on a short or empty arc it sits on the track just past it
       const inside = deg >= 24, at = (inside ? deg - 9 * 34 / R : deg + 13 * 34 / R) * Math.PI / 180;
       const tx = RING.cx + R * Math.sin(at), ty = RING.cy - R * Math.cos(at);
@@ -1532,7 +1585,7 @@
     }).join('');
     const slug = SLUG[r.key];
     const av = CHAR_IMG[slug] ? '<img src="' + CHAR_DIR + slug + '.webp" alt="" />' : '<span class="glyph">' + glyphSVG(r.key) + '</span>';
-    const list = r.ranked.map(m => '<li>' + MODES[m].label + ': ' + Math.round(100 * r.votes[m] / MODE_QS.length) + '%, ' + ZONES[r.zone[m]].toLowerCase() + '</li>').join('');
+    const list = r.ranked.map(m => '<li>' + MODES[m].label + ': ' + r.pct[m] + '%, ' + ZONES[r.zone[m]].toLowerCase() + '</li>').join('');
     return '<div class="rings"><svg viewBox="0 0 340 300" aria-hidden="true">' + rows + '</svg><span class="av">' + av + '</span></div><ul class="sr-only">' + list + '</ul>';
   }
 
@@ -1728,7 +1781,7 @@
   }
 
   $('#retake').addEventListener('click', () => {
-    state.answers = new Array(Q.length).fill(null); state.order = newOrder(); state.unlocked = false; state.i = 0; save();
+    state.answers = new Array(Q.length).fill(null); state.second = new Array(Q.length).fill(null); state.order = newOrder(); state.unlocked = false; state.i = 0; save();
     show('s-quiz'); renderQ(1); qText.focus({ preventScroll: true });
   });
 
@@ -1810,7 +1863,7 @@
     bar(ctx, P, y + 22, W - 2 * P, 18, (r.energy === 'steady' ? st : sp) / 100, r.energy === 'steady', bronze);
     y += 100;
     MODE_ORDER.forEach(m => {
-      const pct = Math.round(100 * r.votes[m] / MODE_QS.length);
+      const pct = r.pct[m];
       ctx.font = (m === r.mode ? '700' : '500') + ' 30px ' + SANS; ctx.fillStyle = m === r.mode ? '#f6f2ea' : '#aaa397';
       ctx.fillText(MODES[m].label, P, y + 14);
       bar(ctx, P + 150, y - 6, W - 2 * P - 150 - 110, 16, pct / 100, false, m === r.mode ? bronze : m === r.side ? 'rgba(224,145,58,.6)' : 'rgba(246,242,234,.35)');
