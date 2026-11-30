@@ -212,7 +212,7 @@
   .pc-fig{ flex:1; min-height:0; display:flex; align-items:flex-end; justify-content:center; padding:6px 10px 0; }
   .pc-fig img{ height:100%; width:auto; max-width:100%; object-fit:contain; }
   .pc-name{ margin-top:6px; text-align:center; font:500 15px/1.15 var(--display); letter-spacing:-.015em; white-space:nowrap; }
-  .pc-mode{ margin:3px 0 16px; text-align:center; font:600 9.5px/1.3 var(--mono); letter-spacing:.09em; text-transform:uppercase; color:var(--accent-ink); }
+  .pc-mode{ margin:3px 0 30px; text-align:center; font:600 9.5px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink); }
   @keyframes deckX{ to{ transform:translateX(-50%); } }
   @keyframes deckY{ to{ transform:translateY(-50%); } }
   @keyframes deckYr{ from{ transform:translateY(-50%); } to{ transform:translateY(0); } }
@@ -363,7 +363,7 @@
   .sbar i{ position:absolute; inset:0; border-radius:10px; background:var(--grad); transform:scaleX(0); transform-origin:left center; transition:transform 1.1s var(--ease); }
   .sbar i.r{ transform-origin:right center; }
   .stats.go .sbar i{ transform:scaleX(var(--w)); }
-  /* Rings: one ring per way of making content, ranked outside-in, on a bronze scale from your lane (brightest) to hand it off (dimmest). */
+  /* Rings: one ring per way of making content, ranked outside-in, on a bronze scale from your superpower (brightest) to get help (dimmest). */
   .rings{ position:relative; width:100%; max-width:420px; margin:8px auto 0; }
   .rings svg{ display:block; width:100%; height:auto; overflow:visible; }
   .rings .trk{ fill:none; stroke:rgba(255,255,255,.06); stroke-width:20; stroke-linecap:round; }
@@ -545,7 +545,7 @@
           <div class="slate-body">
             <div class="s-fig" id="slFig"></div>
             <div class="s-row"><span>Your type</span><b class="big" id="slName">The Friend</b></div>
-            <div class="s-row"><span>Superpower</span><b id="slSide">Writing</b></div>
+            <div class="s-row"><span>Superpower</span><b id="slSide">Talking</b></div>
             <div class="s-row"><span>Element</span><b id="slEnergy">Water</b></div>
           </div>
         </div>
@@ -554,7 +554,7 @@
         <div class="card glow float solid card-pad md:!p-10">
           <div class="eyebrow">That's a wrap</div>
           <h2 class="t-large mt-3" tabindex="-1" data-focus>You're <span class="hl" id="gName">The Friend</span>.</h2>
-          <p class="mt-3"><span class="pill pill-accent" id="gSide">with a Writing superpower</span></p>
+          <p class="mt-3"><span class="pill pill-accent" id="gSide">Also strong at Writing</span></p>
           <p class="t-section mt-4" id="gHead"></p>
           <p class="body mt-4">Your full result is ready: your character and stats, the creators you're most like, who not to copy, your three best formats with a first post for each, how to film as your type, what to say back to the voice in your head, and your next step.</p>
 
@@ -612,7 +612,7 @@
 
       <div class="lg:col-span-7">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="chip"><small>Superpower</small><span id="rSide">Writing</span></span>
+          <span class="chip"><small>Superpower</small><span id="rSide">Talking</span></span>
           <span class="chip"><small>Element</small><span id="rEnergy">Water</span></span>
         </div>
         <p class="t-large mt-5" id="rHead"></p>
@@ -665,7 +665,7 @@
       <p class="body lg:col-span-5 lg:self-end" id="rSideText"></p>
     </div>
 
-    <!-- One layer deeper: camera, inner voice, flops, money, hand it off -->
+    <!-- One layer deeper: camera, inner voice, flops, money, get help -->
     <div class="mt-16 md:mt-20" id="deep">
       <div class="eyebrow">One layer deeper</div>
       <h2 class="t-large mt-2" id="dTitle">How you really work</h2>
@@ -674,7 +674,7 @@
         <button type="button" class="dtab" role="tab" id="dt-imp" aria-controls="dPanel" data-tab="imp">Your inner voice</button>
         <button type="button" class="dtab" role="tab" id="dt-flop" aria-controls="dPanel" data-tab="flop">When a post flops</button>
         <button type="button" class="dtab" role="tab" id="dt-money" aria-controls="dPanel" data-tab="money">Your money story</button>
-        <button type="button" class="dtab" role="tab" id="dt-hand" aria-controls="dPanel" data-tab="hand">Hand it off</button>
+        <button type="button" class="dtab" role="tab" id="dt-hand" aria-controls="dPanel" data-tab="hand">Get help</button>
       </div>
       <div class="card card-pad md:!p-10 mt-4 dpanel" role="tabpanel" id="dPanel" tabindex="0"></div>
     </div>
@@ -949,7 +949,8 @@
              fmt: 'Step-by-step carousel', post: 'How [what you do] works, in 6 slides' }
   };
 
-  const ZONES = { lane: 'Your lane', side: 'Superpower', stretch: 'Stretch', hand: 'Hand it off' };
+  // Your four ways, best to least: the one you're best at, the next one, one to practise, one to get help with.
+  const ZONES = { lane: 'Superpower', side: 'Strength', stretch: 'Room to grow', hand: 'Get help' };
 
   /* ---------- One layer deeper: per type ---------- */
   const DEEP = {
@@ -1235,7 +1236,7 @@
     else if (need === 'dfy') { if (stage === 'start') { offer = 'core'; heldBack = true; } else offer = 'dfy'; }
     else offer = (stage === 'est') ? 'dfy' : 'core';
 
-    // Zones, top to bottom: your lane, your side (needs 2+ answers), stretch, hand it off (the lowest).
+    // Zones, top to bottom: superpower (top), strength (needs 2+ answers), room to grow, get help (the lowest).
     const low = Math.min.apply(null, MODE_ORDER.map(m => votes[m]));
     const zone = {};
     ranked.forEach((m, n) => {
@@ -1276,7 +1277,7 @@
   const listJoin = arr => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
   const shortName = key => ARCH[key].name.replace(/^The /, '');
   const aName = key => (/^[AEIOU]/.test(shortName(key)) ? 'an ' : 'a ') + shortName(key);
-  const sideLabel = r => r.side ? 'with a ' + MODES[r.side].side + ' superpower' : 'Pure ' + shortName(r.key);
+  const sideLabel = r => r.side ? 'Also strong at ' + MODES[r.side].side : 'Pure ' + shortName(r.key);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const glyphSVG = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + GLYPH[key] + '"/></svg>';
   const initials = n => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
@@ -1431,7 +1432,7 @@
     const r = compute();
     $('#slName').textContent = r.a.name;
     $('#slFig').innerHTML = charHTML(r.key, { video: !reduce, eager: true });
-    $('#slSide').textContent = MODES[r.side || r.mode].side;
+    $('#slSide').textContent = MODES[r.mode].side;
     $('#slEnergy').textContent = ENERGY[r.energy];
     $('#gName').textContent = r.a.name;
     $('#gSide').textContent = sideLabel(r);
@@ -1467,7 +1468,7 @@
   }
 
   const typeLabelOf = r => r.a.name + (r.side ? ' + ' + MODES[r.side].side : ' (pure)');
-  const detailsOf = r => [shortName(r.key) + (r.side ? ', ' + MODES[r.side].side + ' superpower' : ', pure'),
+  const detailsOf = r => [shortName(r.key) + (r.side ? ', also ' + MODES[r.side].side.toLowerCase() : ', pure'),
     ENERGY[r.energy].toLowerCase(), STAGE_WORD[r.stage], NEED_WORD[r.need], CAM_WORD[r.cam],
     'voice: ' + IMP_WORD[r.imp], 'from: ' + source].join(' · ');
   const STAGE_WORD = { est: 'established', grow: 'growing', start: 'starting out' };
@@ -1512,7 +1513,6 @@
   // Ring chart geometry (viewBox 340 × 300): centre, radii outside-in, and 100% = a 270° sweep from 12 o'clock.
   const RING = { cx: 182, cy: 148, r: [134, 106, 78, 50], max: 270 };
   const RING_COL = { lane: '#F6D08F', side: '#E0A052', stretch: '#B07A3C', hand: '#755638' }; // one bronze hue, bright to dim (validated on the dark card)
-  const ZONE_SHORT = { lane: 'Lane', side: 'Superpower', stretch: 'Stretch', hand: 'Hand off' };
   function arcPath(R, deg) {
     const a = Math.min(deg, 359.9) * Math.PI / 180, x = RING.cx + R * Math.sin(a), y = RING.cy - R * Math.cos(a);
     return 'M' + RING.cx + ' ' + (RING.cy - R) + ' A' + R + ' ' + R + ' 0 ' + (deg > 180 ? 1 : 0) + ' 1 ' + x.toFixed(2) + ' ' + y.toFixed(2);
@@ -1524,7 +1524,7 @@
       const inside = deg >= 24, at = (inside ? deg - 9 * 34 / R : deg + 13 * 34 / R) * Math.PI / 180;
       const tx = RING.cx + R * Math.sin(at), ty = RING.cy - R * Math.cos(at);
       const ink = inside ? (z === 'hand' ? '#f6f2ea' : '#1a1206') : 'var(--mute)';
-      const label = '<text class="nm" x="' + (RING.cx - 18) + '" y="' + (RING.cy - R) + '"><tspan class="zn' + (z === 'lane' || z === 'side' ? ' hot' : '') + '">' + ZONE_SHORT[z] + '</tspan><tspan dx="7">' + MODES[m].label + '</tspan></text>';
+      const label = '<text class="nm" x="' + (RING.cx - 18) + '" y="' + (RING.cy - R) + '"><tspan class="zn' + (z === 'lane' || z === 'side' ? ' hot' : '') + '">' + ZONES[z] + '</tspan><tspan dx="7">' + MODES[m].label + '</tspan></text>';
       return '<path class="trk" d="' + arcPath(R, RING.max) + '"/>' + label +
         '<g class="arc" style="--d:' + (n * .12) + 's"><title>' + MODES[m].label + ': ' + pct + '% (' + ZONES[z].toLowerCase() + ')</title>' +
         (deg > 0 ? '<path d="' + arcPath(R, deg) + '" stroke="' + RING_COL[z] + '"/>' : '') +
@@ -1541,7 +1541,7 @@
     const sp = Math.round(100 * r.spark / total), st = 100 - sp, dom = r.energy;
     const sideNote = r.side ? '' : '<span class="pill pill-grey !text-[11.5px] !py-[3px]">Pure</span>';
     const ways = '<div class="st"><div class="st-h"><span>How you create</span>' + sideNote + '</div>' + ringsHTML(r) +
-      '<p class="hint mt-3">Lead with your lane, mix in your superpower, use your stretch when you\'re stuck, and get help with what\'s marked "hand it off".</p></div>';
+      '<p class="hint mt-3">Lead with your superpower, mix in your strength, practise what has room to grow, and get help with the rest.</p></div>';
     const energy = '<div class="st"><div class="st-h"><span>Element</span><span class="hint">How you come across</span></div>' +
       '<div class="split"><span class="' + (dom === 'spark' ? 'on' : '') + '">' + ENERGY.spark + ' ' + sp + '%</span><span class="' + (dom === 'steady' ? 'on' : '') + '">' + st + '% ' + ENERGY.steady + '</span></div>' +
       '<span class="sbar"><i class="' + (dom === 'steady' ? 'r' : '') + '" style="--w:' + ((dom === 'steady' ? st : sp) / 100) + '"></i></span></div>';
@@ -1567,7 +1567,7 @@
 
   function paintFormat(animate) {
     const f = mix[fi];
-    $('#fmtN').textContent = 'Format ' + (fi + 1) + ' of 3' + (f[2] ? ' · your superpower' : '');
+    $('#fmtN').textContent = 'Format ' + (fi + 1) + ' of 3' + (f[2] ? ' · your strength' : '');
     $('#fmtF').textContent = f[0];
     $('#fmtP').textContent = 'First post: “' + f[1] + '”';
     $('#fmtDots').querySelectorAll('i').forEach((d, n) => d.classList.toggle('on', n === fi));
@@ -1603,7 +1603,7 @@
     const head = labels.length === 1
       ? 'Your lowest mode is ' + labels[0] + '. Stop forcing it.'
       : 'Your lowest modes are ' + listJoin(labels) + '. Stop forcing them.';
-    return '<div class="eyebrow">Hand it off</div><p class="dq mt-3">' + esc(head) + '</p>' +
+    return '<div class="eyebrow">Get help</div><p class="dq mt-3">' + esc(head) + '</p>' +
       '<ul class="dlist mt-5">' + r.handOff.map(m => '<li><b>' + MODES[m].label + '</b><span>' + esc(HAND_MODE[m]) + '</span></li>').join('') +
       '<li><b>Also</b><span>' + esc(d.hand) + '</span></li></ul>' +
       '<a class="lnk mt-5 text-[15px] font-semibold" href="#rec">See your next step ↓</a>';
@@ -1677,7 +1677,7 @@
     mix = r.side ? [a.formats[0], a.formats[1], [SIDES[r.side].fmt, SIDES[r.side].post, true]] : a.formats;
     fi = 0; paintFormat(false);
 
-    $('#rSide').textContent = MODES[r.side || r.mode].side;
+    $('#rSide').textContent = MODES[r.mode].side;
     $('#rEnergy').textContent = ENERGY[r.energy];
     $('#rHead').textContent = a.head;
     $('#rAbout').textContent = a.about;
@@ -1693,7 +1693,7 @@
     $('#rDontAvs').innerHTML = avsHTML(opp.like);
     $('#rAsk').textContent = a.ask;
     $('#rSideText').textContent = r.side
-      ? 'Your ' + MODES[r.side].side + ' superpower: ' + SIDES[r.side].text
+      ? 'Your ' + MODES[r.side].side + ' strength: ' + SIDES[r.side].text
       : 'Your answers pointed clearly one way. Go all in on your top formats before adding anything else.';
 
     $('#dTitle').textContent = 'What being ' + aName(r.key) + ' really looks like';
