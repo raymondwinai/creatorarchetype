@@ -121,6 +121,8 @@
   .pill{ display:inline-flex; align-items:center; padding:5px 12px; border-radius:980px; font-size:13px; font-weight:600; white-space:nowrap; }
   .pill-accent{ background:var(--accent-soft); color:var(--accent-ink); }
   .pill-grey{ background:var(--fill); color:var(--mute); }
+  .chip{ display:inline-flex; align-items:baseline; gap:7px; padding:6px 12px; border-radius:980px; background:var(--fill); font-size:13.5px; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .chip small{ font:600 9.5px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); }
 
   /* ---------- NAV ---------- */
   .nav{ position:sticky; top:0; z-index:50; background:var(--glass);
@@ -500,7 +502,7 @@
           <ul class="deck-track b" id="deckB"></ul>
         </div>
       </div>
-      <p class="sr-only">The 8 creator types: The Host, The Confidant, The Commentator, The Narrator, The Director, The Curator, The Motivator and The Professor.</p>
+      <p class="sr-only">The 8 creator types: The Host, The Friend, The Truth Teller, The Storyteller, The Filmmaker, The Stylist, The Motivator and The Explainer.</p>
 
       <ul class="learn intro-learn max-w-[520px] enter d4" aria-label="What you'll find out">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your creator archetype, your character and your stats</span></li>
@@ -538,17 +540,17 @@
           <div class="clap-base"></div>
           <div class="slate-body">
             <div class="s-fig" id="slFig"></div>
-            <div class="s-row"><span>Type</span><b class="big" id="slName">The Confidant</b></div>
-            <div class="s-row"><span>Side</span><b id="slSide">Writer</b></div>
-            <div class="s-row"><span>Energy</span><b id="slEnergy">Steady</b></div>
+            <div class="s-row"><span>Your type</span><b class="big" id="slName">The Friend</b></div>
+            <div class="s-row"><span>Superpower</span><b id="slSide">Writing</b></div>
+            <div class="s-row"><span>Element</span><b id="slEnergy">Water</b></div>
           </div>
         </div>
       </div>
       <div class="lg:col-span-7">
         <div class="card glow float solid card-pad md:!p-10">
           <div class="eyebrow">That's a wrap</div>
-          <h2 class="t-large mt-3" tabindex="-1" data-focus>You're <span class="hl" id="gName">The Confidant</span>.</h2>
-          <p class="mt-3"><span class="pill pill-accent" id="gSide">with a Writer side</span></p>
+          <h2 class="t-large mt-3" tabindex="-1" data-focus>You're <span class="hl" id="gName">The Friend</span>.</h2>
+          <p class="mt-3"><span class="pill pill-accent" id="gSide">with a Writing superpower</span></p>
           <p class="t-section mt-4" id="gHead"></p>
           <p class="body mt-4">Your full result is ready: your character and stats, the creators you're most like, who not to copy, your three best formats with a first post for each, how to film as your type, what to say back to the voice in your head, and your next step.</p>
 
@@ -592,7 +594,7 @@
           <div class="reel-tag" aria-hidden="true"><span class="ca">CA</span><span>creator<b>archetype.com</b></span></div>
           <div class="reel-text">
             <div class="eyebrow" id="rHello">Your creator archetype</div>
-            <h1 class="reel-name" id="rName" tabindex="-1" data-focus>The Confidant</h1>
+            <h1 class="reel-name" id="rName" tabindex="-1" data-focus>The Friend</h1>
             <p class="reel-sub" id="rSub"></p>
             <button type="button" class="fmt" id="fmt">
               <span class="fmt-top"><span class="eyebrow !text-[11px]" id="fmtN">Format 1 of 3</span><span class="fmt-dots" id="fmtDots" aria-hidden="true"><i></i><i></i><i></i></span></span>
@@ -606,9 +608,8 @@
 
       <div class="lg:col-span-7">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="pill pill-accent" id="rSide">with a Writer side</span>
-          <span class="pill pill-grey" id="rMode">Talk</span>
-          <span class="pill pill-grey" id="rEnergy">Steady</span>
+          <span class="chip"><small>Superpower</small><span id="rSide">Writing</span></span>
+          <span class="chip"><small>Element</small><span id="rEnergy">Water</span></span>
         </div>
         <p class="t-large mt-5" id="rHead"></p>
         <p class="lead mt-4 max-w-[60ch]" id="rAbout"></p>
@@ -758,13 +759,13 @@
 
   /* ---------- Content ---------- */
   const MODES = {
-    talk:  { label: 'Talk',  side: 'Talker'  },
-    write: { label: 'Write', side: 'Writer'  },
-    show:  { label: 'Show',  side: 'Visual'  },
-    teach: { label: 'Teach', side: 'Teacher' }
+    talk:  { label: 'Talking', side: 'Talking'  },
+    write: { label: 'Writing', side: 'Writing'  },
+    show:  { label: 'Filming', side: 'Filming'  },
+    teach: { label: 'Teaching', side: 'Teaching' }
   };
   const MODE_ORDER = ['talk', 'write', 'show', 'teach'];
-  const ENERGY = { spark: 'Spark', steady: 'Steady' };
+  const ENERGY = { spark: 'Fire', steady: 'Water' };
   const ORDER = ['talk_spark', 'talk_steady', 'write_spark', 'write_steady', 'show_spark', 'show_steady', 'teach_spark', 'teach_steady'];
 
   const ARCH = {
@@ -784,7 +785,7 @@
       start: 'Quick-fire videos on your clients\' most common questions, with the energy you bring to a room.'
     },
     talk_steady: {
-      name: 'The Confidant', like: ['Oprah Winfrey', 'Steven Bartlett'],
+      name: 'The Friend', like: ['Oprah Winfrey', 'Steven Bartlett'],
       head: 'People tell you things they\'ve never told anyone.',
       about: 'You\'re calm, warm and easy to trust. On camera you feel like one person talking to another, not a show.',
       strength: 'Trust. People feel they know you before they meet you, so a first meeting feels like a second one.',
@@ -799,7 +800,7 @@
       start: 'A sit-down conversation series, filmed like you\'re talking to one client.'
     },
     write_spark: {
-      name: 'The Commentator', like: ['Scott Galloway', 'Codie Sanchez', 'Simon Cowell'],
+      name: 'The Truth Teller', like: ['Scott Galloway', 'Codie Sanchez', 'Simon Cowell'],
       head: 'You say what everyone\'s thinking, first.',
       about: 'You have opinions and the words to land them. You notice what\'s wrong in your industry and you\'re not afraid to say it.',
       strength: 'A point of view. Clear, strong takes are why people follow someone, and you have them.',
@@ -814,7 +815,7 @@
       start: 'A weekly take on what your industry gets wrong, backed with real examples.'
     },
     write_steady: {
-      name: 'The Narrator', like: ['Simon Sinek', 'Naval Ravikant'],
+      name: 'The Storyteller', like: ['Simon Sinek', 'Naval Ravikant'],
       head: 'You put into words what people only feel.',
       about: 'You think before you speak, and it shows. One line from you can stay with someone all day.',
       strength: 'Depth. You can name what your client is feeling better than they can, and that makes them feel understood.',
@@ -829,7 +830,7 @@
       start: 'Your best lines turned into 7-second text videos and carousels, plus short voiceovers.'
     },
     show_spark: {
-      name: 'The Director', like: ['Casey Neistat', 'MrBeast', 'Peter McKinnon'],
+      name: 'The Filmmaker', like: ['Casey Neistat', 'MrBeast', 'Peter McKinnon'],
       head: 'You think in shots.',
       about: 'Before you\'ve said a word, you\'ve pictured how it should look. You love making something people can\'t scroll past.',
       strength: 'Stopping power. Your visuals win attention most people in your field have to beg for.',
@@ -844,7 +845,7 @@
       start: 'A few signature pieces with a strong look, and quicker posts in between so you post often.'
     },
     show_steady: {
-      name: 'The Curator', like: ['Matt D\'Avella', 'Marie Kondo'],
+      name: 'The Stylist', like: ['Matt D\'Avella', 'Marie Kondo'],
       head: 'Your feed has a mood.',
       about: 'You notice light, colour and detail. Your work is calm, considered and recognisable at a glance.',
       strength: 'Taste. A consistent look makes people trust you before they read a word.',
@@ -874,7 +875,7 @@
       start: 'A myth-buster and list series that gets people to act.'
     },
     teach_steady: {
-      name: 'The Professor', like: ['Ali Abdaal', 'Andrew Huberman'],
+      name: 'The Explainer', like: ['Ali Abdaal', 'Andrew Huberman'],
       head: 'You make the confusing parts clear.',
       about: 'When someone\'s lost in the jargon, you slow down and break it into steps. People don\'t just like you, they trust you.',
       strength: 'Clarity. You make complicated things simple without making anyone feel stupid.',
@@ -944,7 +945,7 @@
              fmt: 'Step-by-step carousel', post: 'How [what you do] works, in 6 slides' }
   };
 
-  const ZONES = { lane: 'Your lane', side: 'Your side', stretch: 'Stretch', hand: 'Hand it off' };
+  const ZONES = { lane: 'Your lane', side: 'Superpower', stretch: 'Stretch', hand: 'Hand it off' };
 
   /* ---------- One layer deeper: per type ---------- */
   const DEEP = {
@@ -1257,7 +1258,7 @@
       if (r.stage === 'grow') out.push(stageLine.grow);
       else if (r.stage === 'start') out.push('You\'re just starting out, a good time to build your own system.');
       else if (r.stage === 'est') out.push(stageLine.est);
-      out.push('Core Studio starts from your type, so what it suggests fits a ' + shortName(r.key) + '.');
+      out.push('Core Studio starts from your type, so what it suggests fits ' + aName(r.key) + '.');
     } else {
       out.push('You want a proper studio and crew when you\'ve got something to record.');
       out.push(r.mode === 'talk'
@@ -1270,7 +1271,8 @@
 
   const listJoin = arr => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
   const shortName = key => ARCH[key].name.replace(/^The /, '');
-  const sideLabel = r => r.side ? 'with a ' + MODES[r.side].side + ' side' : 'Pure ' + shortName(r.key);
+  const aName = key => (/^[AEIOU]/.test(shortName(key)) ? 'an ' : 'a ') + shortName(key);
+  const sideLabel = r => r.side ? 'with a ' + MODES[r.side].side + ' superpower' : 'Pure ' + shortName(r.key);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const glyphSVG = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + GLYPH[key] + '"/></svg>';
   const initials = n => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
@@ -1425,7 +1427,7 @@
     const r = compute();
     $('#slName').textContent = r.a.name;
     $('#slFig').innerHTML = charHTML(r.key, { video: !reduce, eager: true });
-    $('#slSide').textContent = r.side ? MODES[r.side].side : 'None, pure ' + shortName(r.key);
+    $('#slSide').textContent = MODES[r.side || r.mode].side;
     $('#slEnergy').textContent = ENERGY[r.energy];
     $('#gName').textContent = r.a.name;
     $('#gSide').textContent = sideLabel(r);
@@ -1461,7 +1463,7 @@
   }
 
   const typeLabelOf = r => r.a.name + (r.side ? ' + ' + MODES[r.side].side : ' (pure)');
-  const detailsOf = r => [shortName(r.key) + (r.side ? ', ' + MODES[r.side].side + ' side' : ', pure'),
+  const detailsOf = r => [shortName(r.key) + (r.side ? ', ' + MODES[r.side].side + ' superpower' : ', pure'),
     ENERGY[r.energy].toLowerCase(), STAGE_WORD[r.stage], NEED_WORD[r.need], CAM_WORD[r.cam],
     'voice: ' + IMP_WORD[r.imp], 'from: ' + source].join(' · ');
   const STAGE_WORD = { est: 'established', grow: 'growing', start: 'starting out' };
@@ -1506,8 +1508,8 @@
   function statsHTML(r) {
     const total = (r.spark + r.steady) || 1;
     const sp = Math.round(100 * r.spark / total), st = 100 - sp, dom = r.energy;
-    const energy = '<div class="st"><div class="st-h"><span>Energy</span><span class="hint">How you come across</span></div>' +
-      '<div class="split"><span class="' + (dom === 'spark' ? 'on' : '') + '">Spark ' + sp + '%</span><span class="' + (dom === 'steady' ? 'on' : '') + '">' + st + '% Steady</span></div>' +
+    const energy = '<div class="st"><div class="st-h"><span>Element</span><span class="hint">How you come across</span></div>' +
+      '<div class="split"><span class="' + (dom === 'spark' ? 'on' : '') + '">' + ENERGY.spark + ' ' + sp + '%</span><span class="' + (dom === 'steady' ? 'on' : '') + '">' + st + '% ' + ENERGY.steady + '</span></div>' +
       '<span class="sbar"><i class="' + (dom === 'steady' ? 'r' : '') + '" style="--w:' + ((dom === 'steady' ? st : sp) / 100) + '"></i></span></div>';
     // Ranked top to bottom, each with its zone.
     const rows = r.ranked.map(m => {
@@ -1517,9 +1519,9 @@
       return '<div class="mrow' + cls + '"><span class="ml">' + MODES[m].label + '<span class="zn">' + ZONES[z] + '</span></span>' +
         '<span class="mbar"><i style="--w:' + (pct / 100) + '"></i></span><span class="pc">' + pct + '%</span></div>';
     }).join('');
-    const sideNote = r.side ? '<span class="pill pill-accent !text-[11.5px] !py-[3px]">' + MODES[r.side].side + ' side</span>' : '<span class="pill pill-grey !text-[11.5px] !py-[3px]">Pure</span>';
+    const sideNote = r.side ? '' : '<span class="pill pill-grey !text-[11.5px] !py-[3px]">Pure</span>';
     return energy + '<div class="st"><div class="st-h"><span>How you create</span>' + sideNote + '</div>' + rows +
-      '<p class="hint mt-4">Lead with your lane, mix in your side, use your stretch when you\'re stuck, and get help with what\'s marked "hand it off".</p></div>';
+      '<p class="hint mt-4">Lead with your lane, mix in your superpower, use your stretch when you\'re stuck, and get help with what\'s marked "hand it off".</p></div>';
   }
 
   function famHTML(names) {
@@ -1540,7 +1542,7 @@
 
   function paintFormat(animate) {
     const f = mix[fi];
-    $('#fmtN').textContent = 'Format ' + (fi + 1) + ' of 3' + (f[2] ? ' · your side' : '');
+    $('#fmtN').textContent = 'Format ' + (fi + 1) + ' of 3' + (f[2] ? ' · your superpower' : '');
     $('#fmtF').textContent = f[0];
     $('#fmtP').textContent = 'First post: “' + f[1] + '”';
     $('#fmtDots').querySelectorAll('i').forEach((d, n) => d.classList.toggle('on', n === fi));
@@ -1555,17 +1557,17 @@
   let deepTab = 'cam';
   const box = (label, text, cls) => '<div class="dbox' + (cls ? ' ' + cls : '') + '"><div class="eyebrow">' + esc(label) + '</div><p>' + esc(text) + '</p></div>';
   function deepHTML(tab, r) {
-    const d = DEEP[r.key], who = shortName(r.key);
+    const d = DEEP[r.key], who = aName(r.key);
     if (tab === 'cam') {
-      return '<div class="eyebrow">How a ' + esc(who) + ' should film</div><p class="dq mt-3">' + esc(d.cam) + '</p>' +
+      return '<div class="eyebrow">How ' + esc(who) + ' should film</div><p class="dq mt-3">' + esc(d.cam) + '</p>' +
         '<div class="mt-6">' + box(CAM_TIP[r.cam][0], CAM_TIP[r.cam][1]) + '</div>';
     }
     if (tab === 'imp') {
       return '<div class="eyebrow">The voice you hear before you post</div><p class="dq mt-3">“' + esc(IMP[r.imp][0]) + '”</p>' +
-        '<div class="dgrid mt-6">' + box('Say this back', IMP[r.imp][1], 'good') + box('As a ' + who, d.imp) + '</div>';
+        '<div class="dgrid mt-6">' + box('Say this back', IMP[r.imp][1], 'good') + box('As ' + who, d.imp) + '</div>';
     }
     if (tab === 'flop') {
-      return '<div class="eyebrow">Your post got 12 views</div><p class="dq mt-3">What a ' + esc(who) + ' tends to do, and what to do instead.</p>' +
+      return '<div class="eyebrow">Your post got 12 views</div><p class="dq mt-3">What ' + esc(who) + ' tends to do, and what to do instead.</p>' +
         '<div class="dgrid mt-6">' + box('What you tend to do', d.flopTend, 'dim') + box('Do this instead', d.flopDo, 'good') + '</div>';
     }
     if (tab === 'money') {
@@ -1650,8 +1652,7 @@
     mix = r.side ? [a.formats[0], a.formats[1], [SIDES[r.side].fmt, SIDES[r.side].post, true]] : a.formats;
     fi = 0; paintFormat(false);
 
-    $('#rSide').textContent = sideLabel(r);
-    $('#rMode').textContent = MODES[r.mode].label;
+    $('#rSide').textContent = MODES[r.side || r.mode].side;
     $('#rEnergy').textContent = ENERGY[r.energy];
     $('#rHead').textContent = a.head;
     $('#rAbout').textContent = a.about;
@@ -1667,10 +1668,10 @@
     $('#rDontAvs').innerHTML = avsHTML(opp.like);
     $('#rAsk').textContent = a.ask;
     $('#rSideText').textContent = r.side
-      ? 'Your ' + MODES[r.side].side + ' side: ' + SIDES[r.side].text
+      ? 'Your ' + MODES[r.side].side + ' superpower: ' + SIDES[r.side].text
       : 'Your answers pointed clearly one way. Go all in on your top formats before adding anything else.';
 
-    $('#dTitle').textContent = 'What being a ' + shortName(r.key) + ' really looks like';
+    $('#dTitle').textContent = 'What being ' + aName(r.key) + ' really looks like';
     deepTab = 'cam'; paintDeep(false);
 
     const o = OFFERS[r.offer];
@@ -1778,9 +1779,9 @@
     let y = 1240;
     const total = (r.spark + r.steady) || 1, sp = Math.round(100 * r.spark / total), st = 100 - sp;
     ctx.font = '600 28px ' + SANS; ctx.fillStyle = r.energy === 'spark' ? '#EDB266' : '#857f75';
-    ctx.fillText('SPARK ' + sp + '%', P, y);
+    ctx.fillText(ENERGY.spark.toUpperCase() + ' ' + sp + '%', P, y);
     ctx.textAlign = 'right'; ctx.fillStyle = r.energy === 'steady' ? '#EDB266' : '#857f75';
-    ctx.fillText(st + '% STEADY', W - P, y); ctx.textAlign = 'left';
+    ctx.fillText(st + '% ' + ENERGY.steady.toUpperCase(), W - P, y); ctx.textAlign = 'left';
     bar(ctx, P, y + 22, W - 2 * P, 18, (r.energy === 'steady' ? st : sp) / 100, r.energy === 'steady', bronze);
     y += 100;
     MODE_ORDER.forEach(m => {
