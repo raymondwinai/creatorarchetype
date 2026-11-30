@@ -214,8 +214,7 @@
   .pc-idx.br{ bottom:14px; right:14px; transform:rotate(180deg); }
   .pc-fig{ flex:1; min-height:0; display:flex; align-items:flex-end; justify-content:center; padding:6px 10px 0; }
   .pc-fig img{ height:100%; width:auto; max-width:100%; object-fit:contain; }
-  .pc-name{ margin-top:6px; text-align:center; font:500 15px/1.15 var(--display); letter-spacing:-.015em; white-space:nowrap; }
-  .pc-mode{ margin:3px 0 30px; text-align:center; font:600 9.5px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--accent-ink); }
+  .pc-name{ margin:6px 0 38px; text-align:center; font:500 15px/1.15 var(--display); letter-spacing:-.015em; white-space:nowrap; }
   @keyframes deckX{ to{ transform:translateX(-50%); } }
   @keyframes deckY{ to{ transform:translateY(-50%); } }
   @keyframes deckYr{ from{ transform:translateY(-50%); } to{ transform:translateY(0); } }
@@ -1469,13 +1468,13 @@
 
   /* ---------- Intro deck: the 8 as playing cards, each set twice so the loop is seamless ---------- */
   function deckCard(k) {
-    const n = ORDER.indexOf(k), parts = k.split('_'), idx = String(n + 1).padStart(2, '0');
+    const n = ORDER.indexOf(k), idx = String(n + 1).padStart(2, '0');
     // Top-left corner: number and the mode's symbol, like a card's rank and suit. Bottom-right: the number only, so long names fit.
     const corner = pos => '<span class="pc-idx ' + pos + '">' + idx + (pos === 'tl' ? glyphSVG(k) : '') + '</span>';
     return '<li class="pcard-w"><div class="pcard" style="--tilt:' + (n % 2 ? 1.4 : -1.4) + 'deg">' + corner('tl') +
       '<span class="pc-fig">' + charHTML(k, { eager: true }) + '</span>' +
       '<span class="pc-name">' + esc(ARCH[k].name) + '</span>' +
-      '<span class="pc-mode">' + MODES[parts[0]].label + ' · ' + ENERGY[parts[1]] + '</span>' + corner('br') + '</div></li>';
+      corner('br') + '</div></li>'; // no way or element on the front page, so the result stays a surprise
   }
   const deckSet = keys => keys.map(deckCard).join('');
   const DECK_B = ORDER.slice(4).concat(ORDER.slice(0, 4)).reverse();
