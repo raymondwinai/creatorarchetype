@@ -185,6 +185,9 @@
   .intro-grid{ display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"top" "deck" "learn"; padding-block:58px 44px; }
   .intro-top{ grid-area:top; }
   .intro-lead{ margin-top:20px; }
+  /* the pile of advice, smaller and quieter than the line that lands */
+  .t-hero .noise{ display:block; margin-bottom:.32em; font-size:.5em; line-height:1.25; letter-spacing:-.015em; }
+  .intro-lead .ask{ color:var(--ink); font-weight:600; }
   .intro-cta{ margin-top:28px; }
   .intro-learn{ grid-area:learn; margin-top:28px; }
 
@@ -535,8 +538,8 @@
   <div class="wrap">
     <div class="intro-grid">
       <div class="intro-top">
-        <h1 class="t-hero enter d1" tabindex="-1" data-focus><span class="soft">Post daily. Start a podcast. Go viral.</span><br />No wonder you're <span class="hl">overwhelmed.</span></h1>
-        <p class="lead intro-lead max-w-[520px] enter d2">Most advice is pointless until you know what type of creator you are. Find yours, and build a personal brand that fits you.</p>
+        <h1 class="t-hero enter d1" tabindex="-1" data-focus><span class="soft noise">Post daily. Start a podcast. Use this hook. Use this format. Go viral...</span>No wonder you're <span class="hl">overwhelmed.</span></h1>
+        <p class="lead intro-lead max-w-[520px] enter d2">Most advice is pointless until you know your type. There are 8 types of creator archetypes. <b class="ask">Which one are you?</b></p>
         <div class="intro-cta flex flex-wrap items-center gap-x-5 gap-y-3 enter d3">
           <button type="button" class="btn btn-primary" id="startBtn">Start the quiz <span aria-hidden="true">→</span></button>
           <span class="hint">Free · 14 questions · about 3 minutes</span>
