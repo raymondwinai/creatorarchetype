@@ -363,7 +363,7 @@
   .sbar i{ position:absolute; inset:0; border-radius:10px; background:var(--grad); transform:scaleX(0); transform-origin:left center; transition:transform 1.1s var(--ease); }
   .sbar i.r{ transform-origin:right center; }
   .stats.go .sbar i{ transform:scaleX(var(--w)); }
-  /* Rings: one ring per way of making content, ranked outside-in, on a bronze scale from your superpower (brightest) to get help (dimmest). */
+  /* Rings: one ring per way of making content, ranked outside-in, on a bronze scale from your superpower (brightest) to hand it off (dimmest). */
   .rings{ position:relative; width:100%; max-width:420px; margin:8px auto 0; }
   .rings svg{ display:block; width:100%; height:auto; overflow:visible; }
   .rings .trk{ fill:none; stroke:rgba(255,255,255,.06); stroke-width:20; stroke-linecap:round; }
@@ -665,7 +665,7 @@
       <p class="body lg:col-span-5 lg:self-end" id="rSideText"></p>
     </div>
 
-    <!-- One layer deeper: camera, inner voice, flops, money, get help -->
+    <!-- One layer deeper: camera, inner voice, flops, money, hand it off -->
     <div class="mt-16 md:mt-20" id="deep">
       <div class="eyebrow">One layer deeper</div>
       <h2 class="t-large mt-2" id="dTitle">How you really work</h2>
@@ -674,7 +674,7 @@
         <button type="button" class="dtab" role="tab" id="dt-imp" aria-controls="dPanel" data-tab="imp">Your inner voice</button>
         <button type="button" class="dtab" role="tab" id="dt-flop" aria-controls="dPanel" data-tab="flop">When a post flops</button>
         <button type="button" class="dtab" role="tab" id="dt-money" aria-controls="dPanel" data-tab="money">Your money story</button>
-        <button type="button" class="dtab" role="tab" id="dt-hand" aria-controls="dPanel" data-tab="hand">Get help</button>
+        <button type="button" class="dtab" role="tab" id="dt-hand" aria-controls="dPanel" data-tab="hand">Hand it off</button>
       </div>
       <div class="card card-pad md:!p-10 mt-4 dpanel" role="tabpanel" id="dPanel" tabindex="0"></div>
     </div>
@@ -949,8 +949,8 @@
              fmt: 'Step-by-step carousel', post: 'How [what you do] works, in 6 slides' }
   };
 
-  // Your four ways, best to least: the one you're best at, the next one, one to practise, one to get help with.
-  const ZONES = { lane: 'Superpower', side: 'Strength', stretch: 'Room to grow', hand: 'Get help' };
+  // Your four ways, best to least: the one you're best at, the next one, one to practise, one to hand to someone else.
+  const ZONES = { lane: 'Superpower', side: 'Strength', stretch: 'Room to grow', hand: 'Hand it off' };
 
   /* ---------- One layer deeper: per type ---------- */
   const DEEP = {
@@ -1236,7 +1236,7 @@
     else if (need === 'dfy') { if (stage === 'start') { offer = 'core'; heldBack = true; } else offer = 'dfy'; }
     else offer = (stage === 'est') ? 'dfy' : 'core';
 
-    // Zones, top to bottom: superpower (top), strength (needs 2+ answers), room to grow, get help (the lowest).
+    // Zones, top to bottom: superpower (top), strength (needs 2+ answers), room to grow, hand it off (the lowest).
     const low = Math.min.apply(null, MODE_ORDER.map(m => votes[m]));
     const zone = {};
     ranked.forEach((m, n) => {
@@ -1541,7 +1541,7 @@
     const sp = Math.round(100 * r.spark / total), st = 100 - sp, dom = r.energy;
     const sideNote = r.side ? '' : '<span class="pill pill-grey !text-[11.5px] !py-[3px]">Pure</span>';
     const ways = '<div class="st"><div class="st-h"><span>How you create</span>' + sideNote + '</div>' + ringsHTML(r) +
-      '<p class="hint mt-3">Lead with your superpower, mix in your strength, practise what has room to grow, and get help with the rest.</p></div>';
+      '<p class="hint mt-3">Lead with your superpower, mix in your strength, practise what has room to grow, and hand off the rest.</p></div>';
     const energy = '<div class="st"><div class="st-h"><span>Element</span><span class="hint">How you come across</span></div>' +
       '<div class="split"><span class="' + (dom === 'spark' ? 'on' : '') + '">' + ENERGY.spark + ' ' + sp + '%</span><span class="' + (dom === 'steady' ? 'on' : '') + '">' + st + '% ' + ENERGY.steady + '</span></div>' +
       '<span class="sbar"><i class="' + (dom === 'steady' ? 'r' : '') + '" style="--w:' + ((dom === 'steady' ? st : sp) / 100) + '"></i></span></div>';
@@ -1603,7 +1603,7 @@
     const head = labels.length === 1
       ? 'Your lowest mode is ' + labels[0] + '. Stop forcing it.'
       : 'Your lowest modes are ' + listJoin(labels) + '. Stop forcing them.';
-    return '<div class="eyebrow">Get help</div><p class="dq mt-3">' + esc(head) + '</p>' +
+    return '<div class="eyebrow">Hand it off</div><p class="dq mt-3">' + esc(head) + '</p>' +
       '<ul class="dlist mt-5">' + r.handOff.map(m => '<li><b>' + MODES[m].label + '</b><span>' + esc(HAND_MODE[m]) + '</span></li>').join('') +
       '<li><b>Also</b><span>' + esc(d.hand) + '</span></li></ul>' +
       '<a class="lnk mt-5 text-[15px] font-semibold" href="#rec">See your next step ↓</a>';
