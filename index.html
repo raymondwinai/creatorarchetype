@@ -845,67 +845,68 @@
     }
   };
 
-  // Everyday situations, not content habits, so the answers don't give away the type.
+  // Plain, everyday questions (several adapted from the first Creator Archetype quiz), so people who
+  // don't post yet can still answer. Answers are shuffled for each person, so A isn't always the same type.
   // m = mode vote (tie = order used to break a tie), e/p = energy points (etie breaks an energy tie),
-  // stage / need = the business questions. Answer order is mixed on purpose.
+  // stage / need = the business questions (fixed: kept in this order).
   const Q = [
-    { part: 1, tie: 3, q: 'A friend asks about the best trip you\'ve ever taken. What happens next?', o: [
-      ['They get the full story, with impressions of everyone I met.', { m: 'talk' }],
-      ['I send them my photos and a few videos.', { m: 'show' }],
-      ['I send them my itinerary so they can do it too.', { m: 'teach' }],
-      ['I send a long message later, once I\'ve thought about it.', { m: 'write' }] ] },
-    { part: 1, q: 'You walk into a party where you know nobody. You…', o: [
-      ['Find one person and have a proper chat.', { e: 'steady', p: 1 }],
-      ['Introduce yourself to the biggest group in the room.', { e: 'spark', p: 2 }],
-      ['Hang back by the food and let people come to you.', { e: 'steady', p: 2 }],
-      ['Find the host, crack a joke, see where the night goes.', { e: 'spark', p: 1 }] ] },
-    { part: 1, tie: 1, q: 'What do friends usually message you about?', o: [
-      ['Where to go, what to wear, how to make it look good.', { m: 'show' }],
-      ['Something on their mind they want to talk through.', { m: 'talk' }],
-      ['How to actually do the thing: forms, apps, plans.', { m: 'teach' }],
-      ['Help wording a tricky message.', { m: 'write' }] ] },
-    { part: 1, tie: 4, q: 'You\'re presenting to 50 people tomorrow. What\'s your secret weapon?', o: [
-      ['Slides that look incredible.', { m: 'show' }],
-      ['A clear framework they can take away.', { m: 'teach' }],
-      ['Nothing written down. I\'m better off the cuff.', { m: 'talk' }],
-      ['A script I\'ve rewritten five times.', { m: 'write' }] ] },
-    { part: 1, q: 'Your friends would say your stories are…', o: [
-      ['Calm and precise. Not a word wasted.', { e: 'steady', p: 2 }],
-      ['Funny, and the punchline always lands.', { e: 'spark', p: 1 }],
-      ['Warm, with the little details that matter.', { e: 'steady', p: 1 }],
-      ['Loud, fast and slightly exaggerated.', { e: 'spark', p: 2 }] ] },
-    { part: 1, tie: 5, q: 'Your flight\'s delayed three hours. How do you pass the time?', o: [
-      ['Notes app open: ideas, lists, half-finished thoughts.', { m: 'write' }],
-      ['Chatting to whoever\'s sitting next to me.', { m: 'talk' }],
-      ['Working out how the airline could run this better.', { m: 'teach' }],
-      ['Taking photos of the light, the people, the planes.', { m: 'show' }] ] },
-    { part: 1, etie: true, q: 'Something goes wrong in a meeting. You…', o: [
-      ['Jump in and rally everyone.', { e: 'spark', p: 2 }],
-      ['Quietly fix it afterwards.', { e: 'steady', p: 2 }],
-      ['Crack a joke to break the tension.', { e: 'spark', p: 1 }],
-      ['Stay calm and steady the room.', { e: 'steady', p: 1 }] ] },
-    { part: 1, tie: 6, q: 'Someone\'s wrong on the internet. What do you do?', o: [
-      ['Look up the facts and explain, politely.', { m: 'teach' }],
-      ['Make a meme about it.', { m: 'show' }],
-      ['Draft the perfect reply… then maybe delete it.', { m: 'write' }],
-      ['Rant about it to whoever\'s nearby.', { m: 'talk' }] ] },
+    { part: 1, tie: 1, q: 'You\'ve got an idea you want to share. What do you do first?', o: [
+      ['Talk about it with someone straight away.', { m: 'talk' }],
+      ['Write it down to work out what I think.', { m: 'write' }],
+      ['Picture how it would look.', { m: 'show' }],
+      ['Break it into simple steps.', { m: 'teach' }] ] },
+    { part: 1, q: 'You walk into a party where you don\'t know anyone. What do you do?', o: [
+      ['Go up to a group and introduce myself.', { e: 'spark', p: 2 }],
+      ['Make a joke to get a conversation going.', { e: 'spark', p: 1 }],
+      ['Find one person and have a good chat.', { e: 'steady', p: 1 }],
+      ['Stay near the edge and let people come to me.', { e: 'steady', p: 2 }] ] },
+    { part: 1, tie: 3, q: 'What are you known for among friends or colleagues?', o: [
+      ['Being easy to talk to.', { m: 'talk' }],
+      ['Always finding the right words.', { m: 'write' }],
+      ['Having great taste.', { m: 'show' }],
+      ['Explaining things simply.', { m: 'teach' }] ] },
+    { part: 1, tie: 5, q: 'A friend asks about your last holiday. What do you do?', o: [
+      ['Tell them all about it, there and then.', { m: 'talk' }],
+      ['Send them a long message about it later.', { m: 'write' }],
+      ['Show them my photos and videos.', { m: 'show' }],
+      ['Send them a list of tips to plan their own.', { m: 'teach' }] ] },
+    { part: 1, q: 'When you tell a story, how do you usually tell it?', o: [
+      ['Loud and lively, with lots of hand movements.', { e: 'spark', p: 2 }],
+      ['Quick and funny.', { e: 'spark', p: 1 }],
+      ['Warm and personal.', { e: 'steady', p: 1 }],
+      ['Calm and to the point.', { e: 'steady', p: 2 }] ] },
+    { part: 1, tie: 4, q: 'When you\'re stuck on a problem, what helps most?', o: [
+      ['Talking it through out loud.', { m: 'talk' }],
+      ['Writing it down or journalling.', { m: 'write' }],
+      ['A change of scenery, or looking at something inspiring.', { m: 'show' }],
+      ['Researching it and making a plan.', { m: 'teach' }] ] },
+    { part: 1, etie: true, q: 'Something goes wrong at work. What do you do?', o: [
+      ['Take charge and get everyone moving.', { e: 'spark', p: 2 }],
+      ['Lighten the mood, then sort it out.', { e: 'spark', p: 1 }],
+      ['Stay calm and help everyone settle.', { e: 'steady', p: 1 }],
+      ['Quietly fix it in the background.', { e: 'steady', p: 2 }] ] },
+    { part: 1, tie: 6, q: 'You have to give a talk tomorrow. How do you prepare?', o: [
+      ['Know my main points and just speak naturally.', { m: 'talk' }],
+      ['Write out exactly what I\'ll say.', { m: 'write' }],
+      ['Make the slides look great.', { m: 'show' }],
+      ['Build a clear structure people can follow.', { m: 'teach' }] ] },
     { part: 1, q: 'Pick a weekend.', o: [
-      ['A festival: crowds, music, something new.', { e: 'spark', p: 1 }],
-      ['A long lunch with a few good people.', { e: 'steady', p: 1 }] ] },
-    { part: 1, tie: 2, q: 'Back in school, what came easiest?', o: [
-      ['Art, design, anything visual.', { m: 'show' }],
-      ['Debates and speaking up in class.', { m: 'talk' }],
-      ['Essays and creative writing.', { m: 'write' }],
-      ['Helping friends get the homework.', { m: 'teach' }] ] },
-    { part: 2, q: 'Be honest: how\'s business at the moment?', o: [
-      ['Busy. Referrals keep me booked.', { stage: 'est' }],
-      ['Good, but I want more people to know about me.', { stage: 'grow' }],
-      ['Early days. I\'m still getting started.', { stage: 'start' }] ] },
-    { part: 2, q: 'How do you feel about making content yourself?', o: [
-      ['I\'d rather someone else handled it. I\'ll just turn up.', { need: 'dfy' }],
+      ['Busy and fun, trying something new.', { e: 'spark', p: 1 }],
+      ['Slow and easy, with a few close friends.', { e: 'steady', p: 1 }] ] },
+    { part: 1, tie: 2, q: 'Which compliment would mean the most to you?', o: [
+      ['“You always make my day.”', { m: 'talk' }],
+      ['“You put into words exactly what I was feeling.”', { m: 'write' }],
+      ['“I can always tell when something\'s yours.”', { m: 'show' }],
+      ['“You explained that better than anyone.”', { m: 'teach' }] ] },
+    { part: 2, fixed: true, q: 'How\'s your business doing right now?', o: [
+      ['Busy. Most clients come from referrals.', { stage: 'est' }],
+      ['Doing well, but I want more people to know about me.', { stage: 'grow' }],
+      ['Just getting started.', { stage: 'start' }] ] },
+    { part: 2, fixed: true, q: 'How do you feel about making content?', o: [
+      ['I\'d rather someone did it for me. I\'ll just show up.', { need: 'dfy' }],
       ['I want to learn to do it well myself.', { need: 'coach' }],
       ['I can do it. I just need a proper studio and crew.', { need: 'studio' }],
-      ['Not sure yet.', { need: 'unsure' }] ] }
+      ['I\'m not sure yet.', { need: 'unsure' }] ] }
   ];
   const tagged = key => Q.map((q, i) => (key in q.o[0][1] ? i : -1)).filter(i => i >= 0);
   const MODE_QS = tagged('m'), ENERGY_QS = tagged('e');
@@ -953,12 +954,16 @@
 
   /* ---------- State ---------- */
   const saved = store.get('sessionStorage', QUIZ_KEY);
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const newOrder = () => Q.map(q => { const idx = q.o.map((_, n) => n); return q.fixed ? idx : shuffle(idx); });
+  const orderOk = o => Array.isArray(o) && o.length === Q.length && o.every((x, i) => Array.isArray(x) && x.length === Q[i].o.length);
   const state = {
     i: 0,
     answers: (saved && Array.isArray(saved.answers) && saved.answers.length === Q.length) ? saved.answers : new Array(Q.length).fill(null),
+    order: saved && orderOk(saved.order) ? saved.order : newOrder(),
     unlocked: !!(saved && saved.unlocked)
   };
-  const save = () => store.set('sessionStorage', QUIZ_KEY, { answers: state.answers, unlocked: state.unlocked });
+  const save = () => store.set('sessionStorage', QUIZ_KEY, { answers: state.answers, order: state.order, unlocked: state.unlocked });
   const pick = i => Q[i].o[state.answers[i]][1];
   const complete = () => state.answers.every(a => a !== null);
 
@@ -1095,18 +1100,19 @@
     hudTake.textContent = 'TAKE ' + String(state.i + 1).padStart(2, '0') + '/' + String(Q.length).padStart(2, '0');
     qText.textContent = q.q;
     qOpts.innerHTML = '';
-    q.o.forEach((o, idx) => {
+    state.order[state.i].forEach((idx, pos) => {
       const b = document.createElement('button');
       const on = state.answers[state.i] === idx;
       b.type = 'button';
+      b.dataset.idx = idx;
       b.className = 'opt' + (on ? ' on' : '');
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.innerHTML = '<span class="k" aria-hidden="true">' + LETTERS[idx] + '</span><span class="t"></span>';
-      b.querySelector('.t').textContent = o[0];
+      b.innerHTML = '<span class="k" aria-hidden="true">' + LETTERS[pos] + '</span><span class="t"></span>';
+      b.querySelector('.t').textContent = q.o[idx][0];
       b.addEventListener('click', () => choose(idx));
       qOpts.appendChild(b);
       if (!reduce && b.animate) b.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 420, delay: 70 + idx * 50, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+        { duration: 420, delay: 70 + pos * 50, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
     });
     $('#qBack').textContent = state.i === 0 ? '← Back to start' : '← Back';
     if (!reduce && qSlide.animate && dir) {
@@ -1126,7 +1132,7 @@
   function choose(idx) {
     if (advancing) return;
     state.answers[state.i] = idx; save();
-    qOpts.querySelectorAll('.opt').forEach((b, n) => { b.classList.toggle('on', n === idx); b.setAttribute('aria-pressed', n === idx ? 'true' : 'false'); });
+    qOpts.querySelectorAll('.opt').forEach(b => { const on = Number(b.dataset.idx) === idx; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     advancing = true;
     setTimeout(() => {
       leaveQ(1, () => {
@@ -1152,7 +1158,7 @@
     const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
     let n = parseInt(e.key, 10);
     if (isNaN(n)) n = 'abcd'.indexOf(String(e.key).toLowerCase()) + 1;
-    if (n >= 1 && n <= Q[state.i].o.length) { e.preventDefault(); choose(n - 1); }
+    if (n >= 1 && n <= Q[state.i].o.length) { e.preventDefault(); choose(state.order[state.i][n - 1]); }
   });
 
   /* ---------- That's a wrap: slate, then details ---------- */
@@ -1338,7 +1344,7 @@
   }
 
   $('#retake').addEventListener('click', () => {
-    state.answers = new Array(Q.length).fill(null); state.unlocked = false; state.i = 0; save();
+    state.answers = new Array(Q.length).fill(null); state.order = newOrder(); state.unlocked = false; state.i = 0; save();
     show('s-quiz'); renderQ(1); qText.focus({ preventScroll: true });
   });
 
