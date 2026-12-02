@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Which creator are you? | Creator Archetype</title>
-<meta name="description" content="Too much creator advice, and none of it fits? Fourteen quick questions. Find your creator archetype, the famous creators you're most like, the content formats that suit you, and how to film as your type. Free, about 3 minutes." />
+<meta name="description" content="There are 8 kinds of creators. What type are you? Find your creator archetype, the famous creators you're most like, where you shine (on camera, at events, in carousels) and what to post. Free, about 3 minutes." />
 <link rel="canonical" href="https://creatorarchetype.com/" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://creatorarchetype.com/" />
@@ -214,8 +214,7 @@
   .intro-grid{ display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"top" "deck" "learn"; padding-block:58px 44px; }
   .intro-top{ grid-area:top; }
   .intro-lead{ margin-top:20px; }
-  /* the pile of advice, smaller and quieter than the line that lands */
-  .t-hero .noise{ display:block; margin-bottom:.32em; font-size:.5em; line-height:1.25; letter-spacing:-.015em; }
+  .for-h{ font:600 12.5px/1.2 var(--sans, inherit); letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); }
   .intro-lead .ask{ color:var(--ink); font-weight:600; }
   .intro-cta{ margin-top:28px; }
   .intro-learn{ grid-area:learn; margin-top:28px; }
@@ -392,7 +391,7 @@
   /* Character clips (assets/characters/<slug>.mp4, 936x1200). The still's frame is the clip's lower-middle 77.3%, so the clip is drawn
      129.4% tall (times its --vk size) and nudged down 2.97% to put the character exactly where the still sits; the room above is for jumps.
      The background is pure black and "lighten" blends it away, so only the character shows. The edge fade covers any browser that can't blend. */
-  .s-fig video, .reel-media video{ position:relative; z-index:1; flex:none; height:calc(129.4% * var(--vk, 1)); width:auto; max-width:none; transform:translateY(2.97%);
+  .s-fig video, .reel-media video, .pc-fig video{ position:relative; z-index:1; flex:none; height:calc(129.4% * var(--vk, 1)); width:auto; max-width:none; transform:translateY(2.97%);
     pointer-events:none; mix-blend-mode:lighten;
     -webkit-mask-image:linear-gradient(to bottom, transparent, #000 2%, #000 97%, transparent), linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
     -webkit-mask-composite:source-in;
@@ -410,19 +409,6 @@
   .reel-text{ position:absolute; z-index:3; left:18px; right:18px; bottom:18px; }
   .reel-name{ margin-top:6px; font:500 clamp(34px,8.4vw,46px)/1 var(--display); letter-spacing:-.035em; text-wrap:balance; }
   .reel-sub{ margin-top:8px; font-size:14.5px; font-weight:600; color:var(--accent-ink); }
-  .fmt{ display:block; width:100%; margin-top:14px; padding:13px 14px; border-radius:16px; text-align:left; color:var(--ink); cursor:pointer;
-    background:rgba(20,18,16,.72); border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-    transition:transform .35s var(--spring); }
-  @media (hover:hover){ .fmt:hover{ transform:translateY(-2px); } }
-  .fmt:active{ transform:scale(.98); }
-  .fmt:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:2px; }
-  .fmt-top{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
-  .fmt-dots{ display:flex; gap:5px; }
-  .fmt-dots i{ width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.25); }
-  .fmt-dots i.on{ background:var(--accent); }
-  .fmt-f{ display:block; margin-top:6px; font:500 18px/1.2 var(--display); letter-spacing:-.01em; }
-  .fmt-p{ display:block; margin-top:5px; font-size:13.5px; line-height:1.45; color:var(--mute); }
-  .fmt-tap{ display:block; margin-top:8px; font-size:12px; color:var(--dim); }
 
   /* ---------- RESULT: stats ---------- */
   .st + .st{ margin-top:22px; }
@@ -515,11 +501,8 @@
     background:var(--accent-soft); color:var(--accent-ink); font:600 13px/1 var(--mono); }
   .try-list b{ display:block; font:500 17px/1.3 var(--display); color:var(--ink); }
   .try-list span{ display:block; margin-top:3px; font-size:15px; line-height:1.55; color:var(--mute); }
-  @media (min-width:900px){ .try-list{ grid-template-columns:repeat(3,1fr); gap:0 24px; } .try-list li{ grid-template-columns:1fr; gap:10px; } }
   /* 30-day roadmap */
   .rm{ display:grid; gap:12px; list-style:none; }
-  @media (min-width:768px){ .rm{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
-  @media (min-width:1100px){ .rm{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
   .rm-w{ padding:20px 20px 22px; border-radius:var(--r); background:var(--card); border:1px solid var(--hair); box-shadow:var(--lift-1); }
   .rm-w .wk{ display:flex; justify-content:space-between; gap:8px; font:600 10.5px/1.2 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); }
   .rm-w .wk span{ color:var(--dim); }
@@ -540,6 +523,200 @@
   .tri-ic{ display:grid; place-items:center; width:40px; height:40px; border-radius:12px; color:var(--accent-ink);
     background:linear-gradient(180deg, rgba(224,145,58,.22), rgba(224,145,58,.07)); border:1px solid rgba(224,145,58,.26); }
   .tri-ic svg{ width:19px; height:19px; }
+
+  /* ---------- RESULT: one reading column (only the three next steps sit side by side) ---------- */
+  .rcol{ max-width:720px; margin-inline:auto; }
+  .rsec{ margin-top:72px; }
+  @media (min-width:768px){ .rsec{ margin-top:96px; } }
+  .reel-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+  .reel-chips .chip{ background:rgba(255,255,255,.1); }
+  #rHead{ margin-inline:auto; max-width:22ch; }
+
+  /* Strength, blind spot, don't copy: one card, three rows */
+  .tri{ padding:6px 22px; }
+  .tri-row{ display:grid; grid-template-columns:40px minmax(0,1fr); gap:16px; padding:20px 0; }
+  .tri-row + .tri-row{ border-top:1px solid var(--hair); }
+  @media (min-width:768px){ .tri{ padding:10px 32px; } .tri-row{ gap:20px; padding:24px 0; } }
+
+  /* Where you shine: six settings in three tiers */
+  .shine{ display:grid; gap:22px; }
+  .sh-lbl{ display:flex; align-items:center; gap:10px; font:600 10.5px/1.2 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
+  .sh-lbl::after{ content:""; flex:1; height:1px; background:var(--hair); }
+  .sh-tier.best .sh-lbl{ color:var(--accent-ink); }
+  .sh-tiles{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:10px; }
+  .sh-t{ display:flex; flex-direction:column; gap:10px; padding:16px; border-radius:18px; background:var(--card); border:1px solid var(--hair); min-width:0; }
+  .sh-t .ic{ display:grid; place-items:center; width:38px; height:38px; border-radius:11px; background:var(--fill); color:var(--mute); }
+  .sh-t .ic svg{ width:20px; height:20px; }
+  .sh-t b{ display:block; font:500 17px/1.2 var(--display); letter-spacing:-.015em; color:var(--ink); }
+  .sh-t span{ display:block; margin-top:4px; font-size:13.5px; line-height:1.45; color:var(--mute); }
+  .sh-tier.best .sh-t{ padding:20px; border-color:rgba(224,145,58,.42); box-shadow:var(--lift-1); }
+  .sh-tier.best .sh-t .ic{ width:46px; height:46px; border-radius:13px; background:var(--accent); color:var(--on-accent); }
+  .sh-tier.best .sh-t .ic svg{ width:24px; height:24px; }
+  .sh-tier.best .sh-t b{ font-size:20px; }
+  .sh-tier.later .sh-t{ background:transparent; border-style:dashed; }
+  .sh-tier.later .sh-t b, .sh-tier.later .sh-t span{ color:var(--dim); }
+  .sh-tier.later .sh-t .ic{ background:transparent; border:1px dashed var(--hair); color:var(--dim); }
+  @media (max-width:479px){ .sh-tier.best .sh-tiles{ grid-template-columns:minmax(0,1fr); } .sh-tier.best .sh-t{ flex-direction:row; align-items:center; gap:14px; } }
+  .sh-note{ display:flex; gap:12px; padding:14px 16px; border-radius:16px; background:var(--fill); font-size:14.5px; line-height:1.55; color:var(--ink); }
+  .sh-note svg{ flex:none; width:18px; height:18px; margin-top:2px; color:var(--accent-ink); }
+
+  /* What to post: each format = what it looks like, your first post, how to make it */
+  .fx-list{ display:grid; gap:56px; list-style:none; }
+  .fx-head{ display:flex; align-items:flex-start; gap:14px; }
+  .fx-n{ flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--accent); color:var(--on-accent); font:600 15px/1 var(--mono); }
+  .fx-head .eyebrow{ color:var(--dim); }
+  .fx-head h3{ margin-top:4px; }
+  .fx-stage{ position:relative; overflow:hidden; display:grid; place-items:center; margin-top:18px; padding:34px 16px; border-radius:24px; border:1px solid var(--hair);
+    background:radial-gradient(60% 70% at 50% 45%, rgba(255,255,255,.055), transparent 70%),
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 28px 28px, #0e0d0c; }
+  .fx-stage .lbl{ position:absolute; top:14px; left:16px; font:600 10px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
+  .fx-post{ margin-top:18px; padding:18px 20px; border-radius:18px; background:var(--accent-soft); border:1px solid rgba(224,145,58,.4); }
+  .fx-post p{ margin-top:6px; font:500 clamp(19px,2.2vw,22px)/1.35 var(--display); letter-spacing:-.015em; color:var(--ink); }
+  .fx-how{ margin-top:18px; }
+  .fx-how ol{ display:grid; gap:0; margin-top:6px; list-style:none; counter-reset:h; }
+  .fx-how li{ display:grid; grid-template-columns:28px minmax(0,1fr); gap:10px; padding:12px 0; border-top:1px solid var(--hair); font-size:15px; line-height:1.55; color:var(--mute); }
+  .fx-how li:first-child{ border-top:0; }
+  .fx-how li::before{ counter-increment:h; content:counter(h); display:grid; place-items:center; width:24px; height:24px; border-radius:50%; border:1px solid var(--hair); font:600 11px/1 var(--mono); color:var(--accent-ink); }
+  .blank{ color:var(--accent-ink); }
+
+  /* The examples: little phone screens built in CSS, with your own character in them */
+  .mk{ position:relative; overflow:hidden; width:min(232px, 62vw); aspect-ratio:9/16; border-radius:28px; border:1px solid rgba(255,255,255,.16);
+    background:#161412; box-shadow:0 0 0 5px #0a0a0a, 0 0 0 6px rgba(255,255,255,.12), 0 40px 60px -30px rgba(0,0,0,.95); isolation:isolate; }
+  .mk > *{ position:absolute; }
+  .mk-bg{ inset:0; z-index:0; }
+  .mk-me{ z-index:1; left:50%; bottom:-2%; height:74%; width:auto; max-width:none; transform:translateX(-50%); pointer-events:none; }
+  .mk-shade{ inset:0; z-index:2; background:linear-gradient(to bottom, rgba(0,0,0,.35), transparent 22%, transparent 62%, rgba(0,0,0,.7)); }
+  .mk-cap{ z-index:3; left:12%; right:12%; top:17%; text-align:center; font:700 13.5px/1.55 var(--sans); color:#fff; letter-spacing:-.01em; }
+  .mk-cap > span{ padding:3px 7px; border-radius:6px; background:rgba(10,10,10,.82); -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .mk-cap .blank{ color:#F6D08F; }
+  .mk-cap.low{ top:auto; bottom:15%; }
+  .mk-rail{ z-index:3; right:9px; bottom:22%; display:grid; gap:12px; }
+  .mk-rail svg{ display:block; width:21px; height:21px; color:#fff; opacity:.9; filter:drop-shadow(0 1px 3px rgba(0,0,0,.5)); }
+  .mk-user{ z-index:3; left:12px; bottom:14px; right:44px; display:flex; align-items:center; gap:7px; font:600 11.5px/1 var(--sans); color:#fff; }
+  .mk-user b{ width:22px; height:22px; border-radius:50%; background:var(--accent); border:1.5px solid #fff; }
+  .mk-pill{ z-index:3; top:16px; left:12px; padding:5px 9px; border-radius:980px; background:rgba(10,10,10,.7); border:1px solid rgba(255,255,255,.18); font:600 9.5px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:#fff; }
+
+  /* scenes */
+  .mk-cam .mk-bg, .mk-list .mk-bg, .mk-ask .mk-bg{ background:linear-gradient(105deg, rgba(255,250,240,.10) 0 22%, transparent 22.5%) 12% 14% / 46% 40% no-repeat,
+    linear-gradient(180deg, #2c2824 0%, #221f1c 58%, #171513 59%, #141210 100%); }
+  .mk-event .mk-bg{ background:radial-gradient(14% 9% at 20% 22%, rgba(255,236,200,.35), transparent 70%), radial-gradient(10% 7% at 78% 16%, rgba(150,210,215,.28), transparent 70%),
+    radial-gradient(16% 10% at 70% 40%, rgba(255,220,170,.22), transparent 70%), radial-gradient(12% 8% at 30% 46%, rgba(255,255,255,.16), transparent 70%),
+    linear-gradient(180deg, #1c1a18, #100f0e); }
+  .mk-vo .mk-bg, .mk-line .mk-bg, .mk-cuts .mk-bg{ background:radial-gradient(70% 40% at 50% 34%, rgba(214,222,214,.16), transparent 70%),
+    linear-gradient(180deg, #2d3533 0%, #3a3a32 46%, #24221d 47%, #151412 100%); }
+  .mk-live .mk-bg, .mk-chat .mk-bg{ background:radial-gradient(60% 40% at 50% 40%, rgba(255,255,255,.07), transparent 70%), linear-gradient(180deg, #1f1d1b, #121110); }
+  .mk-me.soft{ opacity:.55; height:62%; filter:saturate(.7); }
+
+  /* talking head */
+  /* react: the post you're reacting to sits behind you */
+  .mk-post{ z-index:1; left:9%; right:9%; top:12%; padding:11px 12px 12px; border-radius:12px; background:#f4f0e8; color:#141210; transform:rotate(-2deg); }
+  .mk-post-h{ position:static; display:flex; align-items:center; gap:6px; }
+  .mk-post-h b{ width:16px; height:16px; border-radius:50%; background:#c9c2b5; }
+  .mk-post-h i{ width:46%; height:6px; border-radius:6px; background:#d8d2c6; }
+  .mk-post-t{ position:static; display:block; margin-top:9px; font:700 13px/1.3 var(--sans); letter-spacing:-.01em; }
+  .mk-post-t .blank{ color:#9a5a1c; }
+  .mk-react .mk-me{ left:4%; transform:none; height:60%; }
+  .mk-react .mk-pill{ top:auto; bottom:44px; left:auto; right:44px; background:var(--accent); color:var(--on-accent); border-color:transparent; }
+  /* out and about: a friend films you, so it gets a viewfinder */
+  .mk-rec{ z-index:3; top:16px; left:14px; display:flex; align-items:center; gap:6px; font:600 10px/1 var(--mono); letter-spacing:.06em; color:#fff; }
+  .mk-rec b{ width:8px; height:8px; border-radius:50%; background:#ff453a; animation:blink 1.2s steps(2,start) infinite; }
+  .mk-vf{ z-index:3; inset:10px; }
+  .mk-vf i{ position:absolute; width:16px; height:16px; border-color:rgba(255,255,255,.7); border-style:solid; border-width:0; }
+  .mk-vf i:nth-child(1){ top:0; left:0; border-top-width:2px; border-left-width:2px; }
+  .mk-vf i:nth-child(2){ top:0; right:0; border-top-width:2px; border-right-width:2px; }
+  .mk-vf i:nth-child(3){ bottom:0; left:0; border-bottom-width:2px; border-left-width:2px; }
+  .mk-vf i:nth-child(4){ bottom:0; right:0; border-bottom-width:2px; border-right-width:2px; }
+  .mk-event .mk-pill{ left:auto; right:16px; top:34px; }
+  .mk-crowd{ z-index:1; left:0; right:0; bottom:0; height:30%; background:radial-gradient(18% 60% at 8% 100%, #0b0a09 60%, transparent 61%), radial-gradient(16% 52% at 92% 100%, #0b0a09 60%, transparent 61%); }
+  /* sit-down chat: two of you and two mics */
+  .mk-chat .mk-me{ left:-6%; transform:none; height:58%; bottom:12%; }
+  .mk-chat .mk-guest{ z-index:1; right:-8%; bottom:12%; height:56%; width:auto; max-width:none; transform:scaleX(-1); opacity:.92; }
+  .mk-desk{ z-index:2; left:0; right:0; bottom:0; height:16%; background:linear-gradient(180deg, #3a2f25, #211a14); border-top:1px solid rgba(255,255,255,.1); }
+  .mk-ep{ z-index:3; left:12px; right:12px; top:16px; padding:10px 11px; border-radius:12px; background:rgba(10,10,10,.72); border:1px solid rgba(255,255,255,.14); font:700 12.5px/1.3 var(--sans); color:#fff; }
+  .mk-ep small{ display:block; margin-bottom:5px; font:600 9.5px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:#F6D08F; }
+  .mk-ep .blank{ color:#F6D08F; }
+  /* voiceover: a sound wave and subtitles over footage */
+  .mk-wave{ z-index:3; left:50%; bottom:31%; display:flex; align-items:center; gap:3px; height:28px; transform:translateX(-50%); }
+  .mk-wave i{ display:block; width:3px; height:100%; border-radius:3px; background:#fff; transform-origin:50% 50%; animation:wave 1.1s ease-in-out infinite; }
+  .mk-wave i:nth-child(3n){ animation-delay:-.3s; } .mk-wave i:nth-child(3n+1){ animation-delay:-.65s; } .mk-wave i:nth-child(4n){ animation-duration:.8s; }
+  @keyframes wave{ 0%,100%{ transform:scaleY(.25); } 50%{ transform:scaleY(1); } }
+  /* one line of text: no face needed */
+  .mk-line{ z-index:3; left:14%; right:14%; top:50%; transform:translateY(-50%); text-align:center; font:500 19px/1.3 var(--display); letter-spacing:-.02em; color:#fff; text-shadow:0 2px 18px rgba(0,0,0,.5); }
+  .mk-line .blank{ color:#F6D08F; }
+  .mk-song{ z-index:3; left:12px; bottom:14px; padding:6px 10px; border-radius:980px; background:rgba(10,10,10,.6); font:600 10.5px/1 var(--sans); color:#fff; }
+  .mk-sun{ z-index:1; left:50%; top:28%; width:46%; aspect-ratio:1; border-radius:50%; transform:translateX(-50%); background:radial-gradient(circle, rgba(246,236,214,.5), rgba(246,236,214,0) 66%); }
+  .mk-hill{ z-index:1; left:-10%; right:-10%; bottom:0; height:44%; border-radius:50% 50% 0 0 / 30% 30% 0 0; background:linear-gradient(180deg, #2b2a24, #141310); }
+  /* before and after */
+  .mk-half{ z-index:0; top:0; bottom:0; width:50%; }
+  .mk-half.b{ left:0; background:repeating-linear-gradient(135deg, #2a2a29 0 10px, #232322 10px 20px); filter:grayscale(1); }
+  .mk-half.a{ right:0; background:radial-gradient(80% 50% at 50% 40%, rgba(150,200,200,.22), transparent 70%), linear-gradient(180deg, #2f3a38, #1a1f1e); }
+  .mk-half em{ position:absolute; top:16px; left:50%; transform:translateX(-50%); padding:4px 8px; border-radius:6px; background:rgba(10,10,10,.75); font:600 9.5px/1 var(--mono); font-style:normal; letter-spacing:.1em; text-transform:uppercase; color:#fff; }
+  .mk-split .mk-me{ left:75%; height:66%; }
+  .mk-split .mk-me.ghost{ left:25%; filter:grayscale(1) brightness(.6); opacity:.5; }
+  .mk-divider{ z-index:2; left:50%; top:0; bottom:0; width:2px; margin-left:-1px; background:#fff; }
+  .mk-divider::after{ content:""; position:absolute; top:46%; left:50%; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:#fff; }
+  /* fast cuts: a timeline of clips */
+  .mk-tl{ z-index:3; left:12px; right:12px; bottom:14px; display:flex; gap:3px; height:20px; }
+  .mk-tl i{ flex:1; border-radius:4px; background:rgba(255,255,255,.22); }
+  .mk-tl i:nth-child(odd){ background:rgba(246,208,143,.45); }
+  .mk-tl b{ position:absolute; top:-4px; bottom:-4px; left:0; width:2px; background:#fff; animation:play 4s linear infinite; }
+  @keyframes play{ to{ transform:translateX(min(204px, 55vw)); } }
+  .mk-cuts .mk-cap.low{ bottom:16%; }
+  .mk-motion{ z-index:2; left:8%; top:38%; width:20%; height:26%; background:repeating-linear-gradient(180deg, rgba(255,255,255,.5) 0 2px, transparent 2px 9px); opacity:.5;
+    -webkit-mask:linear-gradient(90deg, transparent, #000); mask:linear-gradient(90deg, transparent, #000); }
+  /* live: comments floating up */
+  .mk-live-b{ z-index:3; top:16px; left:12px; display:flex; align-items:center; gap:6px; }
+  .mk-live-b b{ padding:4px 7px; border-radius:5px; background:#ff3b30; font:700 10px/1 var(--sans); letter-spacing:.04em; color:#fff; }
+  .mk-live-b span{ padding:4px 7px; border-radius:5px; background:rgba(10,10,10,.6); font:600 10px/1 var(--sans); color:#fff; }
+  .mk-chatlog{ z-index:3; left:10px; right:30%; bottom:14px; display:grid; gap:5px; }
+  .mk-chatlog i{ display:block; padding:6px 9px; border-radius:12px; background:rgba(10,10,10,.62); font:600 11px/1.3 var(--sans); font-style:normal; color:#fff; animation:rise 6s ease-in-out infinite; }
+  .mk-chatlog i:nth-child(2){ animation-delay:-2s; } .mk-chatlog i:nth-child(3){ animation-delay:-4s; }
+  @keyframes rise{ 0%{ opacity:0; transform:translateY(10px); } 12%,80%{ opacity:1; transform:none; } 100%{ opacity:0; transform:translateY(-6px); } }
+  .mk-live .mk-me{ height:70%; bottom:6%; }
+  /* a viewer's question, as a reply sticker */
+  .mk-reply{ z-index:3; left:12%; right:12%; top:13%; padding:10px 12px 11px; border-radius:12px; background:#f4f0e8; color:#141210; box-shadow:0 10px 24px -10px rgba(0,0,0,.6); }
+  .mk-reply small{ display:flex; align-items:center; gap:6px; font:600 10px/1 var(--sans); color:#6c665c; }
+  .mk-reply small::before{ content:""; width:14px; height:14px; border-radius:50%; background:#c9c2b5; }
+  .mk-reply span{ display:block; margin-top:6px; font:700 13px/1.3 var(--sans); }
+  .mk-reply .blank{ color:#9a5a1c; }
+  /* a list: the number on screen */
+  .mk-num{ z-index:3; right:12px; top:15%; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:var(--accent); color:var(--on-accent); font:600 24px/1 var(--display); }
+  .mk-num small{ font:600 10px/1 var(--mono); margin-top:-12px; }
+  .mk-list .mk-cap{ top:auto; bottom:16%; }
+
+  /* carousels and photo sets: three slides fanned out */
+  .mk-slides{ position:relative; width:min(300px, 76vw); height:min(230px, 60vw); }
+  .mk-slide{ position:absolute; top:50%; left:50%; width:52%; aspect-ratio:4/5; overflow:hidden; border-radius:14px; border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 26px 40px -20px rgba(0,0,0,.9); transform:translate(calc(-50% + var(--x)), -50%) rotate(var(--r)); }
+  .mk-slide:nth-child(1){ --x:-52%; --r:-8deg; z-index:1; }
+  .mk-slide:nth-child(2){ --x:52%; --r:8deg; z-index:1; }
+  .mk-slide:nth-child(3){ --x:0%; --r:0deg; z-index:2; }
+  .mk-slide.s1{ display:flex; flex-direction:column; justify-content:space-between; padding:13px; background:var(--accent); color:var(--on-accent); }
+  .mk-slide.s1 b{ font:600 15px/1.2 var(--display); letter-spacing:-.02em; }
+  .mk-slide.s1 .blank{ color:#5c3410; }
+  .mk-slide.s1 small, .mk-slide small{ font:600 9px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; }
+  .mk-slide.s2{ padding:13px; background:#1c1a18; color:#fff; }
+  .mk-slide.s2 em{ display:block; font:600 26px/1 var(--display); font-style:normal; color:#F6D08F; }
+  .mk-slide.s2 i, .mk-slide.s3 i{ display:block; height:6px; margin-top:8px; border-radius:6px; background:rgba(255,255,255,.22); }
+  .mk-slide.s2 i:nth-of-type(2){ width:80%; } .mk-slide.s2 i:nth-of-type(3){ width:62%; }
+  .mk-slide.s3{ display:grid; place-items:center; align-content:center; gap:8px; padding:13px; background:#1c1a18; color:#fff; text-align:center; font:600 12px/1.3 var(--sans); }
+  .mk-slide.s3 svg{ width:24px; height:24px; color:#F6D08F; }
+  .mk-slide.ph{ background:var(--p); }
+  .mk-slide.ph img{ position:absolute; left:50%; bottom:-4%; height:92%; width:auto; max-width:none; transform:translateX(-50%); }
+  .mk-dots{ position:absolute; left:50%; bottom:-6px; display:flex; gap:5px; transform:translateX(-50%); }
+  .mk-dots i{ width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.25); }
+  .mk-dots i:first-child{ background:var(--accent); }
+  @media (prefers-reduced-motion:reduce){ .mk *{ animation:none !important; } }
+
+  /* Your next step: three cards side by side on a laptop */
+  .offers{ display:grid; gap:14px; }
+  @media (min-width:1024px){ .offers{ grid-template-columns:repeat(3, minmax(0,1fr)); align-items:stretch; } }
+  .offer{ display:flex; flex-direction:column; padding:24px; }
+  .offer .pill{ align-self:flex-start; }
+  .offer-k{ font:600 10.5px/1.2 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
+  .offer .why li{ font-size:14.5px; }
+  .offer-cta{ margin-top:auto; padding-top:20px; }
+  .offer .btn-wide{ font-size:16px; }
 
   /* ---------- SAVE-IMAGE SHEET ---------- */
   .sheet{ position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:16px; }
@@ -601,11 +778,11 @@
   <div class="wrap">
     <div class="intro-grid">
       <div class="intro-top">
-        <h1 class="t-hero enter d1" tabindex="-1" data-focus><span class="soft noise">Post daily. Start a podcast. Use this hook. Use this format. Go viral...</span>No wonder you're <span class="hl">overwhelmed.</span></h1>
-        <p class="lead intro-lead max-w-[520px] enter d2">Most advice is pointless until you know your type. There are 8 kinds of creators. <b class="ask">Which one are you?</b></p>
+        <h1 class="t-hero enter d1" tabindex="-1" data-focus>There are 8 kinds of creators. <span class="hl">What type are you?</span></h1>
+        <p class="lead intro-lead max-w-[520px] enter d2">Some people light up on camera. Some write one line that stays with you all day. Some can't stop filming. <b class="ask">Find out which one you are, and what to post because of it.</b></p>
         <div class="intro-cta flex flex-wrap items-center gap-x-5 gap-y-3 enter d3">
           <button type="button" class="btn btn-primary" id="startBtn">Start the quiz <span aria-hidden="true">→</span></button>
-          <span class="hint">Free · 14 questions · about 3 minutes</span>
+          <span class="hint">Free · 15 questions · about 3 minutes</span>
         </div>
       </div>
 
@@ -617,12 +794,15 @@
       </div>
       <p class="sr-only">The 8 creator types: The Host, The Friend, The Truth Teller, The Thinker, The Filmmaker, The Artist, The Motivator and The Explainer.</p>
 
-      <ul class="learn intro-learn max-w-[520px] enter d4" aria-label="What you'll find out">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your creator archetype, your character and your stats</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The famous creators you're most like, and who not to copy</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Three content formats that suit you, with a first post for each</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>How to film as your type, and quiet the voice that stops you posting</span></li>
-      </ul>
+      <div class="intro-learn max-w-[520px] enter d4">
+        <h2 class="for-h">This is for you if you…</h2>
+        <ul class="learn mt-2">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>know you should be posting, but aren't sure what</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>want to be the face of what you're building</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>have tried copying other creators, and it never felt like you</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>want people to know what you do before you've even met</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -667,7 +847,7 @@
           <h2 class="t-large mt-3" tabindex="-1" data-focus>You're <span class="hl" id="gName">The Friend</span>.</h2>
           <p class="mt-3"><span class="pill pill-accent" id="gSide">Sub-type: The Podcaster</span></p>
           <p class="t-section mt-4" id="gHead"></p>
-          <p class="body mt-4">Your full result is ready: your character and stats, the creators you're most like, who not to copy, your three best formats with a first post for each, how to film as your type, what to say back to the voice in your head, and your next step.</p>
+          <p class="body mt-4">Your full result is ready: your character and stats, where you shine (on camera, out and about, or in carousels), your three best formats with an example of each, the creators you're most like, and your next step.</p>
 
           <form id="gateForm" class="mt-7" novalidate>
             <div class="field">
@@ -695,116 +875,117 @@
   </div>
 </section>
 
-<!-- ============ RESULT ============ -->
+<!-- ============ RESULT: one column, top to bottom. Only the three next steps sit side by side. ============ -->
 <section id="s-result" class="screen" hidden>
   <div class="wrap pt-6 md:pt-10 pb-20">
+    <div class="rcol">
 
-    <!-- The reel: your character, your type, your formats -->
-    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-      <div class="lg:col-span-5 lg:sticky lg:top-[84px]">
-        <div class="reel pop-in" id="reel">
-          <div class="confetti" id="rConfetti" aria-hidden="true"></div>
-          <div class="reel-media" id="rMedia"></div>
-          <div class="reel-grad"></div>
-          <div class="reel-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="reel-tag" aria-hidden="true"><svg class="ca-mark" viewBox="0 20 100 60" aria-hidden="true" focusable="false"><rect x="2" y="22" width="44" height="14"/><rect x="2" y="36" width="14" height="28"/><rect x="2" y="64" width="44" height="14"/><rect x="54" y="36" width="14" height="42"/><rect x="84" y="36" width="14" height="42"/><rect x="54" y="22" width="44" height="14"/><rect x="68" y="50" width="16" height="14"/><rect class="you" x="68" y="36" width="16" height="14"/></svg><span>creator<b>archetype.com</b></span></div>
-          <div class="reel-text">
-            <div class="eyebrow" id="rHello">Your creator archetype</div>
-            <h1 class="reel-name" id="rName" tabindex="-1" data-focus>The Friend</h1>
-            <p class="reel-sub" id="rSub"></p>
-            <button type="button" class="fmt" id="fmt">
-              <span class="fmt-top"><span class="eyebrow !text-[11px]" id="fmtN">Format 1 of 3</span><span class="fmt-dots" id="fmtDots" aria-hidden="true"><i></i><i></i><i></i></span></span>
-              <span class="fmt-f" id="fmtF"></span>
-              <span class="fmt-p" id="fmtP"></span>
-              <span class="fmt-tap">Tap for the next format →</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-7">
-        <div class="flex flex-wrap items-center gap-2">
+    <!-- The reel: your character and your type -->
+    <div class="reel pop-in" id="reel">
+      <div class="confetti" id="rConfetti" aria-hidden="true"></div>
+      <div class="reel-media" id="rMedia"></div>
+      <div class="reel-grad"></div>
+      <div class="reel-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="reel-tag" aria-hidden="true"><svg class="ca-mark" viewBox="0 20 100 60" aria-hidden="true" focusable="false"><rect x="2" y="22" width="44" height="14"/><rect x="2" y="36" width="14" height="28"/><rect x="2" y="64" width="44" height="14"/><rect x="54" y="36" width="14" height="42"/><rect x="84" y="36" width="14" height="42"/><rect x="54" y="22" width="44" height="14"/><rect x="68" y="50" width="16" height="14"/><rect class="you" x="68" y="36" width="16" height="14"/></svg><span>creator<b>archetype.com</b></span></div>
+      <div class="reel-text">
+        <div class="eyebrow" id="rHello">Your creator archetype</div>
+        <h1 class="reel-name" id="rName" tabindex="-1" data-focus>The Friend</h1>
+        <p class="reel-sub" id="rSub"></p>
+        <div class="reel-chips">
           <span class="chip"><small>Superpower</small><span id="rSide">Talking</span></span>
           <span class="chip"><small>Element</small><span id="rEnergy">Water</span></span>
         </div>
-        <p class="t-large mt-5" id="rHead"></p>
-        <div class="you-line mt-5"><div class="eyebrow">You in a sentence</div><p id="rSentence"></p></div>
-
-        <div class="card card-pad mt-8 stats" id="stats">
-          <div class="flex items-baseline justify-between gap-4"><div class="eyebrow">Your stats</div><span class="hint">From your answers</span></div>
-          <div class="mt-4" id="statsBody"></div>
-        </div>
-
-        <!-- Famous creators like you -->
-        <div class="mt-12">
-          <div class="eyebrow">Famous creators like you</div>
-          <h2 class="t-section mt-2">You're in good company</h2>
-          <div class="fam mt-5" id="rFam"></div>
-          <p class="hint mt-4">Famous examples are for illustration only. They aren't affiliated with Win Media Studios. Photos via Wikimedia Commons, credited under each one.</p>
-        </div>
       </div>
     </div>
 
-    <!-- Strength, blind spot, don't copy -->
-    <div class="grid md:grid-cols-3 gap-4 mt-16 md:mt-20">
-      <div class="card card-pad">
-        <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
-        <h3 class="t-card mt-4">Your strength</h3>
-        <p class="body mt-2" id="rStrength"></p>
-      </div>
-      <div class="card card-pad">
-        <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 20L20 4"/></svg></span>
-        <h3 class="t-card mt-4">Your blind spot</h3>
-        <p class="body mt-2" id="rBlind"></p>
-      </div>
-      <div class="card card-pad">
-        <div class="flex items-center justify-between gap-3">
+    <p class="t-large mt-10 text-center" id="rHead"></p>
+    <div class="you-line mt-8"><div class="eyebrow">You in a sentence</div><p id="rSentence"></p></div>
+
+    <div class="card card-pad mt-8 stats" id="stats">
+      <div class="flex items-baseline justify-between gap-4"><div class="eyebrow">Your stats</div><span class="hint">From your answers</span></div>
+      <div class="mt-4" id="statsBody"></div>
+    </div>
+
+    <!-- Where you shine: out and about, straight to camera, carousels... -->
+    <section class="rsec" id="shine" aria-labelledby="shTitle">
+      <div class="eyebrow">Where you shine</div>
+      <h2 class="t-large mt-2" id="shTitle"></h2>
+      <p class="lead mt-3" id="shWhy"></p>
+      <div class="shine mt-7" id="shGrid"></div>
+      <p class="sh-note mt-5" id="shNote" hidden></p>
+    </section>
+
+    <!-- What to post: your three formats, what each looks like, your first post and how to make it -->
+    <section class="rsec" id="formats" aria-labelledby="fmTitle">
+      <div class="eyebrow">What to post</div>
+      <h2 class="t-large mt-2" id="fmTitle">Your three best formats</h2>
+      <p class="lead mt-3">What each one looks like, your first post, and how to make it.</p>
+      <ol class="fx-list mt-8" id="fmList"></ol>
+    </section>
+
+    <!-- Famous creators like you -->
+    <section class="rsec">
+      <div class="eyebrow">Famous creators like you</div>
+      <h2 class="t-large mt-2">You're in good company</h2>
+      <div class="fam mt-6" id="rFam"></div>
+      <p class="hint mt-4">Famous examples are for illustration only. They aren't affiliated with Win Media Studios. Photos via Wikimedia Commons, credited under each one.</p>
+    </section>
+
+    <!-- Strength, blind spot, don't copy: one list -->
+    <section class="rsec">
+      <div class="eyebrow">Know your style</div>
+      <h2 class="t-large mt-2">What to lean on, and what to watch</h2>
+      <div class="card tri mt-6">
+        <div class="tri-row">
+          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
+          <div><h3 class="t-card">Your strength</h3><p class="body mt-1.5" id="rStrength"></p></div>
+        </div>
+        <div class="tri-row">
+          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 20L20 4"/></svg></span>
+          <div><h3 class="t-card">Your blind spot</h3><p class="body mt-1.5" id="rBlind"></p></div>
+        </div>
+        <div class="tri-row">
           <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></span>
-          <span class="avs" id="rDontAvs" aria-hidden="true"></span>
+          <div>
+            <div class="flex items-center gap-3"><h3 class="t-card" id="rDontTitle">Don't copy</h3><span class="avs" id="rDontAvs" aria-hidden="true"></span></div>
+            <p class="body mt-1.5" id="rDont"></p>
+            <p class="hint mt-2" id="rDontLike"></p>
+          </div>
         </div>
-        <h3 class="t-card mt-4" id="rDontTitle">Don't copy</h3>
-        <p class="body mt-2" id="rDont"></p>
-        <p class="hint mt-3" id="rDontLike"></p>
       </div>
-    </div>
+    </section>
 
     <!-- Try this: three things to do this week -->
-    <div class="card glow card-pad md:!p-10 mt-4 try-card">
+    <div class="card glow card-pad md:!p-10 mt-6 try-card">
       <div class="eyebrow">Try this</div>
       <h3 class="t-card mt-2">Three things to do this week</h3>
       <ol class="try-list mt-5" id="rTry"></ol>
     </div>
 
     <!-- Your sub-type: your superpower + your strength -->
-    <section class="mt-16 md:mt-20" id="sub" aria-labelledby="subName">
+    <section class="rsec" id="sub" aria-labelledby="subName">
       <div class="eyebrow">Your sub-type</div>
-      <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 mt-5 items-start">
-        <div class="lg:col-span-7 card glow card-pad md:!p-10">
-          <div class="sub-eq" id="subEq"></div>
-          <h2 class="t-large mt-5" id="subName"></h2>
-          <p class="t-section mt-3" id="subEssence"></p>
-          <p class="body mt-4" id="subHow"></p>
-          <div class="dgrid mt-6" id="subBoxes"></div>
-        </div>
-        <div class="lg:col-span-5">
-          <div class="flex items-baseline justify-between gap-3"><h3 class="t-card">All 12 sub-types</h3><span class="hint">Superpower + strength</span></div>
-          <div class="sub-map mt-4" id="subMap"></div>
-          <p class="hint mt-4">Your sub-type comes from your top two ways of making content. Your element (Fire or Water) changes how it looks.</p>
-        </div>
+      <div class="card glow card-pad md:!p-10 mt-5">
+        <div class="sub-eq" id="subEq"></div>
+        <h2 class="t-large mt-5" id="subName"></h2>
+        <p class="t-section mt-3" id="subEssence"></p>
+        <p class="body mt-4" id="subHow"></p>
+        <div class="dgrid mt-6" id="subBoxes"></div>
       </div>
+      <div class="flex items-baseline justify-between gap-3 mt-8"><h3 class="t-card">All 12 sub-types</h3><span class="hint">Superpower + strength</span></div>
+      <div class="sub-map mt-4" id="subMap"></div>
+      <p class="hint mt-4">Your sub-type comes from your top two ways of making content. Your element (Fire or Water) changes how it looks.</p>
     </section>
 
     <!-- Before you post -->
-    <div class="card glow card-pad md:!p-10 mt-4 grid lg:grid-cols-12 gap-6 lg:gap-10">
-      <div class="lg:col-span-7">
-        <div class="eyebrow">Before you post, ask</div>
-        <p class="t-large mt-3" id="rAsk"></p>
-      </div>
-      <p class="body lg:col-span-5 lg:self-end" id="rSideText"></p>
+    <div class="card glow card-pad md:!p-10 mt-6">
+      <div class="eyebrow">Before you post, ask</div>
+      <p class="t-large mt-3" id="rAsk"></p>
+      <p class="body mt-5" id="rSideText"></p>
     </div>
 
     <!-- One layer deeper: camera, inner voice, flops, money, hand it off -->
-    <div class="mt-16 md:mt-20" id="deep">
+    <section class="rsec" id="deep">
       <div class="eyebrow">One layer deeper</div>
       <h2 class="t-large mt-2" id="dTitle">How you really work</h2>
       <div class="dtabs mt-6" role="tablist" aria-label="One layer deeper" id="dTabs">
@@ -815,66 +996,83 @@
         <button type="button" class="dtab" role="tab" id="dt-hand" aria-controls="dPanel" data-tab="hand">Hand it off</button>
       </div>
       <div class="card card-pad md:!p-10 mt-4 dpanel" role="tabpanel" id="dPanel" tabindex="0"></div>
-    </div>
+    </section>
 
-    <!-- The recommendation -->
     <!-- Your 30-day roadmap -->
-    <section class="mt-16 md:mt-20" id="roadmap" aria-labelledby="rmTitle">
+    <section class="rsec" id="roadmap" aria-labelledby="rmTitle">
       <div class="eyebrow">Your 30-day roadmap</div>
       <h2 class="t-large mt-2" id="rmTitle">30 days to post like you</h2>
       <p class="lead mt-3 max-w-[60ch]">One focus a week. Small, rough and posted beats big and saved.</p>
       <ol class="rm mt-7" id="rmWeeks"></ol>
     </section>
-
-    <!-- Your next step: the 30-day camera challenge, with Core Studio as the second option -->
-    <div class="mt-16 md:mt-20" id="rec">
-      <div class="eyebrow">Your next step</div>
-      <div class="card glow float card-pad md:!p-10 mt-4 grid lg:grid-cols-12 gap-8 lg:gap-10">
-        <div class="lg:col-span-7">
-          <span class="pill pill-accent">30-Day Camera Confidence Challenge</span>
-          <h2 class="t-large mt-4">Do your 30 days with us.</h2>
-          <p class="body mt-4 !text-[16px]">One post a day for 30 days, with a prompt every morning, an optional live call and a small group doing exactly the same thing. You stop freezing on camera, and you finish with 30 posts and a format that's yours.</p>
-          <div class="start-box mt-6">
-            <div class="eyebrow !text-[11.5px]">Your day 1</div>
-            <p class="mt-1.5 text-[15.5px] leading-[1.6]" id="oStart"></p>
-          </div>
-          <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <button type="button" class="btn btn-primary join-btn" id="chJoin">Join the waitlist <span aria-hidden="true">→</span></button>
-          </div>
-          <p class="hint mt-3" id="chNote" aria-live="polite"></p>
-        </div>
-        <div class="lg:col-span-5">
-          <h3 class="t-card">Why it fits you</h3>
-          <ul class="why mt-3" id="oWhy"></ul>
-        </div>
-      </div>
-      <!-- Or make it yourself: Core Studio early list -->
-      <div class="core-strip mt-4" id="coreStrip">
-        <p class="body"><b class="text-[var(--ink)] font-semibold">Or make it yourself, with the right tools.</b> Core Studio is the app we're building to plan, script, film and edit your content, starting from your type. It isn't open yet.</p>
-        <button type="button" class="btn btn-ghost join-btn flex-none" id="stripJoin">Join the early list</button>
-      </div>
-      <p class="hint mt-3" id="coreNote" aria-live="polite"></p>
     </div>
 
+    <!-- Your next step: three ways to start, side by side -->
+    <section class="rsec" id="rec" aria-labelledby="recTitle">
+      <div class="rcol">
+        <div class="eyebrow">Your next step</div>
+        <h2 class="t-large mt-2" id="recTitle">Pick how you want to start.</h2>
+        <div class="start-box mt-6">
+          <div class="eyebrow !text-[11.5px]">Your day 1, whichever you pick</div>
+          <p class="mt-1.5 text-[15.5px] leading-[1.6]" id="oStart"></p>
+        </div>
+      </div>
+      <div class="offers mt-8">
+        <article class="offer card glow float">
+          <span class="pill pill-accent">Start here</span>
+          <div class="offer-k mt-4">With a group</div>
+          <h3 class="t-section mt-1">30-Day Camera Confidence Challenge</h3>
+          <p class="body mt-3">One post a day for 30 days, with a prompt every morning, an optional live call and a small group doing exactly the same.</p>
+          <ul class="why mt-4" id="oWhy"></ul>
+          <div class="offer-cta">
+            <button type="button" class="btn btn-primary btn-wide join-btn" id="chJoin">Join the waitlist <span aria-hidden="true">→</span></button>
+            <p class="hint mt-3" id="chNote" aria-live="polite"></p>
+          </div>
+        </article>
+        <article class="offer card">
+          <span class="pill pill-grey">3 months</span>
+          <div class="offer-k mt-4">With a coach</div>
+          <h3 class="t-section mt-1">1:1 content coaching</h3>
+          <p class="body mt-3">We build your content around your type, then teach you to make it yourself. Weekly calls in month one, then two a month, with feedback on WhatsApp in between.</p>
+          <ul class="why mt-4" id="oCoach"></ul>
+          <div class="offer-cta">
+            <a class="btn btn-ghost btn-wide" id="coachBtn" href="https://wa.me/6582644989" target="_blank" rel="noopener">Ask about coaching <span aria-hidden="true">→</span></a>
+            <p class="hint mt-3">Opens WhatsApp. We'll reply to you personally.</p>
+          </div>
+        </article>
+        <article class="offer card">
+          <span class="pill pill-grey">Coming soon</span>
+          <div class="offer-k mt-4">On your own</div>
+          <h3 class="t-section mt-1">Core Studio</h3>
+          <p class="body mt-3">The app we're building to plan, script, film and edit your content, starting from your type. It isn't open yet.</p>
+          <ul class="why mt-4" id="oCore"></ul>
+          <div class="offer-cta">
+            <button type="button" class="btn btn-ghost btn-wide join-btn" id="stripJoin">Join the early list</button>
+            <p class="hint mt-3" id="coreNote" aria-live="polite"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="rcol">
     <!-- All 8 -->
-    <div class="mt-16 md:mt-20">
+    <section class="rsec">
       <div class="eyebrow">All 8 creator types</div>
       <h2 class="t-large mt-2">See where your friends land</h2>
       <ul class="cast mt-6" id="resultCast"></ul>
-    </div>
+    </section>
 
     <!-- Share and next -->
-    <div class="mt-10 card card-pad flex flex-col md:flex-row md:items-center justify-between gap-5">
-      <div class="md:max-w-[40ch]">
-        <h3 class="t-card">Share your type</h3>
-        <p class="body mt-1">Save your character as an image for your story, and see what your friends get.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3 md:flex-none">
+    <div class="mt-10 card card-pad">
+      <h3 class="t-card">Share your type</h3>
+      <p class="body mt-1">Save your character as an image for your story, and see what your friends get.</p>
+      <div class="flex flex-wrap items-center gap-3 mt-5">
         <button type="button" class="btn btn-ghost" id="saveBtn">Save for your story</button>
         <a class="btn btn-ghost" id="waBtn" href="https://wa.me/6582644989" target="_blank" rel="noopener">Questions? WhatsApp us</a>
       </div>
     </div>
     <div class="mt-6 text-center"><button type="button" class="text-btn" id="retake">Take the quiz again</button></div>
+    </div>
   </div>
 </section>
 
@@ -1044,12 +1242,22 @@
      Add a slug to CHAR_IMG / CHAR_VID once its file is there; until then the card shows an icon instead. */
   const SLUG = { talk_spark: 'host', talk_steady: 'confidant', write_spark: 'commentator', write_steady: 'narrator',
                  show_spark: 'director', show_steady: 'curator', teach_spark: 'coach', teach_steady: 'professor' };
+  // Every type has a woman and a man version. GENDER is the one made first (<slug>); the other is <slug>-f or <slug>-m.
+  // Add the other version's file name to CHAR_IMG / CHAR_VID once its still / clip is there; until then everyone sees the first one.
+  const GENDER = { host: 'm', confidant: 'f', commentator: 'm', narrator: 'f', director: 'f', curator: 'm', coach: 'f', professor: 'm' };
+  const otherG = slug => GENDER[slug] === 'm' ? 'f' : 'm';
   const CHAR_IMG = { host: 1, confidant: 1, commentator: 1, narrator: 1, director: 1, curator: 1, coach: 1, professor: 1 };
   // Looping clips on plain black (Higgsfield MAGI-2, 1-2 Dec 2026), one per type.
   // The number is the clip's size: the jumpers rise above their still's frame (Host 25%, Filmmaker 24%, Motivator 19%),
   // so they're drawn smaller to keep the jump inside the result card and below the slate's clapper.
   const CHAR_VID = { host: .83, confidant: 1, commentator: 1, narrator: 1, director: .84, curator: 1, coach: .87, professor: 1 };
   const CHAR_DIR = 'assets/characters/';
+  // The file for a type in the gender picked in question 1 ('' = no preference, so the first version).
+  function fileOf(key, g) {
+    const s = SLUG[key];
+    if (!g || g === GENDER[s]) return s;
+    return CHAR_IMG[s + '-' + g] ? s + '-' + g : s;
+  }
   const GLYPH = {
     talk_spark: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z M19 11a7 7 0 0 1-14 0 M12 18v3 M8.5 21h7',
     talk_steady: 'M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M8.5 10.5h.01 M12 10.5h.01 M15.5 10.5h.01',
@@ -1094,6 +1302,62 @@
     teach: { text: 'You can explain, too. Turn what you know into step-by-step carousels and list videos.',
              fmt: 'Step-by-step carousel', post: 'How [what you do] works, in 6 slides' }
   };
+
+  /* ---------- Where you shine, and what each format looks like ---------- */
+  // Six places to make content. "Out and about" = at events, on the street or at work, with someone filming you.
+  const SET = {
+    event: { name: 'Out and about', line: 'At events, on the street or at work, with a friend filming you', in: 'out and about',
+             ic: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M2.5 20a5.5 5.5 0 0 1 11 0 M16 11a3 3 0 1 0 0-6 M18 20a5.5 5.5 0 0 0-3.2-5' },
+    cam:   { name: 'Straight to camera', line: 'Just you and the lens, like talking to one person', in: 'straight to camera',
+             ic: 'M4 6.5h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z M16 10.5l5.5-3v9l-5.5-3' },
+    chat:  { name: 'Sit-down chats', line: 'Podcasts and interviews: two chairs, two mics', in: 'in sit-down chats',
+             ic: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z M19 11a7 7 0 0 1-14 0 M12 18v3 M8.5 21h7' },
+    vo:    { name: 'Footage and voiceover', line: 'B-roll of your world, with your voice or a line of text. Your face is optional', in: 'behind the camera',
+             ic: 'M3 12h1.5 M6.5 8v8 M10 5v14 M13.5 9v6 M17 7v10 M20.5 11v2' },
+    text:  { name: 'Carousels and text', line: 'Slides, quotes and photo sets people save', in: 'in carousels and text',
+             ic: 'M8 3h10a2 2 0 0 1 2 2v12 M5 7h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z M7 12h6 M7 15.5h4' },
+    live:  { name: 'Going live', line: 'Lives and Q&As, answering people in real time', in: 'live',
+             ic: 'M12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z M8.5 8.5a5 5 0 0 0 0 7 M15.5 8.5a5 5 0 0 1 0 7 M5.6 5.6a9 9 0 0 0 0 12.8 M18.4 5.6a9 9 0 0 1 0 12.8' }
+  };
+  const SHINE = {
+    talk_spark:   { best: ['event', 'cam'], ok: ['live', 'chat'], later: ['vo', 'text'],
+      why: 'You come alive around people, so get out of the room. Take a friend with a phone to an event, a market or your workplace, and talk to whoever\'s there. You don\'t need a script, you need a crowd.' },
+    talk_steady:  { best: ['chat', 'cam'], ok: ['live', 'vo'], later: ['event', 'text'],
+      why: 'You\'re at your best one to one. Sit down with someone you like and press record, or talk to the lens like it\'s one friend across the table.' },
+    write_spark:  { best: ['cam', 'text'], ok: ['chat', 'live'], later: ['event', 'vo'],
+      why: 'Your takes land hardest said straight to camera, and as bold text people screenshot and share. Say it, then write it.' },
+    write_steady: { best: ['text', 'vo'], ok: ['chat', 'cam'], later: ['event', 'live'],
+      why: 'Your words do the work. Let them carry the post as text on screen or a calm voiceover. Your face can come later, once the words are landing.' },
+    show_spark:   { best: ['event', 'vo'], ok: ['cam', 'text'], later: ['chat', 'live'],
+      why: 'You need movement. Film out in the world, then cut it fast to music. Sitting still in a chair talking will bore you, and it\'ll show.' },
+    show_steady:  { best: ['vo', 'text'], ok: ['event', 'cam'], later: ['live', 'chat'],
+      why: 'Let the pictures talk. Calm footage with your voice or one line of text, and photo sets with one look people recognise.' },
+    teach_spark:  { best: ['cam', 'live'], ok: ['event', 'chat'], later: ['vo', 'text'],
+      why: 'You need a crowd, even a small one. Talk straight to the lens like it\'s a room full of people, and go live so they can answer back.' },
+    teach_steady: { best: ['text', 'cam'], ok: ['chat', 'vo'], later: ['live', 'event'],
+      why: 'Give people something to keep. Step-by-step carousels and plain-English explainers to camera, the kind people save for later.' }
+  };
+  // What each format looks like (the example screen) and how to make it: [setting, three steps].
+  const KIND = {
+    cam:    ['cam', ['Phone at eye level, with a window in front of you, not behind.', 'Say your first line in the first two seconds. No hello, no intro.', 'Cut out every pause, and add captions. Most people watch on mute.']],
+    react:  ['cam', ['Screenshot the post, headline or advice you\'re reacting to.', 'Put it behind you with the green-screen effect in Reels, TikTok or CapCut.', 'Say what you think in under a minute, then what to do instead.']],
+    event:  ['event', ['Take a friend with a phone to your next event, market or workday.', 'Ask everyone the same one question. Keep the best three answers.', 'Open with the funniest or most surprising answer.']],
+    bts:    ['event', ['Prop your phone up, or hand it to someone, on your next shoot or busy day.', 'Film the messy middle, not just the finished thing.', 'Cut it to 30 to 60 seconds and say one thing you learned.']],
+    chat:   ['chat', ['Invite someone you\'d happily have a coffee with. Two phones, two angles.', 'Talk for 20 minutes and ask what you really want to know.', 'Cut the best 45 seconds into a clip. Post the full chat too, if you like.']],
+    vo:     ['vo', ['Film 10 short clips of your real day: your hands, your places, your work.', 'Record your voice on your phone, in a quiet room, close to your mouth.', 'Lay the clips under your voice, and add captions.']],
+    line:   ['vo', ['Film one calm clip, about 7 seconds, no talking.', 'Add one line of text: the best line you\'ve written this week.', 'Pick a quiet song and post. The line does the work.']],
+    split:  ['vo', ['Photograph or film the before, every time you start something.', 'Film the after from the same spot and angle.', 'Show the before for two seconds, then the reveal. Say what changed.']],
+    cuts:   ['vo', ['Plan 8 to 12 shots before you film: wide, close and detail.', 'Hold each shot steady for 3 seconds.', 'Cut to the beat of the music, one shot per beat.']],
+    text:   ['text', ['Slide 1 is the hook: big, short, one idea.', 'One point per slide, a few words each.', 'Last slide: what to do next, or "save this for later".']],
+    photos: ['text', ['Pick 6 to 10 photos with the same light and colours.', 'Put your best shot first. It\'s the cover.', 'Write a short caption about what the set means to you.']],
+    live:   ['live', ['Pick a time and tell people the day before.', 'Have three questions ready in case nobody asks one at first.', 'Answer people by name. Save the best answers as short clips later.']],
+    ask:    ['cam', ['Collect the questions people ask you in messages, emails and meetings.', 'One question per video: the question on screen, the answer to camera.', 'Keep it under a minute, and tease the next question at the end.']],
+    list:   ['cam', ['Pick three points, no more.', 'Put the number on screen as you say each one.', 'End with the one to do first.']]
+  };
+  const FMT_KIND = { talk_spark: ['cam', 'react', 'event'], talk_steady: ['cam', 'vo', 'chat'], write_spark: ['cam', 'react', 'text'],
+    write_steady: ['line', 'vo', 'text'], show_spark: ['split', 'bts', 'cuts'], show_steady: ['line', 'photos', 'vo'],
+    teach_spark: ['cam', 'list', 'live'], teach_steady: ['cam', 'text', 'ask'] };
+  const SIDE_KIND = { talk: 'cam', write: 'vo', show: 'split', teach: 'text' };
 
   // Your four ways, best to least: the one you're best at, the next one, one to practise, one to hand to someone else.
   const ZONES = { lane: 'Superpower', side: 'Strength', stretch: 'Room to grow', hand: 'Hand it off' };
@@ -1206,6 +1470,11 @@
   // m = mode vote (tie = order used to break a tie), e/p = energy points (etie breaks an energy tie),
   // stage / need = the business questions (fixed: kept in this order).
   const Q = [
+    // Question 1 only picks how your character is drawn (a woman or a man). It doesn't change your type.
+    { part: 1, fixed: true, q: 'First, who should your character be?', o: [
+      ['A woman.', { g: 'f' }],
+      ['A man.', { g: 'm' }],
+      ['Either is fine.', { g: '' }] ] },
     { part: 1, tie: 1, q: 'You\'ve got an idea you want to share. What do you do first?', o: [
       ['Talk about it with someone straight away.', { m: 'talk' }],
       ['Write it down to work out what I think.', { m: 'write' }],
@@ -1280,7 +1549,7 @@
   const MODE_QS = tagged('m'), ENERGY_QS = tagged('e');
   const TIE_QS = MODE_QS.slice().sort((a, b) => Q[a].tie - Q[b].tie);
   const ENERGY_TIE_Q = Q.findIndex(q => q.etie), STAGE_Q = tagged('stage')[0], NEED_Q = tagged('need')[0];
-  const CAM_Q = tagged('cam')[0], IMP_Q = tagged('imp')[0];
+  const CAM_Q = tagged('cam')[0], IMP_Q = tagged('imp')[0], G_Q = tagged('g')[0];
 
   /* ---------- Lead Tracker (same endpoint and guard as winmediastudios.com; the script itself is not changed) ---------- */
   const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxHT6z8J7NA90MC_ejnlDq-Mvu7YkEK-Ag5TX404xtifSW_Eq1_YdyP6yMFcmPuJihIsA/exec';
@@ -1360,7 +1629,7 @@
 
     const key = mode + '_' + energy;
     const stage = pick(STAGE_Q).stage, need = pick(NEED_Q).need;
-    const cam = pick(CAM_Q).cam, imp = pick(IMP_Q).imp;
+    const cam = pick(CAM_Q).cam, imp = pick(IMP_Q).imp, g = pick(G_Q).g;
     // Everyone's next step is the same pair: the 30-day camera challenge, with Core Studio as the second option.
     const offer = 'challenge';
 
@@ -1379,7 +1648,7 @@
     raw.forEach(([m, v]) => { pct[m] = Math.floor(v); left -= pct[m]; });
     raw.slice().sort((a, b) => (b[1] % 1) - (a[1] % 1)).slice(0, left).forEach(([m]) => { pct[m]++; });
 
-    return { key, a: ARCH[key], mode, side, energy, stage, need, cam, imp, offer, votes, pct, spark, steady, ranked, zone, handOff };
+    return { key, a: ARCH[key], mode, side, energy, stage, need, cam, imp, g, offer, votes, pct, spark, steady, ranked, zone, handOff };
   }
 
   // Why the challenge fits: their camera answer, their inner voice, and their roadmap.
@@ -1495,22 +1764,26 @@
   const initials = n => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 
   /* ---------- Character markup ---------- */
+  // opts: g = gender, video = the moving clip, lazy = clip waits to be played (the front-page deck), eager = load the still now.
   function charHTML(key, opts) {
-    const slug = SLUG[key];
-    if (opts && opts.video && CHAR_VID[slug]) {
-      return '<video src="' + CHAR_DIR + slug + '.mp4" poster="' + CHAR_DIR + slug + '-poster.jpg" style="--vk:' + CHAR_VID[slug] + '" muted loop playsinline autoplay aria-hidden="true"></video>';
+    opts = opts || {};
+    const f = fileOf(key, opts.g);
+    if (opts.video && CHAR_VID[f]) {
+      return '<video src="' + CHAR_DIR + f + '.mp4" poster="' + CHAR_DIR + f + '-poster.jpg" style="--vk:' + CHAR_VID[f] + '" muted loop playsinline' +
+        (opts.lazy ? ' preload="none"' : ' autoplay') + ' aria-hidden="true"></video>';
     }
     // On the reveal, a still character pops in and loops an action that matches how they make content.
-    const idle = opts && opts.video ? ' class="act act-' + key.split('_')[0] + ' el-' + key.split('_')[1] + '"' : '';
-    if (CHAR_IMG[slug]) return '<img' + idle + ' src="' + CHAR_DIR + slug + '.webp" alt="" loading="' + (opts && opts.eager ? 'eager' : 'lazy') + '" />';
+    const idle = opts.video && !opts.lazy ? ' class="act act-' + key.split('_')[0] + ' el-' + key.split('_')[1] + '"' : '';
+    if (CHAR_IMG[f]) return '<img' + idle + ' src="' + CHAR_DIR + f + '.webp" alt="" loading="' + (opts.eager ? 'eager' : 'lazy') + '" />';
     return '<span class="glyph">' + glyphSVG(key) + '</span>';
   }
-  function castHTML(me) {
+  const charSrc = (key, g) => CHAR_DIR + fileOf(key, g) + '.webp';
+  function castHTML(me, g) {
     return ORDER.map(k => {
       const a = ARCH[k], parts = k.split('_'), isMe = k === me;
       return '<li class="castc' + (isMe ? ' me' : '') + '"' + (isMe ? ' aria-current="true"' : '') + '>' +
         (isMe ? '<span class="pill pill-accent you">You</span>' : '') +
-        '<span class="fig">' + charHTML(k) + '</span>' +
+        '<span class="fig">' + charHTML(k, { g: g }) + '</span>' +
         '<span class="nm">' + esc(a.name) + '</span>' +
         '<span class="mm">' + MODES[parts[0]].label + ' · ' + ENERGY[parts[1]] + '</span>' +
         '<span class="lk">Like ' + esc(a.like[0]) + '</span></li>';
@@ -1547,19 +1820,28 @@
   setInterval(() => { if (rolling && !document.hidden) { secs++; hudTc.textContent = clock(); } }, 1000);
 
   /* ---------- Intro deck: the 8 as playing cards, each set twice so the loop is seamless ---------- */
-  function deckCard(k) {
+  function deckCard(k, g) {
     const n = ORDER.indexOf(k), idx = String(n + 1).padStart(2, '0');
     // Top-left corner: number and the mode's symbol, like a card's rank and suit. Bottom-right: the number only, so long names fit.
     const corner = pos => '<span class="pc-idx ' + pos + '">' + idx + (pos === 'tl' ? glyphSVG(k) : '') + '</span>';
     return '<li class="pcard-w"><div class="pcard" style="--tilt:' + (n % 2 ? 1.4 : -1.4) + 'deg">' + corner('tl') +
-      '<span class="pc-fig">' + charHTML(k, { eager: true }) + '</span>' +
+      '<span class="pc-fig">' + charHTML(k, { g: g, eager: true, video: !reduce, lazy: true }) + '</span>' +
       '<span class="pc-name">' + esc(ARCH[k].name) + '</span>' +
       corner('br') + '</div></li>'; // no way or element on the front page, so the result stays a surprise
   }
-  const deckSet = keys => keys.map(deckCard).join('');
+  // Column A shows each type as first made, column B (laptops) the other version, so both women and men are in the deck.
+  const deckSet = (keys, alt) => keys.map(k => deckCard(k, alt ? otherG(SLUG[k]) : '')).join('');
   const DECK_B = ORDER.slice(4).concat(ORDER.slice(0, 4)).reverse();
   $('#deckA').innerHTML = deckSet(ORDER) + deckSet(ORDER);
-  $('#deckB').innerHTML = deckSet(DECK_B) + deckSet(DECK_B);
+  $('#deckB').innerHTML = deckSet(DECK_B, true) + deckSet(DECK_B, true);
+  // The characters move while their card is on screen, and pause once it drifts out of sight (or the quiz starts).
+  if ('IntersectionObserver' in window) {
+    const dio = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting && document.body.dataset.s === 'intro') { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
+    }), { threshold: .2 });
+    document.querySelectorAll('.deck video').forEach(v => dio.observe(v));
+  }
 
   /* ---------- Questions ---------- */
   const qText = $('#qText'), qOpts = $('#qOpts'), qSlide = $('#qSlide');
@@ -1698,7 +1980,7 @@
   function goGate() {
     const r = compute();
     $('#slName').textContent = r.a.name;
-    $('#slFig').innerHTML = '<div class="confetti" aria-hidden="true"></div>' + charHTML(r.key, { video: !reduce, eager: true });
+    $('#slFig').innerHTML = '<div class="confetti" aria-hidden="true"></div>' + charHTML(r.key, { g: r.g, video: !reduce, eager: true });
     $('#slSide').textContent = MODES[r.mode].side;
     $('#slEnergy').textContent = ENERGY[r.energy];
     $('#gName').textContent = r.a.name;
@@ -1739,7 +2021,7 @@
   const typeLabelOf = r => r.a.name + (r.side ? ' + ' + MODES[r.side].side : ' (pure)');
   const detailsOf = r => [shortName(r.key) + (r.side ? ', sub-type ' + subOf(r).name.replace(/^The /, '') : ', pure'),
     ENERGY[r.energy].toLowerCase(), STAGE_WORD[r.stage], NEED_WORD[r.need], CAM_WORD[r.cam],
-    'voice: ' + IMP_WORD[r.imp], 'from: ' + source].join(' · ');
+    'voice: ' + IMP_WORD[r.imp], 'character: ' + (r.g === 'f' ? 'woman' : r.g === 'm' ? 'man' : 'either'), 'from: ' + source].join(' · ');
   const STAGE_WORD = { est: 'established', grow: 'growing', start: 'starting out' };
   const NEED_WORD = { dfy: 'wants a team', diy: 'do it myself', studio: 'studio and crew', unsure: 'not sure' };
   const CAM_WORD = { love: 'loves camera', warm: 'warms up', voice: 'voiceover only', avoid: 'avoids camera' };
@@ -1775,7 +2057,7 @@
   });
 
   /* ---------- Result ---------- */
-  let current = null, fi = 0, mix = [];
+  let current = null;
   const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
   // Ring chart geometry (viewBox 340 × 300): centre, radii outside-in, and 100% = a 270° sweep from 12 o'clock.
@@ -1807,8 +2089,7 @@
         (deg > 0 ? '<path d="' + arcPath(R, deg) + '" stroke="' + RING_COL[z] + '"/>' : '') +
         '<text class="pc" x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" fill="' + ink + '">' + pct + '%</text></g>';
     }).join('');
-    const slug = SLUG[r.key];
-    const av = CHAR_IMG[slug] ? '<img src="' + CHAR_DIR + slug + '.webp" alt="" />' : '<span class="glyph">' + glyphSVG(r.key) + '</span>';
+    const av = '<img src="' + charSrc(r.key, r.g) + '" alt="" />';
     const list = r.ranked.map(m => '<li>' + MODES[m].label + ': ' + r.pct[m] + '%, ' + ZONES[r.zone[m]].toLowerCase() + '</li>').join('');
     return '<div class="rings"><svg viewBox="0 0 340 300" aria-hidden="true">' + rows + '</svg><span class="av">' + av + '</span></div><ul class="sr-only">' + list + '</ul>';
   }
@@ -1842,18 +2123,88 @@
     }).join('');
   }
 
-  function paintFormat(animate) {
-    const f = mix[fi];
-    $('#fmtN').textContent = 'Format ' + (fi + 1) + ' of 3' + (f[2] ? ' · your strength' : '');
-    $('#fmtF').textContent = f[0];
-    $('#fmtP').textContent = 'First post: “' + f[1] + '”';
-    $('#fmtDots').querySelectorAll('i').forEach((d, n) => d.classList.toggle('on', n === fi));
-    if (animate && !reduce) {
-      [$('#fmtF'), $('#fmtP')].forEach((el, n) => el.animate && el.animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 340, delay: n * 40, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+  /* ---------- Where you shine ---------- */
+  const icon = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+  const ON_CAM = { event: 1, cam: 1, chat: 1, live: 1 };
+  function paintShine(r) {
+    const sh = SHINE[r.key];
+    $('#shTitle').textContent = 'You shine ' + SET[sh.best[0]].in + ', and ' + SET[sh.best[1]].in + '.';
+    $('#shWhy').textContent = sh.why;
+    const tier = (cls, label, keys) => '<div class="sh-tier ' + cls + '"><div class="sh-lbl">' + label + '</div><div class="sh-tiles">' +
+      keys.map(k => '<div class="sh-t"><span class="ic">' + icon(SET[k].ic) + '</span><div><b>' + esc(SET[k].name) + '</b><span>' + esc(SET[k].line) + '</span></div></div>').join('') + '</div></div>';
+    $('#shGrid').innerHTML = tier('best', 'Best for you', sh.best) + tier('ok', 'Also works', sh.ok) + tier('later', 'Leave for later', sh.later);
+    // Camera-shy? Start where your face is optional, and build up to the rest.
+    const shy = (r.cam === 'avoid' || r.cam === 'voice') && sh.best.some(k => ON_CAM[k]);
+    const easy = sh.best.concat(sh.ok).find(k => !ON_CAM[k]);
+    const note = $('#shNote');
+    note.hidden = !shy;
+    if (shy) note.innerHTML = icon('M12 8v5 M12 16.5h.01 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z') + '<span>You said you\'d rather not be on camera yet. That\'s fine: start ' +
+      esc(SET[easy].in) + ', where your face is optional, and build up to the rest over your 30 days.</span>';
+  }
+
+  /* ---------- What to post: the example screens ---------- */
+  const hookHTML = t => esc(t).replace(/\[(.+?)\]/g, '<span class="blank">$1</span>');
+  const RAIL = '<span class="mk-rail" aria-hidden="true">' + [
+    'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+    'M4 5h16v11H9l-5 4z',
+    'M21 3L10 14 M21 3l-7 18-4-7-7-4z'].map(icon).join('') + '</span>';
+  const USER = '<span class="mk-user"><b></b>@you</span>';
+  const SAVE_IC = 'M6 3h12v18l-6-4.5L6 21z';
+  function mockHTML(kind, hook, r) {
+    const src = charSrc(r.key, r.g), h = hookHTML(hook);
+    const me = cls => '<img class="mk-me' + (cls ? ' ' + cls : '') + '" src="' + src + '" alt="" loading="lazy" />';
+    const cap = cls => '<span class="mk-cap' + (cls ? ' ' + cls : '') + '"><span>' + h + '</span></span>';
+    const phone = (cls, inner) => '<div class="mk mk-' + cls + '" aria-hidden="true"><span class="mk-bg"></span>' + inner + '</div>';
+    switch (kind) {
+      case 'react': return phone('react', '<span class="mk-post"><span class="mk-post-h"><b></b><i></i></span><span class="mk-post-t">' + h + '</span></span>' + me() +
+        '<span class="mk-shade"></span><span class="mk-pill">My take</span>' + RAIL + USER);
+      case 'event': case 'bts': return phone('event', '<span class="mk-crowd"></span>' + me() + '<span class="mk-shade"></span>' +
+        '<span class="mk-vf"><i></i><i></i><i></i><i></i></span><span class="mk-rec"><b></b>REC 00:12</span>' +
+        '<span class="mk-pill">' + (kind === 'bts' ? 'Behind the scenes' : 'Filmed by a friend') + '</span>' + cap('low'));
+      case 'chat': {
+        const gk = r.key === 'talk_steady' ? 'talk_spark' : 'talk_steady';
+        return phone('chat', me() + '<img class="mk-guest" src="' + charSrc(gk, r.g === 'f' ? 'm' : r.g === 'm' ? 'f' : '') + '" alt="" loading="lazy" />' +
+          '<span class="mk-desk"></span><span class="mk-ep"><small>Episode 1</small>' + h + '</span>');
+      }
+      case 'vo': return phone('vo', '<span class="mk-hill"></span>' + me('soft') + '<span class="mk-shade"></span><span class="mk-pill">Voiceover</span>' +
+        '<span class="mk-wave">' + '<i></i>'.repeat(14) + '</span>' + cap('low'));
+      case 'line': return phone('line', '<span class="mk-sun"></span><span class="mk-hill"></span><span class="mk-line">' + h + '</span><span class="mk-song">♪ A quiet song</span>');
+      case 'split': return phone('split', '<span class="mk-half b"><em>Before</em></span><span class="mk-half a"><em>After</em></span>' + me('ghost') + me() +
+        '<span class="mk-divider"></span><span class="mk-shade"></span>' + cap('low'));
+      case 'cuts': return phone('cuts', '<span class="mk-hill"></span><span class="mk-motion"></span>' + me() + '<span class="mk-shade"></span><span class="mk-pill">Shot 4 of 12</span>' +
+        cap('low') + '<span class="mk-tl">' + '<i></i>'.repeat(10) + '<b></b></span>');
+      case 'live': return phone('live', me() + '<span class="mk-shade"></span><span class="mk-live-b"><b>LIVE</b><span>128 watching</span></span>' +
+        '<span class="mk-chatlog"><i>How do I start?</i><i>Saving this 🔥</i><i>Can you do one on ' + esc(hook.match(/\[(.+?)\]/) ? hook.match(/\[(.+?)\]/)[1] : 'this') + ' next?</i></span>');
+      case 'ask': return phone('ask', me() + '<span class="mk-shade"></span><span class="mk-reply"><small>Reply to @sam</small><span>' + h + '</span></span>' + RAIL + USER);
+      case 'list': return phone('list', me() + '<span class="mk-shade"></span><span class="mk-num">1<small>/3</small></span>' + cap() + RAIL + USER);
+      case 'text': return '<div class="mk-slides" aria-hidden="true">' +
+        '<div class="mk-slide s2"><em>1</em><i></i><i></i><i></i></div>' +
+        '<div class="mk-slide s3">' + icon(SAVE_IC) + 'Save this for later</div>' +
+        '<div class="mk-slide s1"><small>1 / 6</small><b>' + h + '</b><small>Swipe →</small></div>' +
+        '<span class="mk-dots"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>';
+      case 'photos': return '<div class="mk-slides" aria-hidden="true">' +
+        '<div class="mk-slide ph" style="--p:linear-gradient(160deg,#3a3f3a,#1d201d)"></div>' +
+        '<div class="mk-slide ph" style="--p:linear-gradient(200deg,#4a4036,#221d18)"></div>' +
+        '<div class="mk-slide ph" style="--p:radial-gradient(70% 50% at 50% 30%, rgba(240,230,210,.35), transparent 70%), linear-gradient(180deg,#39423f,#1b1f1e)"><img src="' + src + '" alt="" loading="lazy" /></div>' +
+        '<span class="mk-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>';
+      default: return phone('cam', me() + '<span class="mk-shade"></span>' + cap() + RAIL + USER);
     }
   }
-  $('#fmt').addEventListener('click', () => { fi = (fi + 1) % mix.length; paintFormat(true); });
+  function formatsHTML(r) {
+    const a = r.a, kinds = FMT_KIND[r.key];
+    const list = [[a.formats[0], kinds[0]], [a.formats[1], kinds[1]],
+      r.side ? [[SIDES[r.side].fmt, SIDES[r.side].post], SIDE_KIND[r.side], true] : [a.formats[2], kinds[2]]];
+    return list.map(([f, kind, side], n) => {
+      const k = KIND[kind];
+      return '<li class="fx">' +
+        '<div class="fx-head"><span class="fx-n">' + (n + 1) + '</span><div><div class="eyebrow">' + esc(SET[k[0]].name) +
+          (side ? ' · from your ' + MODES[r.side].side.toLowerCase() + ' strength' : '') + '</div><h3 class="t-section">' + esc(f[0]) + '</h3></div></div>' +
+        '<div class="fx-stage"><span class="lbl">What it looks like</span>' + mockHTML(kind, f[1], r) + '</div>' +
+        '<div class="fx-post"><div class="eyebrow">Your first post</div><p>“' + hookHTML(f[1]) + '”</p></div>' +
+        '<div class="fx-how"><div class="eyebrow">How to make it</div><ol>' + k[1].map(t => '<li><span>' + esc(t) + '</span></li>').join('') + '</ol></div>' +
+        '</li>';
+    }).join('');
+  }
 
   /* ---------- One layer deeper ---------- */
   let deepTab = 'cam';
@@ -2026,14 +2377,14 @@
     const lead = store.get('localStorage', LEAD_KEY);
     const first = lead && lead.name ? lead.name.trim().split(/\s+/)[0] : '';
 
-    $('#rMedia').innerHTML = charHTML(r.key, { video: !reduce, eager: true });
+    $('#rMedia').innerHTML = charHTML(r.key, { g: r.g, video: !reduce, eager: true });
     const vid = $('#rMedia video'); if (vid) vid.play().catch(() => {});
     $('#rHello').textContent = first ? 'Congratulations, ' + first + '! You\'re' : 'Congratulations! You\'re';
     if (fresh) setTimeout(() => celebrate($('#rConfetti'), r.energy), 350);
     $('#rName').textContent = a.name;
     $('#rSub').textContent = subLabel(r) + ' · like ' + listJoin(a.like);
-    mix = r.side ? [a.formats[0], a.formats[1], [SIDES[r.side].fmt, SIDES[r.side].post, true]] : a.formats;
-    fi = 0; paintFormat(false);
+    paintShine(r);
+    $('#fmList').innerHTML = formatsHTML(r);
 
     $('#rSide').textContent = MODES[r.mode].side;
     $('#rEnergy').textContent = ENERGY[r.energy];
@@ -2063,8 +2414,14 @@
 
     $('#oStart').innerHTML = 'Start with <b>' + esc(a.formats[0][0]) + '</b>. Your first post: “' + esc(a.formats[0][1]) + '”. Posted counts more than perfect.';
     paintJoin(); paintChallenge();
-    $('#oWhy').innerHTML = reasons(r).map(t => '<li>' + CHECK + '<span>' + esc(t) + '</span></li>').join('');
-    $('#resultCast').innerHTML = castHTML(r.key);
+    const ticks = arr => arr.map(t => '<li>' + CHECK + '<span>' + esc(t) + '</span></li>').join('');
+    $('#oWhy').innerHTML = ticks(reasons(r));
+    $('#oCoach').innerHTML = ticks(['A content plan built around being ' + aName(r.key) + (r.side ? ' (' + subOf(r).name.replace(/^The /, '') + ')' : '') + '.',
+      'Feedback on what you post, between calls.', 'You learn to make it yourself, so it lasts after the three months.']);
+    $('#oCore').innerHTML = ticks(['Ideas and scripts for ' + aName(r.key) + '.', 'Plan, film and edit in one place.', 'People on the early list get in first.']);
+    $('#coachBtn').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hi WMS, I took the creator quiz. I\'m ' + a.name +
+      (r.side ? ' (' + subOf(r).name.replace(/^The /, '') + ' sub-type)' : '') + '. I\'d like to ask about 1:1 coaching.');
+    $('#resultCast').innerHTML = castHTML(r.key, r.g);
 
     const wa = 'Hi WMS, I took the creator quiz. I\'m ' + a.name + ' (' + (r.side ? subOf(r).name.replace(/^The /, '') + ' sub-type' : 'pure') + '). My question: ';
     $('#waBtn').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(wa);
@@ -2143,8 +2500,7 @@
     ctx.fillText('MY CREATOR ARCHETYPE', W - P, 290); ctx.textAlign = 'left';
 
     // the character
-    const slug = SLUG[r.key];
-    const ch = CHAR_IMG[slug] ? await loadImg(CHAR_DIR + slug + '.webp') : null;
+    const ch = await loadImg(charSrc(r.key, r.g));
     if (ch) {
       const h = 640, w = h * ch.width / ch.height;
       ctx.drawImage(ch, (W - w) / 2, 370, w, h);
