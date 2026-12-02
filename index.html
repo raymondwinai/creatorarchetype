@@ -329,7 +329,7 @@
   .s-fig{ position:relative; height:clamp(190px,26vw,270px); margin:4px 0 4px; display:flex; justify-content:center; align-items:flex-end;
     border-bottom:1px solid rgba(255,255,255,.1); background:radial-gradient(55% 65% at 50% 80%, rgba(255,255,255,.06), transparent 72%); }
   .s-fig img{ position:relative; z-index:1; height:100%; width:auto; max-width:none; object-fit:contain; transform-origin:50% 100%; opacity:0; transition:opacity .45s ease .05s; }
-  .s-fig video{ height:108%; width:auto; max-width:none; opacity:0; transition:opacity .45s ease .05s; }
+  .s-fig video{ opacity:0; transition:opacity .45s ease .05s; }
   .slate.clapped .s-fig img, .slate.clapped .s-fig video{ opacity:1; }
   .s-fig .glyph{ width:38%; margin-bottom:14%; }
   .s-row{ display:grid; grid-template-columns:96px 1fr; gap:12px; padding:11px 0; border-bottom:1px solid rgba(255,255,255,.1); align-items:baseline; }
@@ -389,8 +389,16 @@
   .confetti .cf{ position:absolute; left:50%; top:58%; width:8px; height:12px; border-radius:2px; opacity:0; }
   .confetti .cf1{ width:4px; height:17px; }
   .confetti .cf2{ width:8px; height:8px; border-radius:50%; }
-  .reel-media video{ height:108%; width:auto; max-width:none;
-    -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 48%, #000 66%, transparent 100%); mask-image:radial-gradient(ellipse 50% 50% at 50% 48%, #000 66%, transparent 100%); }
+  /* Character clips (assets/characters/<slug>.mp4, 936x1200). The still's frame is the clip's lower-middle 77.3%, so the clip is drawn
+     129.4% tall (times its --vk size) and nudged down 2.97% to put the character exactly where the still sits; the room above is for jumps.
+     The background is pure black and "lighten" blends it away, so only the character shows. The edge fade covers any browser that can't blend. */
+  .s-fig video, .reel-media video{ position:relative; z-index:1; flex:none; height:calc(129.4% * var(--vk, 1)); width:auto; max-width:none; transform:translateY(2.97%);
+    pointer-events:none; mix-blend-mode:lighten;
+    -webkit-mask-image:linear-gradient(to bottom, transparent, #000 2%, #000 97%, transparent), linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to bottom, transparent, #000 2%, #000 97%, transparent), linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    mask-composite:intersect; }
+  .reel-media:has(video){ mix-blend-mode:lighten; } /* the media layer is its own stacking context, so it blends as a whole */
   .reel-media .glyph{ width:44%; margin-bottom:22%; }
   .reel-grad{ position:absolute; z-index:2; inset:0; pointer-events:none; background:linear-gradient(to bottom, transparent 40%, rgba(10,10,10,.82) 62%, #0a0a0a 80%); }
   .reel-bars{ position:absolute; z-index:3; top:14px; left:14px; right:14px; display:grid; grid-template-columns:repeat(8,1fr); gap:4px; }
@@ -1037,8 +1045,10 @@
   const SLUG = { talk_spark: 'host', talk_steady: 'confidant', write_spark: 'commentator', write_steady: 'narrator',
                  show_spark: 'director', show_steady: 'curator', teach_spark: 'coach', teach_steady: 'professor' };
   const CHAR_IMG = { host: 1, confidant: 1, commentator: 1, narrator: 1, director: 1, curator: 1, coach: 1, professor: 1 };
-  // Looping clips, once re-made on plain black (the first Host clip had glow smears, so it's off for now).
-  const CHAR_VID = {};
+  // Looping clips on plain black (Higgsfield MAGI-2, 1-2 Dec 2026), one per type.
+  // The number is the clip's size: the jumpers rise above their still's frame (Host 25%, Filmmaker 24%, Motivator 19%),
+  // so they're drawn smaller to keep the jump inside the result card and below the slate's clapper.
+  const CHAR_VID = { host: .83, confidant: 1, commentator: 1, narrator: 1, director: .84, curator: 1, coach: .87, professor: 1 };
   const CHAR_DIR = 'assets/characters/';
   const GLYPH = {
     talk_spark: 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z M19 11a7 7 0 0 1-14 0 M12 18v3 M8.5 21h7',
@@ -1488,7 +1498,7 @@
   function charHTML(key, opts) {
     const slug = SLUG[key];
     if (opts && opts.video && CHAR_VID[slug]) {
-      return '<video src="' + CHAR_DIR + slug + '.mp4" poster="' + CHAR_DIR + slug + '-poster.jpg" muted loop playsinline autoplay aria-hidden="true"></video>';
+      return '<video src="' + CHAR_DIR + slug + '.mp4" poster="' + CHAR_DIR + slug + '-poster.jpg" style="--vk:' + CHAR_VID[slug] + '" muted loop playsinline autoplay aria-hidden="true"></video>';
     }
     // On the reveal, a still character pops in and loops an action that matches how they make content.
     const idle = opts && opts.video ? ' class="act act-' + key.split('_')[0] + ' el-' + key.split('_')[1] + '"' : '';
@@ -1706,6 +1716,7 @@
     if (reduce) { slate.classList.add('clapped'); return; }
     slateTimer = setTimeout(() => {
       slate.classList.add('clapped');
+      const sv = $('#slFig video'); if (sv) { sv.currentTime = 0; sv.play().catch(() => {}); } // start the clip on the clap
       celebrate($('#slFig .confetti'), r.energy);
       if (flash.animate) flash.animate([{ opacity: 0 }, { opacity: .16, offset: .15 }, { opacity: 0 }], { duration: 480, easing: 'ease-out' });
     }, 650);
