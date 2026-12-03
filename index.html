@@ -698,6 +698,11 @@
   .opp-fig:active{ transform:scale(.97); }
   .opp-toggle svg{ transition:transform .3s var(--spring); }
   .opp-toggle[aria-expanded="true"] svg{ transform:rotate(180deg); }
+  .fold-body{ animation:oppIn .35s var(--spring) both; }
+  .fold-body[hidden]{ display:none; }
+  .fold-btn{ margin-top:18px; }
+  .is-open > .fold-btn{ margin-top:24px; }
+  @media (prefers-reduced-motion:reduce){ .fold-body{ animation:none; } }
   .opp-more{ margin-top:20px; padding-top:20px; border-top:1px solid var(--hair); animation:oppIn .35s var(--spring) both; }
   .opp-more[hidden]{ display:none; }
   .opp-fmts{ margin:8px 0 0; padding-left:18px; display:grid; gap:4px; font-size:15.5px; line-height:1.5; color:var(--ink); list-style:disc; }
@@ -1033,7 +1038,7 @@
     <div class="brand">
       <a href="./" class="brand-mark" tabindex="-1" aria-hidden="true"><svg class="ca-mark" viewBox="0 20 100 60" aria-hidden="true" focusable="false"><rect class="p" x="2" y="22" width="44" height="14" style="--fx:-140%;--fy:0%;--d:0s"/><rect class="p" x="2" y="36" width="14" height="28" style="--fx:-260%;--fy:0%;--d:.08s"/><rect class="p" x="2" y="64" width="44" height="14" style="--fx:-140%;--fy:0%;--d:.16s"/><rect class="p" x="54" y="36" width="14" height="42" style="--fx:0%;--fy:-180%;--d:.3s"/><rect class="p" x="84" y="36" width="14" height="42" style="--fx:0%;--fy:-180%;--d:.38s"/><rect class="p" x="54" y="22" width="44" height="14" style="--fx:0%;--fy:-320%;--d:.48s"/><rect class="p" x="68" y="50" width="16" height="14" style="--fx:0%;--fy:-420%;--d:.58s"/><rect class="you" x="68" y="36" width="16" height="14"/></svg></a>
       <div class="brand-col">
-        <a href="./" class="brand-name" aria-label="Creator Archetype, start again"><span class="wm-clip"><span class="t">Creator Archetype<i>.</i></span></span></a>
+        <a href="./" class="brand-name" aria-label="Creator Archetype Quiz, start again"><span class="wm-clip"><span class="t">Creator Archetype Quiz<i>.</i></span></span></a>
         <a href="https://winmediastudios.com/" class="brand-by">Powered by Win Media Studios</a>
       </div>
     </div>
@@ -1482,7 +1487,8 @@
       <h2 class="t-large mt-2" id="fpTitle">Your first post this week</h2>
       <div class="field !mb-0 mt-5">
         <label for="topicIn">First, what do you make content about?</label>
-        <input type="text" id="topicIn" maxlength="40" autocomplete="off" placeholder="e.g. yoga, my bakery, property, skincare" />
+        <input type="text" id="topicIn" maxlength="40" autocomplete="off" placeholder="e.g. yoga, my bakery, property, skincare" aria-describedby="topicHint" />
+        <p class="hint mt-2" id="topicHint">We'll put it into your post ideas below, so they're ready to film.</p>
       </div>
       <div class="fp mt-6" id="fpBox"></div>
     </section>
@@ -1552,11 +1558,11 @@
 
     </div>
 
-    <!-- The Creator Playbook ($47): what it adds to the free result, what's inside, how it works, the buy card and questions.
+    <!-- The Creator Archetype Playbook ($47): what it adds to the free result, what's inside, how it works, the buy card and questions.
          Until PLAYBOOK.url is set, the button adds them to the early list (a Lead Tracker row) instead of going to checkout. -->
     <section class="pb-wrap" id="playbook" aria-labelledby="pbHead">
       <div class="rcol pb-center">
-        <span class="pb-pill"><i></i>Your Creator Playbook · $47</span>
+        <span class="pb-pill"><i></i>Creator Archetype Playbook · $47</span>
         <h2 class="pb-h" id="pbHead">Your result says who you are. <span>Your Playbook shows you what to do with it.</span></h2>
         <p class="lead mt-5" id="pbLead"></p>
       </div>
@@ -1597,7 +1603,7 @@
       <div class="pb-block">
         <div class="pb-buy">
           <div class="pb-buy-main">
-            <div class="eyebrow">Your Creator Playbook</div>
+            <div class="eyebrow">Creator Archetype Playbook</div>
             <h3 class="pb-h2 !mt-2" id="pbBuyH"></h3>
             <p class="body mt-3" id="pbBuyP"></p>
             <div class="pb-price"><b>$47</b><span>USD, one-off</span></div>
@@ -3220,6 +3226,30 @@
   /* ---------- Screens ---------- */
   const $ = s => document.querySelector(s);
   const screens = Array.from(document.querySelectorAll('.screen'));
+
+  /* ---------- Folds: the long result sections show their heading and first line, with "Read more" for the rest ----------
+     [section id, how many of its first children stay open]. Everything after that moves into a hidden body. */
+  const FOLDS = [['stage', 3], ['second', 2], ['work', 3], ['express', 3], ['zones', 3], ['avoid', 2], ['push', 2], ['privacy', 2], ['ai', 3],
+                 ['strategy', 3], ['formats', 3], ['roadmap', 3], ['growth', 3], ['about', 3]];
+  FOLDS.forEach(([id, keep]) => {
+    const sec = document.getElementById(id);
+    if (!sec || sec.children.length <= keep) return;
+    const body = document.createElement('div');
+    body.className = 'fold-body'; body.id = id + 'Fold'; body.hidden = true;
+    Array.from(sec.children).slice(keep).forEach(c => body.appendChild(c));
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'opp-toggle fold-btn';
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', body.id);
+    btn.innerHTML = '<span>Read more</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    btn.addEventListener('click', () => {
+      const open = body.hidden;
+      body.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+      btn.querySelector('span').textContent = open ? 'Show less' : 'Read more';
+      sec.classList.toggle('is-open', open);
+      if (!open && sec.getBoundingClientRect().top < 0) window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY - 80, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    sec.appendChild(btn); sec.insertBefore(body, btn);
+  });
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const NAMES = { 's-intro': 'intro', 's-quiz': 'quiz', 's-gate': 'gate', 's-result': 'result' };
@@ -3750,13 +3780,13 @@
     $('#recFrom').textContent = ans ? 'From your answer: \u201c' + ans[0] + '\u201d' : '';
   }
 
-  /* ---------- The Creator Playbook ($47). Set the checkout link here when it's live; until then the button joins the early list ---------- */
-  const PLAYBOOK = { name: 'Creator Playbook', price: 47, url: '' };
+  /* ---------- The Creator Archetype Playbook ($47). Set the checkout link here when it's live; until then the button joins the early list ---------- */
+  const PLAYBOOK = { name: 'Creator Archetype Playbook', price: 47, url: '' };
   const PB_KEY = 'wms_playbook_list';
   let pbJoinedNow = false;
   const pbJoined = () => pbJoinedNow || !!store.get('localStorage', PB_KEY);
   const PB_FAQ = [
-    ['What is the Creator Playbook?', 'A step-by-step guide built on your creator type. It takes what your free result says about you and turns it into 30 days of posts, scripts and habits you can actually follow.'],
+    ['What is the Creator Archetype Playbook?', 'A step-by-step guide built on your creator type. It takes what your free result says about you and turns it into 30 days of posts, scripts and habits you can actually follow.'],
     ['What\'s inside?', '30 days of short lessons for your type, 30 post ideas with ready-to-film hooks, how to sell, price and get help around your type, a monthly retake that shows what moved, and a live Q&A every month.'],
     ['How is it different from my free result?', 'Your free result tells you who you are as a creator. The Playbook tells you what to do with it, day by day, with scripts written for your type and your topic.'],
     ['How quickly do I get it?', 'Straight away. It opens the moment you pay, and the link is sent to your email so you can always find it.'],
@@ -3770,7 +3800,7 @@
     const a = r.a, tp = (() => { try { return topic || ''; } catch (_) { return ''; } })();
     $('#pbLead').textContent = 'Your free result shows how you\'re built. The Playbook turns it into 30 days of posts, scripts and habits made for ' + a.name +
       ', so you\'re never stuck on what to post.';
-    $('#pbScripts').textContent = '30 post ideas with ready-to-film hooks, written for ' + a.name + (tp ? ' and for ' + tp : ' and your topic') + '.';
+    paintPbScripts(r, tp);
     $('#pbBuyH').textContent = 'Get your Playbook';
     $('#pbBuyP').textContent = 'Made for ' + a.name + (r.side ? ', with your ' + MODES[r.side].label.toLowerCase() + ' strength built in' : '') + '. Short lessons, real scripts, one step a day.';
     $('#pbSide').textContent = a.name + '\'s Playbook. Day 1 of 30.';
@@ -3779,6 +3809,9 @@
       (fig ? '<span class="fig">' + fig + '</span>' : '<span class="ln"></span><span class="ln"></span><span class="ln s"></span><span class="ln"></span><span class="ln s"></span>') + '</div>';
     $('#pbMock').innerHTML = page('l', 'Day 7', 'When a post flops') + page('r', 'Scripts', '30 hooks for you') + page('c', 'Your Playbook', a.name, charHTML(r.key, { g: r.g }));
     paintPbBtn();
+  }
+  function paintPbScripts(r, tp) {
+    $('#pbScripts').textContent = '30 post ideas with ready-to-film hooks, written for ' + r.a.name + (tp ? ' and for ' + tp : ' and your topic') + '.';
   }
   function paintPbBtn() {
     const b = $('#pbBtn'), on = pbJoined() && !PLAYBOOK.url;
@@ -3795,7 +3828,7 @@
       sendLead({
         date: 'Playbook early list: ' + typeLabelOf(r), time: '',
         name: lead.name || '', phone: lead.phone || '', whatsapp: '(same as phone)', email: lead.email || '',
-        interest: 'Playbook early list ($47)', commitment: 'Playbook early list', revenue: '-',
+        interest: 'Creator Archetype Playbook early list ($47)', commitment: 'Playbook early list', revenue: '-',
         ads: detailsOf(r), source: 'quiz'
       });
     }
@@ -4818,7 +4851,7 @@
   $('#topicIn').addEventListener('input', e => {
     topic = cleanTopic(e.target.value);
     store.set('localStorage', TOPIC_KEY, topic);
-    applyTopic(); if (current) showMyLink();
+    applyTopic(); if (current) { showMyLink(); paintPbScripts(current, topic); }
   });
   $('#copyMine').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(myResultLink()); $('#keepNote').textContent = 'Copied. Save it in your notes or bookmarks.'; }
