@@ -467,7 +467,6 @@
   .dpanel:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:3px; }
   .dq{ font:500 clamp(24px,3vw,34px)/1.2 var(--display); letter-spacing:-.025em; color:var(--ink); text-wrap:balance; }
   .dgrid{ display:grid; gap:12px; }
-  @media (min-width:768px){ .dgrid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   /* Sub-type: your superpower + your strength, with a map of all 12 */
   .sub-eq{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
   .sub-plus{ font:500 18px/1 var(--display); color:var(--dim); }
@@ -530,13 +529,33 @@
   @media (min-width:768px){ .rsec{ margin-top:96px; } }
   .reel-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
   .reel-chips .chip{ background:rgba(255,255,255,.1); }
-  #rHead{ margin-inline:auto; max-width:22ch; }
 
   /* Strength, blind spot, don't copy: one card, three rows */
   .tri{ padding:6px 22px; }
   .tri-row{ display:grid; grid-template-columns:40px minmax(0,1fr); gap:16px; padding:20px 0; }
   .tri-row + .tri-row{ border-top:1px solid var(--hair); }
   @media (min-width:768px){ .tri{ padding:10px 32px; } .tri-row{ gap:20px; padding:24px 0; } }
+  .tri-row .ins{ margin-top:10px; font-size:15px; line-height:1.55; color:var(--ink); }
+  .tri-row .ins b{ font:600 10.5px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); margin-right:8px; }
+  .tri-row .zt{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 10px; }
+  .tri-row .zt small{ font:600 10.5px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--dim); }
+  .tri-row.hot .zt small{ color:var(--accent-ink); }
+  .tri-row .pc{ margin-left:auto; font:600 13px/1 var(--mono); color:var(--dim); }
+
+  /* Your secondary archetype */
+  .sec-top{ display:grid; grid-template-columns:92px minmax(0,1fr); gap:18px; align-items:center; }
+  .sec-fig{ position:relative; display:block; height:124px; overflow:hidden; border-radius:16px; background:#0e0d0c; border:1px solid var(--hair); }
+  .sec-fig img{ position:absolute; left:50%; bottom:-4px; height:112%; width:auto; max-width:none; transform:translateX(-50%); }
+  .sec-fig .glyph{ position:absolute; inset:28%; color:var(--accent-ink); }
+  .sec-blend{ padding-top:24px; border-top:1px solid var(--hair); }
+  @media (min-width:768px){ .sec-top{ grid-template-columns:120px minmax(0,1fr); gap:24px; } .sec-fig{ height:160px; } }
+
+  /* What lights you up */
+  .lit{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .lit li{ display:flex; flex-direction:column; gap:12px; padding:16px; border-radius:18px; background:var(--card); border:1px solid var(--hair); list-style:none;
+    font:500 17px/1.3 var(--display); letter-spacing:-.01em; color:var(--ink); }
+  .lit li svg{ width:20px; height:20px; color:var(--accent-ink); }
+  .sub-h{ margin-top:56px; }
 
   /* Where you shine: six settings in three tiers */
   .shine{ display:grid; gap:22px; }
@@ -898,112 +917,153 @@
       </div>
     </div>
 
-    <p class="t-large mt-10 text-center" id="rHead"></p>
-    <div class="you-line mt-8"><div class="eyebrow">You in a sentence</div><p id="rSentence"></p></div>
-
-    <div class="card card-pad mt-8 stats" id="stats">
-      <div class="flex items-baseline justify-between gap-4"><div class="eyebrow">Your stats</div><span class="hint">From your answers</span></div>
-      <div class="mt-4" id="statsBody"></div>
-    </div>
-
-    <!-- Where you shine: out and about, straight to camera, carousels... -->
-    <section class="rsec" id="shine" aria-labelledby="shTitle">
-      <div class="eyebrow">Where you shine</div>
-      <h2 class="t-large mt-2" id="shTitle"></h2>
-      <p class="lead mt-3" id="shWhy"></p>
-      <div class="shine mt-7" id="shGrid"></div>
-      <p class="sh-note mt-5" id="shNote" hidden></p>
+    <!-- Who you are -->
+    <section class="rsec !mt-12" id="who" aria-labelledby="rHead">
+      <div class="eyebrow">Who you are</div>
+      <h2 class="t-large mt-2" id="rHead"></h2>
+      <div class="you-line mt-5"><p id="rSentence"></p></div>
+      <p class="body mt-5" id="rAbout"></p>
+      <div class="card card-pad mt-7 stats" id="statsWho"></div>
     </section>
 
-    <!-- What to post: your three formats, what each looks like, your first post and how to make it -->
-    <section class="rsec" id="formats" aria-labelledby="fmTitle">
-      <div class="eyebrow">What to post</div>
-      <h2 class="t-large mt-2" id="fmTitle">Your three best formats</h2>
-      <p class="lead mt-3">What each one looks like, your first post, and how to make it.</p>
-      <ol class="fx-list mt-8" id="fmList"></ol>
-    </section>
-
-    <!-- Famous creators like you -->
-    <section class="rsec">
-      <div class="eyebrow">Famous creators like you</div>
-      <h2 class="t-large mt-2">You're in good company</h2>
-      <div class="fam mt-6" id="rFam"></div>
-      <p class="hint mt-4">Famous examples are for illustration only. They aren't affiliated with Win Media Studios. Photos via Wikimedia Commons, credited under each one.</p>
-    </section>
-
-    <!-- Strength, blind spot, don't copy: one list -->
-    <section class="rsec">
-      <div class="eyebrow">Know your style</div>
-      <h2 class="t-large mt-2">What to lean on, and what to watch</h2>
-      <div class="card tri mt-6">
-        <div class="tri-row">
-          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
-          <div><h3 class="t-card">Your strength</h3><p class="body mt-1.5" id="rStrength"></p></div>
+    <!-- Your secondary archetype: the type of your second-best way, plus the blend of the two -->
+    <section class="rsec" id="second" aria-labelledby="secName">
+      <div class="eyebrow">Your secondary archetype</div>
+      <div class="card glow card-pad md:!p-10 mt-5">
+        <div class="sec-top">
+          <span class="sec-fig" id="secFig" aria-hidden="true"></span>
+          <div><h2 class="t-large" id="secName"></h2><p class="body mt-2" id="secWhy"></p></div>
         </div>
-        <div class="tri-row">
-          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 20L20 4"/></svg></span>
-          <div><h3 class="t-card">Your blind spot</h3><p class="body mt-1.5" id="rBlind"></p></div>
-        </div>
-        <div class="tri-row">
-          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></span>
-          <div>
-            <div class="flex items-center gap-3"><h3 class="t-card" id="rDontTitle">Don't copy</h3><span class="avs" id="rDontAvs" aria-hidden="true"></span></div>
-            <p class="body mt-1.5" id="rDont"></p>
-            <p class="hint mt-2" id="rDontLike"></p>
-          </div>
+        <div class="sec-blend mt-7">
+          <div class="sub-eq" id="subEq"></div>
+          <h3 class="t-section mt-4" id="subName"></h3>
+          <p class="body mt-2" id="subEssence"></p>
+          <p class="body mt-3" id="subHow"></p>
+          <div class="dgrid mt-6" id="subBoxes"></div>
         </div>
       </div>
+      <div class="flex items-baseline justify-between gap-3 mt-8"><h3 class="t-card">All 12 sub-types</h3><span class="hint">Superpower + strength</span></div>
+      <div class="sub-map mt-4" id="subMap"></div>
+    </section>
+
+    <!-- What a creator archetype is, how yours was worked out, and the science behind it -->
+    <section class="rsec" id="about" aria-labelledby="abTitle">
+      <div class="eyebrow">What this is, and how it works</div>
+      <h2 class="t-large mt-2" id="abTitle">What a creator archetype is</h2>
+      <p class="lead mt-3">It's your natural way of making content: how you share an idea, and how you come across when you do. There are 8. Four ways of sharing (Talking, Writing, Filming and Teaching), each in two elements (Fire and Water).</p>
+      <div class="dgrid mt-6">
+        <div class="dbox"><div class="eyebrow">What it's for</div><p>Deciding what to post, where to film it, which formats to use, and what to stop forcing or hand to someone else.</p></div>
+        <div class="dbox good"><div class="eyebrow">Why it matters</div><p>Most people start by copying creators they like. It rarely lasts, because it's someone else's way. When your content fits how you already talk, write, film or teach, it feels easier, so you keep going. Keeping going is what grows an audience.</p></div>
+      </div>
+
+      <h3 class="t-section sub-h">How we worked out yours</h3>
+      <p class="body mt-3" id="hwYours"></p>
+
+      <h3 class="t-section sub-h">The science behind it</h3>
+      <div class="card tri mt-5">
+        <div class="tri-row">
+          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-3.9 2.3-5 .3 1.6 1 2.6 2 3 .4-3-.2-5.6.7-8z"/></svg></span>
+          <div><h4 class="t-card">Fire and Water come from extraversion</h4><p class="body mt-1.5">Extraversion is one of the most studied traits in psychology, and one of the "Big Five". It's about where you get your energy. Fire people get it from people and pace. Water people get it from depth and calm. Neither is better, they just grow an audience differently.</p></div>
+        </div>
+        <div class="tri-row">
+          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l2.5 2.5 M3.5 12a8.5 8.5 0 1 0 2.5-6 M3 4v4h4"/></svg></span>
+          <div><h4 class="t-card">We ask what you already do</h4><p class="body mt-1.5">The questions are about a holiday story, a talk tomorrow, a problem at work. Not what you'd like to post. What people already do is a far better guide to what they'll keep doing than what they wish they did.</p></div>
+        </div>
+        <div class="tri-row">
+          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M2.5 20a5.5 5.5 0 0 1 11 0 M16 11a3 3 0 1 0 0-6 M18 20a5.5 5.5 0 0 0-3.2-5"/></svg></span>
+          <div><h4 class="t-card">Archetypes are an old idea</h4><p class="body mt-1.5">The psychologist Carl Jung described characters that show up in stories in every culture. Brands have used archetypes for decades so people recognise them. We use them the same way, so people recognise you.</p></div>
+        </div>
+        <div class="tri-row">
+          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
+          <div><h4 class="t-card">Build on strengths, don't fix weaknesses</h4><p class="body mt-1.5">Research on strengths, including Gallup's, finds people stay more engaged when they spend their time on what they're naturally good at. That's why your result leads with your superpower and tells you what to hand off.</p></div>
+        </div>
+      </div>
+      <p class="hint mt-4">This isn't a clinical personality test. It's a starting point, made by Win Media Studios from what we see when people film content: the ones who keep posting are the ones whose content fits them. Your mix can change as you practise.</p>
+    </section>
+
+    <!-- How to use this -->
+    <section class="rsec" id="use" aria-labelledby="useTitle">
+      <div class="eyebrow">How to use this</div>
+      <h2 class="t-large mt-2" id="useTitle">Read it once, then use one part at a time.</h2>
+      <ol class="try-list mt-6">
+        <li><div><b>Read it top to bottom, once.</b><span>If a line doesn't sound like you, skip it. You know yourself better than any quiz.</span></div></li>
+        <li><div><b>Pick one format and post it this week.</b><span>Your three formats are near the bottom. Start with the first one. Rough is fine.</span></div></li>
+        <li><div><b>Ask your one question before every post.</b><span>It's in your winning strategy. It catches your blind spot before your audience does.</span></div></li>
+        <li><div><b>Show it to whoever helps you.</b><span>An editor, a friend or your team. "Who to lean on" tells them what to take off your plate.</span></div></li>
+        <li><div><b>Come back in a month.</b><span>As you practise, your strength can change. Take the quiz again and see what moved.</span></div></li>
+      </ol>
     </section>
 
     <!-- Try this: three things to do this week -->
-    <div class="card glow card-pad md:!p-10 mt-6 try-card">
+    <div class="card glow card-pad md:!p-10 mt-10 try-card">
       <div class="eyebrow">Try this</div>
       <h3 class="t-card mt-2">Three things to do this week</h3>
       <ol class="try-list mt-5" id="rTry"></ol>
     </div>
 
-    <!-- Your sub-type: your superpower + your strength -->
-    <section class="rsec" id="sub" aria-labelledby="subName">
-      <div class="eyebrow">Your sub-type</div>
-      <div class="card glow card-pad md:!p-10 mt-5">
-        <div class="sub-eq" id="subEq"></div>
-        <h2 class="t-large mt-5" id="subName"></h2>
-        <p class="t-section mt-3" id="subEssence"></p>
-        <p class="body mt-4" id="subHow"></p>
-        <div class="dgrid mt-6" id="subBoxes"></div>
+    <!-- Your winning strategy -->
+    <section class="rsec" id="strategy" aria-labelledby="stTitle">
+      <div class="eyebrow">Your winning strategy</div>
+      <h2 class="t-large mt-2" id="stTitle"></h2>
+      <p class="lead mt-3" id="stBody"></p>
+      <p class="sh-note mt-5" id="stWhy"></p>
+      <div class="dgrid mt-6" id="stBoxes"></div>
+      <div class="card glow card-pad md:!p-10 mt-6">
+        <div class="eyebrow">Before every post, ask</div>
+        <p class="t-large mt-3" id="rAsk"></p>
       </div>
-      <div class="flex items-baseline justify-between gap-3 mt-8"><h3 class="t-card">All 12 sub-types</h3><span class="hint">Superpower + strength</span></div>
-      <div class="sub-map mt-4" id="subMap"></div>
-      <p class="hint mt-4">Your sub-type comes from your top two ways of making content. Your element (Fire or Water) changes how it looks.</p>
     </section>
 
-    <!-- Before you post -->
-    <div class="card glow card-pad md:!p-10 mt-6">
-      <div class="eyebrow">Before you post, ask</div>
-      <p class="t-large mt-3" id="rAsk"></p>
-      <p class="body mt-5" id="rSideText"></p>
-    </div>
-
-    <!-- One layer deeper: camera, inner voice, flops, money, hand it off -->
-    <section class="rsec" id="deep">
-      <div class="eyebrow">One layer deeper</div>
-      <h2 class="t-large mt-2" id="dTitle">How you really work</h2>
-      <div class="dtabs mt-6" role="tablist" aria-label="One layer deeper" id="dTabs">
-        <button type="button" class="dtab" role="tab" id="dt-cam" aria-controls="dPanel" data-tab="cam">On camera</button>
-        <button type="button" class="dtab" role="tab" id="dt-imp" aria-controls="dPanel" data-tab="imp">Your inner voice</button>
-        <button type="button" class="dtab" role="tab" id="dt-flop" aria-controls="dPanel" data-tab="flop">When a post flops</button>
-        <button type="button" class="dtab" role="tab" id="dt-money" aria-controls="dPanel" data-tab="money">Your money story</button>
-        <button type="button" class="dtab" role="tab" id="dt-hand" aria-controls="dPanel" data-tab="hand">Hand it off</button>
-      </div>
-      <div class="card card-pad md:!p-10 mt-4 dpanel" role="tabpanel" id="dPanel" tabindex="0"></div>
+    <!-- How you work: your rhythm, where you shine, how to film -->
+    <section class="rsec" id="work" aria-labelledby="wkTitle">
+      <div class="eyebrow">How you work</div>
+      <h2 class="t-large mt-2" id="wkTitle"></h2>
+      <p class="lead mt-3" id="wkBody"></p>
+      <div class="eyebrow sub-h" id="shine">Where you shine</div>
+      <h3 class="t-section mt-2" id="shTitle"></h3>
+      <p class="body mt-3" id="shWhy"></p>
+      <div class="shine mt-7" id="shGrid"></div>
+      <p class="sh-note mt-5" id="shNote" hidden></p>
+      <div class="dgrid mt-8" id="wkBoxes"></div>
     </section>
 
-    <!-- Your 30-day roadmap -->
-    <section class="rsec" id="roadmap" aria-labelledby="rmTitle">
-      <div class="eyebrow">Your 30-day roadmap</div>
-      <h2 class="t-large mt-2" id="rmTitle">30 days to post like you</h2>
-      <p class="lead mt-3 max-w-[60ch]">One focus a week. Small, rough and posted beats big and saved.</p>
-      <ol class="rm mt-7" id="rmWeeks"></ol>
+    <!-- What lights you up -->
+    <section class="rsec" id="lit" aria-labelledby="litTitle">
+      <div class="eyebrow">What lights you up</div>
+      <h2 class="t-large mt-2" id="litTitle">Make more content around these.</h2>
+      <ul class="lit mt-6" id="litList"></ul>
+      <div class="dbox good mt-4"><div class="eyebrow">You'll know it's working when</div><p id="litSign"></p></div>
+    </section>
+
+    <!-- What to avoid -->
+    <section class="rsec" id="avoid" aria-labelledby="avTitle">
+      <div class="eyebrow">What to avoid</div>
+      <h2 class="t-large mt-2" id="avTitle">The habits that slow you down</h2>
+      <div class="card tri mt-6" id="avList"></div>
+    </section>
+
+    <!-- Superpower, strength, what to work towards, who to lean on -->
+    <section class="rsec" id="zones" aria-labelledby="znTitle">
+      <div class="eyebrow">Your superpower, strength, growth and help</div>
+      <h2 class="t-large mt-2" id="znTitle">Where to spend your energy</h2>
+      <div class="card card-pad mt-6 stats" id="statsZones"></div>
+      <div class="card tri mt-4" id="znList"></div>
+    </section>
+
+    <!-- How this will look for you: three formats, creators like you, your first 30 days -->
+    <section class="rsec" id="formats" aria-labelledby="fmTitle">
+      <div class="eyebrow">How this will look for you</div>
+      <h2 class="t-large mt-2" id="fmTitle">Your three best formats</h2>
+      <p class="lead mt-3">What each one looks like, your first post, and how to make it.</p>
+      <ol class="fx-list mt-8" id="fmList"></ol>
+
+      <h3 class="t-section sub-h">Creators who work like you</h3>
+      <div class="fam mt-6" id="rFam"></div>
+      <p class="hint mt-4">Famous examples are for illustration only. They aren't affiliated with Win Media Studios. Photos via Wikimedia Commons, credited under each one.</p>
+
+      <h3 class="t-section sub-h" id="rmTitle">30 days to post like you</h3>
+      <p class="body mt-2">One focus a week. Small, rough and posted beats big and saved.</p>
+      <ol class="rm mt-6" id="rmWeeks"></ol>
     </section>
     </div>
 
@@ -1707,6 +1767,96 @@
       ['Share why you care.', 'Tell one personal story about your topic. People choose the person they know.'],
       ['Cut it in half.', 'Teach one step per post, not the whole course.']]
   };
+  // Your element, in plain words (Who you are).
+  const ELEMENT_TEXT = {
+    spark: 'Fire means you come across with energy and pace. People feel you before they hear what you said, so you grow fastest by showing up often.',
+    steady: 'Water means you come across calm and considered. People trust you because you don\'t rush, so you grow fastest through depth and consistency.'
+  };
+  // Your winning strategy: the one approach that suits this type, a weekly rhythm, and what it looks like on a normal day.
+  const STRATEGY = {
+    talk_spark: { h: 'Show up often, and land one point every time.',
+      body: 'Your energy is what makes people stop, so use it a lot. Short, fast videos where you react, riff and talk to people will grow you faster than polished ones. The one rule: every video needs one clear point, so people remember what you do, not just that you were fun.',
+      week: '4 to 5 short videos a week. Mostly to camera, and one out and about.',
+      real: 'Someone asks you a question at an event. Instead of answering just them, you get a friend to film you answering it. That\'s your next post.' },
+    talk_steady: { h: 'Go deep with fewer people, and let trust do the selling.',
+      body: 'You don\'t need to go viral. You need the right people to feel they know you. Fewer, longer, warmer posts where you talk to one person build the kind of trust that turns a viewer into a client.',
+      week: '2 to 3 posts a week. One longer conversation, and one or two videos to camera.',
+      real: 'A client asks you something on a call. Afterwards you record a 90-second answer, as if you\'re still talking to them, and post it.' },
+    write_spark: { h: 'Own a position, and back it up every time.',
+      body: 'People follow a point of view. Pick the one thing your industry gets wrong and come back to it every week, from a new angle. Your takes start the conversation. Your proof makes people trust you.',
+      week: '3 to 4 posts a week. Two takes to camera, one carousel and one reaction.',
+      real: 'You see a post giving bad advice in your field. You write your reply in three lines, then say it to camera with one real example.' },
+    write_steady: { h: 'Find one idea worth saying, and say it five ways.',
+      body: 'Your best lines are worth more than one post. Write one idea well, then reuse it: a text video, a carousel, a voiceover, a caption. Your words do the work, so your face can come later.',
+      week: '3 posts a week from one idea. A line on footage, a carousel and a voiceover.',
+      real: 'A thought hits you on a walk. You note it on your phone. On Monday it\'s a 7-second video, on Wednesday a carousel, on Friday a voiceover.' },
+    show_spark: { h: 'Make a few big pieces, and post small ones in between.',
+      body: 'Your signature pieces build your name, but they take time. Fill the gaps with quick, phone-shot posts, so people see you every week, not once a month. Test an idea small first, then go big on the ones that work.',
+      week: 'One bigger piece a month, plus 3 quick posts a week.',
+      real: 'You\'re planning a big shoot. While you prepare, you film the preparing. Three quick behind-the-scenes posts are out before the main video is.' },
+    show_steady: { h: 'One look, one message, again and again.',
+      body: 'People should know it\'s you before they read a word. Keep your colours, light and pace the same, and add one clear line to each post so the beauty leads somewhere. Being consistent is your growth plan.',
+      week: '3 posts a week. Calm B-roll with a line, a photo set and a short voiceover.',
+      real: 'Before a client job, you film five quiet details in the light you always use. One becomes a post, with one sentence on why you work this way.' },
+    teach_spark: { h: 'Give people a push and a step, every day.',
+      body: 'You make people want to act. Turn that into a habit: short, punchy posts that end with one thing to do today, and lives where people can answer back. Proof and real results keep your energy believable.',
+      week: '5 short posts a week, plus one live.',
+      real: 'Someone in your comments says they keep putting something off. You reply with a 40-second video: three steps, and do the first one now.' },
+    teach_steady: { h: 'Become the person people look up when they\'re confused.',
+      body: 'Collect the questions people ask you, and answer one per post, clearly. Over time your posts become a library people save and send to friends. Add your face and a bit of your story, so people choose you, not just your notes.',
+      week: '3 posts a week. Two answers to camera and one step-by-step carousel.',
+      real: 'A client asks the same question for the third time this month. That\'s your next post: the question on screen, your answer to camera.' }
+  };
+  const ENERGY_WHY = { spark: 'you grow with pace and volume', steady: 'you grow with depth and consistency' };
+  // How you work: your rhythm and the conditions you do your best work in.
+  const WORK = {
+    talk_spark: ['You work best on a high, around people.', 'Your best ideas come mid-conversation, so capture them on the spot and film while the energy is there. Long planning and quiet, empty rooms flatten you. Even one person behind the camera makes you better.'],
+    talk_steady: ['You work best one to one, without a rush.', 'Your best content comes from real conversations, in a calm place, with someone you trust or picture behind the lens. Long takes suit you. Rushing, or performing for a crowd, pulls you away from what people love about you.'],
+    write_spark: ['You work in sharp bursts, right after something bugs you.', 'Your ideas start as words, usually when you see something you disagree with. Keep a list of those moments, get the first sentence exactly right, then speak freely around it.'],
+    write_steady: ['You work best with quiet and time to think.', 'You need space to find the line, often early in the morning or late at night. Write first, edit later, and don\'t film until the words feel right. Text on screen and voiceover let you show up without performing.'],
+    show_spark: ['You work fast once you can see it.', 'You picture the video before you make it. A quick shot list and somewhere with movement are all you need. Long planning without filming drains you, so shoot first and fix it in the edit.'],
+    show_steady: ['You work best slowly, on your own time.', 'You notice details other people miss, and you need time and quiet to capture them. Natural light, a slow pace and one clear style make it easy to post without overthinking.'],
+    teach_spark: ['You work best out loud, with people listening.', 'You think best when you\'re talking to someone, even a camera. Three points on a sticky note is enough to start. Lives and fast replies to comments keep your energy up.'],
+    teach_steady: ['You work best with a plan you can follow.', 'You like structure. Write a short outline, keep it where you can see it, and teach one thing at a time. Cutting it short is the hard part, and it\'s what makes it land.']
+  };
+  // What lights you up: four things that give this type energy, and the sign it's working.
+  const LIT = {
+    talk_spark: [['A crowd, even a small one', 'Someone laughing at the right moment', 'Saying it on the spot, not reading it', 'Comments that come back fast'],
+      'People quote your lines back to you, and ask what you do.'],
+    talk_steady: [['A real conversation, not a show', 'Someone saying "I needed to hear that"', 'Long messages from people who watched', 'Helping one person properly'],
+      'People message you like they already know you.'],
+    write_spark: [['Something in your industry that bugs you', 'A debate in the comments', 'Being the first to say it', 'Proof that you were right'],
+      'People share your posts with "this!" and argue about them in the comments.'],
+    write_steady: [['A quiet hour and a blank page', 'The moment a line clicks', 'Someone saving your words', 'Ideas that make people stop and think'],
+      'People save and send your posts, and tell you "you put it into words".'],
+    show_spark: [['A new place to film', 'A shot that looks better than you planned', 'Fast edits to good music', 'People watching it twice'],
+      'People ask you "how did you film that?"'],
+    show_steady: [['Good light', 'Small details other people walk past', 'A feed that looks like one piece', 'Making something calm and beautiful'],
+      'People know a post is yours before they see your name.'],
+    teach_spark: [['A room, or a live, full of people', 'Someone telling you they finally did it', 'A clear before and after', 'Pushing past an excuse, yours or theirs'],
+      'People tag you in their results.'],
+    teach_steady: [['The "oh, now I get it" moment', 'A question you can answer properly', 'Turning a mess into steps', 'People saving your posts for later'],
+      'People send your posts to friends with "read this".']
+  };
+  // What to avoid: the fix for each type's blind spot.
+  const BLIND_FIX = {
+    talk_spark: 'Say the point in the first five seconds, then have fun.',
+    talk_steady: 'Once in every video, say plainly what you do and who it\'s for.',
+    write_spark: 'Give one example, number or story for every opinion.',
+    write_steady: 'Decide what "good enough" means before you start, then post it.',
+    show_spark: 'Watch it with the sound off. If the point still lands, post it.',
+    show_steady: 'Add one line that says what you do or what they\'ll learn.',
+    teach_spark: 'End with one real step and one piece of proof.',
+    teach_steady: 'One idea per post, and put your face on it.'
+  };
+  // What to work towards: how to practise a way that has room to grow.
+  const STRETCH_MODE = {
+    talk: 'Record one short clip a week, just for practice. You get better out loud by doing it, not by planning it.',
+    write: 'Write one hook or caption a day, even if you never post it. Short beats perfect.',
+    show: 'Film 5 seconds of B-roll a day: your hands, your desk, your street. In a month you\'ll have a library.',
+    teach: 'Once a week, explain one thing you know in three steps. Structure is a skill you can learn.'
+  };
+
   // Sub-types: your superpower (top way) + your strength (next way). 12 pairs, each with its own name.
   const SUBS = {
     talk_write: { name: 'The Podcaster', essence: 'You talk it out, then sharpen it into words.',
@@ -2095,16 +2245,81 @@
     return '<div class="rings"><svg viewBox="0 0 340 300" aria-hidden="true">' + rows + '</svg><span class="av">' + av + '</span></div><ul class="sr-only">' + list + '</ul>';
   }
 
-  function statsHTML(r) {
+  // Your element (Who you are): the Fire/Water split and what it means.
+  const elemPct = r => Math.round(100 * (r.energy === 'spark' ? r.spark : r.steady) / ((r.spark + r.steady) || 1));
+  function elementHTML(r) {
     const total = (r.spark + r.steady) || 1;
     const sp = Math.round(100 * r.spark / total), st = 100 - sp, dom = r.energy;
-    const sideNote = r.side ? '' : '<span class="pill pill-grey !text-[11.5px] !py-[3px]">Pure</span>';
-    const ways = '<div class="st"><div class="st-h"><span>How you create</span>' + sideNote + '</div>' + ringsHTML(r) +
-      '<p class="hint mt-3">Lead with your superpower, mix in your strength, practise what has room to grow, and hand off the rest.</p></div>';
-    const energy = '<div class="st"><div class="st-h"><span>Element</span><span class="hint">How you come across</span></div>' +
+    return '<div class="st"><div class="st-h"><span>Your element: ' + ENERGY[dom] + '</span><span class="hint">How you come across</span></div>' +
       '<div class="split"><span class="' + (dom === 'spark' ? 'on' : '') + '">' + ENERGY.spark + ' ' + sp + '%</span><span class="' + (dom === 'steady' ? 'on' : '') + '">' + st + '% ' + ENERGY.steady + '</span></div>' +
-      '<span class="sbar"><i class="' + (dom === 'steady' ? 'r' : '') + '" style="--w:' + ((dom === 'steady' ? st : sp) / 100) + '"></i></span></div>';
-    return ways + energy;
+      '<span class="sbar"><i class="' + (dom === 'steady' ? 'r' : '') + '" style="--w:' + ((dom === 'steady' ? st : sp) / 100) + '"></i></span>' +
+      '<p class="body mt-4">' + esc(ELEMENT_TEXT[dom]) + '</p></div>';
+  }
+  // Your four ways as rings (Where to spend your energy).
+  function waysHTML(r) {
+    const sideNote = r.side ? '' : '<span class="pill pill-grey !text-[11.5px] !py-[3px]">Pure</span>';
+    return '<div class="st"><div class="st-h"><span>How you create</span>' + sideNote + '</div>' + ringsHTML(r) +
+      '<p class="hint mt-3">Lead with your superpower, mix in your strength, practise what has room to grow, and hand off the rest.</p></div>';
+  }
+
+  // How we worked out yours: their own numbers, in plain words.
+  function howYoursHTML(r) {
+    const top = r.mode, sec = r.side || r.ranked[1], el = ENERGY[r.energy];
+    return 'You answered ' + Q.length + ' questions. Of those, ' + MODE_QS.length + ' asked what you do with an idea, a holiday story or a talk tomorrow. ' +
+      (r.pct[sec] ? '<b>' + MODES[top].label + '</b> came out on top with ' + r.pct[top] + '% of your picks, then ' + MODES[sec].label + ' with ' + r.pct[sec] + '%. '
+        : '<b>' + MODES[top].label + '</b> got every one of your picks. ') +
+      'Another ' + ENERGY_QS.length + ' asked how you act around people and under pressure, and you came out ' + elemPct(r) + '% <b>' + el + '</b>. ' +
+      MODES[top].label + ' + ' + el + ' makes you <b>' + esc(r.a.name) + '</b>. ' +
+      'Your camera and inner-voice answers didn\'t change your type. They shaped the advice on this page. The first question only chose how your character looks, and the last two tell us where your business is.';
+  }
+
+  // Superpower, strength, room to grow, hand it off: one row each, from their own ranking.
+  const ZONE_IC = {
+    lane: 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z',
+    side: 'M13 2 4 14h7l-1 8 9-12h-7l1-8z',
+    stretch: 'M3 17l6-6 4 4 8-8 M15 7h6v6',
+    hand: 'M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M2.5 20a5.5 5.5 0 0 1 11 0 M16 11a3 3 0 1 0 0-6 M18 20a5.5 5.5 0 0 0-3.2-5'
+  };
+  function zonesHTML(r) {
+    const d = DEEP[r.key], lc = t => t.charAt(0).toLowerCase() + t.slice(1);
+    const row = (z, title, pct, text) => '<div class="tri-row' + (z === 'lane' || z === 'side' ? ' hot' : '') + '"><span class="tri-ic" aria-hidden="true">' + icon(ZONE_IC[z]) + '</span><div>' +
+      '<div class="zt"><small>' + ZONES[z] + '</small>' + (pct !== '' ? '<span class="pc">' + pct + '%</span>' : '') + '</div>' +
+      '<h3 class="t-card mt-1.5">' + esc(title) + '</h3><p class="body mt-1.5">' + text + '</p></div></div>';
+    const lab = m => MODES[m].label;
+    const out = [row('lane', lab(r.mode), r.pct[r.mode], esc(r.a.strength))];
+    out.push(r.side
+      ? row('side', lab(r.side), r.pct[r.side], esc(SIDES[r.side].text))
+      : row('side', 'None yet', '', 'No second way came close. Go all in on ' + lab(r.mode).toLowerCase() + ' first, and a strength will show up as you practise.'));
+    const grow = r.ranked.filter(m => r.zone[m] === 'stretch');
+    if (grow.length) grow.forEach(m => out.push(row('stretch', lab(m), r.pct[m], '<b class="text-[var(--ink)]">Work towards this.</b> ' + esc(STRETCH_MODE[m]))));
+    else out.push(row('stretch', 'Nothing right now', '', 'Your answers were clear-cut. Put that time into your superpower instead.'));
+    r.handOff.forEach((m, n) => out.push(row('hand', lab(m), r.pct[m], '<b class="text-[var(--ink)]">Lean on others for this.</b> ' + esc(HAND_MODE[m]) +
+      (n === r.handOff.length - 1 ? ' Also worth handing off: ' + esc(lc(d.hand)) : ''))));
+    return out.join('') + '<div class="tri-row !block"><a class="lnk text-[15px] font-semibold" href="#rec">See who can help ↓</a></div>';
+  }
+
+  // What to avoid: their blind spot, copying the other element, flops, their inner voice, their money story.
+  const AV_IC = {
+    blind: 'M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z M14.6 12a2.6 2.6 0 1 1-5.2 0 2.6 2.6 0 0 1 5.2 0z M4 20L20 4',
+    copy: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z M6 6l12 12',
+    flop: 'M3 7l6 6 4-4 8 8 M15 17h6v-6',
+    voice: 'M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+    money: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1.1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.6-1.2 M12 6.5V8 M12 16v1.5'
+  };
+  function avoidHTML(r) {
+    const a = r.a, d = DEEP[r.key], opp = ARCH[r.mode + '_' + (r.energy === 'spark' ? 'steady' : 'spark')];
+    const bl = a.blind.match(/^(.+?\.)\s+([\s\S]*)$/) || [a.blind, a.blind, ''];
+    const row = (ic, title, text, ins, insLabel, extra) => '<div class="tri-row"><span class="tri-ic" aria-hidden="true">' + icon(AV_IC[ic]) + '</span><div>' +
+      (extra ? '<div class="flex items-center gap-3"><h3 class="t-card">' + title + '</h3>' + extra + '</div>' : '<h3 class="t-card">' + title + '</h3>') +
+      '<p class="body mt-1.5">' + text + '</p>' + (ins ? '<p class="ins"><b>' + (insLabel || 'Instead') + '</b>' + ins + '</p>' : '') + '</div></div>';
+    return [
+      row('blind', esc(bl[1]), esc(bl[2]), esc(BLIND_FIX[r.key])),
+      row('copy', 'Copying ' + esc(opp.name), esc(a.dont) + ' ' + esc(opp.name) + ', like ' + esc(listJoin(opp.like)) + ', is great at that. It\'s just not your style.', '', '',
+        '<span class="avs" aria-hidden="true">' + avsHTML(opp.like) + '</span>'),
+      row('flop', 'When a post gets 12 views', esc(d.flopTend), esc(d.flopDo)),
+      row('voice', 'Believing “' + esc(IMP[r.imp][0]) + '”', 'You said this is the voice you hear before you post. ' + esc(IMP[r.imp][1]), esc(d.imp), 'As ' + esc(aName(r.key))),
+      row('money', 'Telling yourself “' + esc(d.stuck) + '”', 'This is the money story that keeps you charging too little, and posting without asking for the sale.', '“' + esc(d.healthy) + '”', 'Say instead')
+    ].join('');
   }
 
 
@@ -2136,7 +2351,7 @@
     $('#shGrid').innerHTML = tier('best', 'Best for you', sh.best) + tier('ok', 'Also works', sh.ok) + tier('later', 'Leave for later', sh.later);
     // Camera-shy? Start where your face is optional, and build up to the rest.
     const shy = (r.cam === 'avoid' || r.cam === 'voice') && sh.best.some(k => ON_CAM[k]);
-    const easy = sh.best.concat(sh.ok).find(k => !ON_CAM[k]);
+    const easy = sh.best.concat(sh.ok, sh.later).find(k => !ON_CAM[k]);
     const note = $('#shNote');
     note.hidden = !shy;
     if (shy) note.innerHTML = icon('M12 8v5 M12 16.5h.01 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z') + '<span>You said you\'d rather not be on camera yet. That\'s fine: start ' +
@@ -2207,59 +2422,8 @@
     }).join('');
   }
 
-  /* ---------- One layer deeper ---------- */
-  let deepTab = 'cam';
+  /* ---------- Small boxes (used across the result) ---------- */
   const box = (label, text, cls) => '<div class="dbox' + (cls ? ' ' + cls : '') + '"><div class="eyebrow">' + esc(label) + '</div><p>' + esc(text) + '</p></div>';
-  function deepHTML(tab, r) {
-    const d = DEEP[r.key], who = aName(r.key);
-    if (tab === 'cam') {
-      return '<div class="eyebrow">How ' + esc(who) + ' should film</div><p class="dq mt-3">' + esc(d.cam) + '</p>' +
-        '<div class="mt-6">' + box(CAM_TIP[r.cam][0], CAM_TIP[r.cam][1]) + '</div>';
-    }
-    if (tab === 'imp') {
-      return '<div class="eyebrow">The voice you hear before you post</div><p class="dq mt-3">“' + esc(IMP[r.imp][0]) + '”</p>' +
-        '<div class="dgrid mt-6">' + box('Say this back', IMP[r.imp][1], 'good') + box('As ' + who, d.imp) + '</div>';
-    }
-    if (tab === 'flop') {
-      return '<div class="eyebrow">Your post got 12 views</div><p class="dq mt-3">What ' + esc(who) + ' tends to do, and what to do instead.</p>' +
-        '<div class="dgrid mt-6">' + box('What you tend to do', d.flopTend, 'dim') + box('Do this instead', d.flopDo, 'good') + '</div>';
-    }
-    if (tab === 'money') {
-      return '<div class="eyebrow">Your money story</div><p class="dq mt-3">Which one sounds more like you?</p>' +
-        '<div class="dgrid mt-6">' + box('When you\'re stuck', '“' + d.stuck + '”', 'dim') + box('When it\'s healthy', '“' + d.healthy + '”', 'good') + '</div>';
-    }
-    const labels = r.handOff.map(m => MODES[m].label);
-    const head = labels.length === 1
-      ? 'Your lowest mode is ' + labels[0] + '. Stop forcing it.'
-      : 'Your lowest modes are ' + listJoin(labels) + '. Stop forcing them.';
-    return '<div class="eyebrow">Hand it off</div><p class="dq mt-3">' + esc(head) + '</p>' +
-      '<ul class="dlist mt-5">' + r.handOff.map(m => '<li><b>' + MODES[m].label + '</b><span>' + esc(HAND_MODE[m]) + '</span></li>').join('') +
-      '<li><b>Also</b><span>' + esc(d.hand) + '</span></li></ul>' +
-      '<a class="lnk mt-5 text-[15px] font-semibold" href="#rec">See your next step ↓</a>';
-  }
-  const dTabs = Array.from(document.querySelectorAll('.dtab')), dPanel = $('#dPanel');
-  function paintDeep(animate) {
-    if (!current) return;
-    dTabs.forEach(t => {
-      const on = t.dataset.tab === deepTab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      if (on) dPanel.setAttribute('aria-labelledby', t.id);
-    });
-    dPanel.innerHTML = deepHTML(deepTab, current);
-    if (animate && !reduce && dPanel.animate) {
-      dPanel.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    }
-  }
-  dTabs.forEach((t, n) => {
-    t.addEventListener('click', () => { if (deepTab !== t.dataset.tab) { deepTab = t.dataset.tab; paintDeep(true); } });
-    t.addEventListener('keydown', e => {
-      const k = e.key, last = dTabs.length - 1;
-      const to = k === 'ArrowRight' ? (n === last ? 0 : n + 1) : k === 'ArrowLeft' ? (n === 0 ? last : n - 1) : k === 'Home' ? 0 : k === 'End' ? last : -1;
-      if (to < 0) return;
-      e.preventDefault(); deepTab = dTabs[to].dataset.tab; paintDeep(true); dTabs[to].focus();
-    });
-  });
 
   /* ---------- Core Studio early list ---------- */
   const CORE_KEY = 'wms_core_list';
@@ -2344,14 +2508,23 @@
   }
   $('#chJoin').addEventListener('click', joinChallenge);
 
-  // Your sub-type card, and the map of all 12 with yours lit up.
+  // Your secondary archetype: the type of your second-best way, in your element. If no second way came close,
+  // it's the nearest one, shown as faint. Then the blend of the two (your sub-type), and the map of all 12.
   function paintSub(r) {
     const sub = subOf(r), way = m => MODES[m].label;
+    const m2 = r.side || r.ranked[1], k2 = m2 + '_' + r.energy, a2 = ARCH[k2];
+    $('#secFig').innerHTML = charHTML(k2, { g: r.g });
+    $('#secName').textContent = a2.name;
+    $('#secWhy').textContent = r.side
+      ? a2.head + ' ' + way(m2) + ' came second in your answers (' + r.pct[m2] + '%), so this side of you shows up too.'
+      : r.pct[m2]
+        ? way(m2) + ' came second in your answers, but only just (' + r.pct[m2] + '%). This side of you is faint for now. It\'s the one to grow next.'
+        : 'All your answers pointed one way, so there\'s no clear second side yet. This is the closest one, and a good one to grow next.';
     const chip = (lbl, val) => '<span class="chip"><small>' + lbl + '</small>' + esc(val) + '</span>';
     $('#subEq').innerHTML = chip('Superpower', way(r.mode)) + '<span class="sub-plus" aria-hidden="true">+</span>' +
       (sub ? chip('Strength', way(r.side)) : '<span class="chip"><small>Strength</small>none yet</span>');
     if (sub) {
-      $('#subName').textContent = sub.name;
+      $('#subName').textContent = 'Together, that makes you ' + sub.name + '.';
       $('#subEssence').textContent = sub.essence;
       $('#subHow').textContent = sub.how;
       $('#subBoxes').innerHTML = box('As a ' + ENERGY[r.energy] + ' ' + sub.name.replace(/^The /, ''), r.energy === 'spark' ? sub.fire : sub.water) +
@@ -2374,7 +2547,7 @@
 
   function renderResult(fresh) {
     const r = compute(); current = r;
-    const a = r.a, opp = ARCH[r.mode + '_' + (r.energy === 'spark' ? 'steady' : 'spark')];
+    const a = r.a;
     const lead = store.get('localStorage', LEAD_KEY);
     const first = lead && lead.name ? lead.name.trim().split(/\s+/)[0] : '';
 
@@ -2389,29 +2562,38 @@
 
     $('#rSide').textContent = MODES[r.mode].side;
     $('#rEnergy').textContent = ENERGY[r.energy];
+    // Who you are
     $('#rHead').textContent = a.head;
     $('#rSentence').innerHTML = boldMarks(SENTENCE[r.key]);
+    $('#rAbout').textContent = a.about;
+    $('#statsWho').innerHTML = elementHTML(r);
+    // What this is: how we worked out yours
+    $('#hwYours').innerHTML = howYoursHTML(r);
+    // Your winning strategy
+    const st = STRATEGY[r.key];
+    $('#stTitle').textContent = st.h;
+    $('#stBody').textContent = st.body;
+    $('#stWhy').innerHTML = icon('M12 8v5 M12 16.5h.01 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z') + '<span><b>Why this fits you:</b> ' + MODES[r.mode].label +
+      ' is your superpower (' + r.pct[r.mode] + '% of your answers), and you\'re ' + elemPct(r) + '% ' + ENERGY[r.energy] + ', so ' + ENERGY_WHY[r.energy] + '.</span>';
+    $('#stBoxes').innerHTML = box('Your week', st.week) + box('In real life', st.real, 'good');
+    // How you work
+    $('#wkTitle').textContent = WORK[r.key][0];
+    $('#wkBody').textContent = WORK[r.key][1];
+    $('#wkBoxes').innerHTML = box('How to film', DEEP[r.key].cam) + box(CAM_TIP[r.cam][0], CAM_TIP[r.cam][1], 'good');
+    // What lights you up, what to avoid, where to spend your energy
+    $('#litList').innerHTML = LIT[r.key][0].map(t => '<li>' + icon('M12 3v4 M12 17v4 M3 12h4 M17 12h4 M6 6l2.5 2.5 M15.5 15.5L18 18 M6 18l2.5-2.5 M15.5 8.5L18 6') + '<span>' + esc(t) + '</span></li>').join('');
+    $('#litSign').textContent = LIT[r.key][1];
+    $('#avList').innerHTML = avoidHTML(r);
+    $('#statsZones').innerHTML = waysHTML(r);
+    $('#znList').innerHTML = zonesHTML(r);
+    document.querySelectorAll('.stats').forEach(el => el.classList.remove('go'));
     $('#rTry').innerHTML = TRY[r.key].map(t => '<li><div><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span></div></li>').join('');
     $('#rmTitle').textContent = '30 days to post like ' + aName(r.key);
     $('#rmWeeks').innerHTML = roadmapHTML(r);
-    $('#statsBody').innerHTML = statsHTML(r);
-    $('#stats').classList.remove('go');
     $('#rFam').innerHTML = famHTML(a.like);
 
-    $('#rStrength').textContent = a.strength;
-    $('#rBlind').textContent = a.blind;
-    $('#rDontTitle').textContent = 'Don\'t copy ' + opp.name;
-    $('#rDont').textContent = a.dont;
-    $('#rDontLike').textContent = opp.name + ': ' + listJoin(opp.like) + '. Great at it, just not your style.';
-    $('#rDontAvs').innerHTML = avsHTML(opp.like);
     $('#rAsk').textContent = a.ask;
     paintSub(r);
-    $('#rSideText').textContent = r.side
-      ? 'Your ' + MODES[r.side].side + ' strength: ' + SIDES[r.side].text
-      : 'Your answers pointed clearly one way. Go all in on your top formats before adding anything else.';
-
-    $('#dTitle').textContent = 'What being ' + aName(r.key) + ' really looks like';
-    deepTab = 'cam'; paintDeep(false);
 
     $('#oStart').innerHTML = 'Start with <b>' + esc(a.formats[0][0]) + '</b>. Your first post: “' + esc(a.formats[0][1]) + '”. Posted counts more than perfect.';
     paintJoin(); paintChallenge();
@@ -2430,10 +2612,10 @@
 
   // The stat bars fill when they scroll into view.
   function watchStats() {
-    const el = $('#stats');
-    if (reduce || !('IntersectionObserver' in window)) { el.classList.add('go'); return; }
-    const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { el.classList.add('go'); io.disconnect(); } }, { threshold: .35 });
-    io.observe(el);
+    const els = Array.from(document.querySelectorAll('.stats'));
+    if (reduce || !('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('go')); return; }
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('go'); io.unobserve(x.target); } }), { threshold: .35 });
+    els.forEach(el => io.observe(el));
   }
 
   $('#retake').addEventListener('click', () => {
