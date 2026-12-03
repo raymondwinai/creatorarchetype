@@ -524,7 +524,7 @@
   .core-strip{ display:flex; flex-direction:column; gap:14px; padding:18px 22px; border-radius:var(--r); border:1px dashed rgba(224,145,58,.4); background:rgba(224,145,58,.05); }
   @media (min-width:768px){ .core-strip{ flex-direction:row; align-items:center; justify-content:space-between; } }
   .join-btn.joined{ pointer-events:none; background:var(--accent-soft); color:var(--accent-ink); border-color:rgba(224,145,58,.45); box-shadow:none; }
-  #rec{ scroll-margin-top:84px; }
+  #rec, #about{ scroll-margin-top:84px; }
 
   .why li{ display:flex; gap:12px; padding:10px 0; font-size:15px; line-height:1.55; color:var(--ink); }
   .why li + li{ border-top:1px solid var(--hair); }
@@ -1047,33 +1047,22 @@
 
     <!-- Jump to a part -->
     <nav class="jump mt-6" aria-label="Jump to a part of your result">
-      <a href="#part-plan">Your plan</a><a href="#part-you">About you</a><a href="#part-watch">Watch-outs</a><a href="#rec">Want help?</a>
+      <a href="#part-you">About you</a><a href="#part-watch">Watch-outs</a><a href="#part-plan">Your plan</a><a href="#rec">Want help?</a>
     </nav>
 
-    <!-- Part 1 -->
-    <div class="part-h" id="part-plan">
-      <span class="part-n">Part 1 of 3</span>
-      <h2 class="part-t">Your plan</h2>
-      <p class="part-d">What to post, starting this week.</p>
-    </div>
-
-    <!-- Start here: one first post for this week, picked from their camera answer, with their topic filled in -->
-    <section class="card glow card-pad md:!p-10 mt-6" id="startHere" aria-labelledby="fpTitle">
-      <div class="eyebrow">Start here</div>
-      <h2 class="t-large mt-2" id="fpTitle">Your first post this week</h2>
-      <div class="field !mb-0 mt-5">
-        <label for="topicIn">First, what do you make content about?</label>
-        <input type="text" id="topicIn" maxlength="40" autocomplete="off" placeholder="e.g. yoga, my bakery, property, skincare" />
-      </div>
-      <div class="fp mt-6" id="fpBox"></div>
+    <!-- How to use this -->
+    <section class="rsec" id="use" aria-labelledby="useTitle">
+      <div class="eyebrow">How to use this</div>
+      <h2 class="t-large mt-2" id="useTitle">Read it once, then use one part at a time.</h2>
+      <ol class="try-list mt-6">
+        <li><div><b>Read it top to bottom, once.</b><span>If a line doesn't sound like you, skip it. You know yourself better than any quiz.</span></div></li>
+        <li><div><b>Make your first post this week.</b><span>It's in Start here, at the top of Your plan. Rough is fine.</span></div></li>
+        <li><div><b>Ask your one question before every post.</b><span>It's in your winning strategy. It catches your blind spot before your audience does.</span></div></li>
+        <li><div><b>Show it to whoever helps you.</b><span>An editor, a friend or your team. "Who to lean on" tells them what to take off your plate.</span></div></li>
+        <li><div><b>Come back in a month.</b><span>Open your saved link to see your plan again. As you practise, your strength can change, so take the quiz again and see what moved.</span></div></li>
+      </ol>
+      <p class="hint mt-5">Wondering how we worked out your type? It's in <a class="lnk font-semibold" href="#about">Why this works</a>, near the end.</p>
     </section>
-
-    <!-- This week: three ticks, kept on this phone -->
-    <div class="card card-pad mt-4" id="weekCard">
-      <h3 class="t-card">This week</h3>
-      <p class="hint mt-1">Three things. Tick them off as you go. Your ticks stay on this phone.</p>
-      <ul class="week mt-4" id="weekList"></ul>
-    </div>
 
     <!-- Keep your result: their own link, and a PDF of the plan -->
     <div class="card card-pad mt-4" id="keepCard">
@@ -1087,112 +1076,9 @@
       <p class="hint mt-3" id="keepNote" aria-live="polite"></p>
     </div>
 
-    <!-- Send it to a friend: right after the reveal, when people most want to share -->
-    <div class="card card-pad mt-6 share-bar">
-      <h2 class="t-card">Send it to a friend</h2>
-      <p class="body mt-1">See what they get, and how the two of you would make content together.</p>
-      <div class="flex flex-wrap items-center gap-3 mt-4">
-        <button type="button" class="btn btn-primary send-btn">Send to a friend <span aria-hidden="true">→</span></button>
-        <button type="button" class="btn btn-ghost copy-btn">Copy invite link</button>
-      </div>
-      <p class="hint mt-3 share-note" aria-live="polite"></p>
-      <div class="gr-start" id="grStart" hidden>
-        <button type="button" class="text-btn !px-0" id="grStartBtn" aria-expanded="false" aria-controls="grForm">Or start a group for your team or friends <span aria-hidden="true">↓</span></button>
-        <form id="grForm" class="mt-2" hidden novalidate>
-          <div class="field !mb-3">
-            <label for="grName">Name your group</label>
-            <input type="text" id="grName" maxlength="40" autocomplete="off" placeholder="e.g. Content crew, Our team" />
-          </div>
-          <button type="submit" class="btn btn-ghost" id="grCreate">Create the group link</button>
-          <p class="hint mt-3">One link for everyone. Your first name and type will show to anyone with the link. No phone numbers or emails.</p>
-        </form>
-        <p class="hint mt-2" id="grFormNote" aria-live="polite"></p>
-      </div>
-    </div>
-
-    <!-- Your group: everyone who joined from the group link, the group's mix and its gaps -->
-    <section class="rsec" id="group" hidden aria-labelledby="grTitle">
-      <div class="eyebrow">Your group</div>
-      <h2 class="t-large mt-2" id="grTitle"></h2>
-      <p class="lead mt-2" id="grLead"></p>
-      <div class="card card-pad mt-6" id="grMix"></div>
-      <ul class="cast mt-4" id="grList"></ul>
-      <div class="flex flex-wrap items-center gap-3 mt-6" id="grActions"></div>
-      <p class="hint mt-3" id="grNote" aria-live="polite"></p>
-    </section>
-
-    <!-- You and a friend: shown once a friend's link has been opened on this phone -->
-    <section class="rsec" id="pair" hidden aria-labelledby="prTitle">
-      <div class="eyebrow" id="prEyebrow">You and your friend</div>
-      <div class="pr-chips mt-3" id="prChips" role="group" aria-label="Compare with"></div>
-      <div class="card glow card-pad md:!p-10 mt-4">
-        <div class="pr-duo" id="prDuo"></div>
-        <h2 class="t-large mt-7" id="prTitle"></h2>
-        <p class="lead mt-3" id="prLead"></p>
-      </div>
-      <div class="card tri mt-4" id="prRows"></div>
-      <div class="card card-pad mt-4 overflow-x-auto" id="prCompare"></div>
-    </section>
-
-    <!-- Your winning strategy -->
-    <section class="rsec" id="strategy" aria-labelledby="stTitle">
-      <div class="eyebrow">Your winning strategy</div>
-      <h2 class="t-large mt-2" id="stTitle"></h2>
-      <p class="lead mt-3" id="stBody"></p>
-      <p class="sh-note mt-5" id="stWhy"></p>
-      <div class="dgrid mt-6" id="stBoxes"></div>
-      <div class="card glow card-pad md:!p-10 mt-6">
-        <div class="eyebrow">Before every post, ask</div>
-        <p class="t-large mt-3" id="rAsk"></p>
-      </div>
-    </section>
-
-    <!-- How this will look for you: three formats, creators like you, your first 30 days -->
-    <section class="rsec" id="formats" aria-labelledby="fmTitle">
-      <div class="eyebrow">How this will look for you</div>
-      <h2 class="t-large mt-2" id="fmTitle">Your three best formats</h2>
-      <p class="lead mt-3">What each one looks like, your first post, and how to make it.</p>
-      <div class="card glow card-pad md:!p-10 mt-6">
-        <div class="eyebrow">How you stand out</div>
-        <p class="body mt-2" id="soIntro"></p>
-        <p class="t-section mt-4" id="soWay"></p>
-        <p class="body mt-1.5" id="soMore"></p>
-        <div class="dbox good mt-4"><div class="eyebrow">Try</div><p id="soTry"></p></div>
-      </div>
-      <ol class="fx-list mt-8" id="fmList"></ol>
-    </section>
-
-    <!-- Your first 30 days -->
-    <section class="rsec" id="roadmap" aria-labelledby="rmTitle">
-      <div class="eyebrow">Your first 30 days</div>
-      <h2 class="t-large mt-2" id="rmTitle">30 days to post like you</h2>
-      <p class="body mt-2">One focus a week. Small, rough and posted beats big and saved.</p>
-      <ol class="rm mt-6" id="rmWeeks"></ol>
-    </section>
-
-    <!-- Try this: three habits for after your first week -->
-    <div class="card glow card-pad md:!p-10 mt-6 try-card">
-      <div class="eyebrow">Try this</div>
-      <h3 class="t-card mt-2">Three habits for after your first week</h3>
-      <ol class="try-list mt-5" id="rTry"></ol>
-    </div>
-
-    <!-- Your next growth move -->
-    <section class="rsec" id="growth" aria-labelledby="gmTitle">
-      <div class="eyebrow">After your 30 days</div>
-      <h2 class="t-large mt-2" id="gmTitle">Your next growth move</h2>
-      <p class="body mt-2" id="gmIntro"></p>
-      <div class="card card-pad mt-5">
-        <p class="t-section" id="gmWay"></p>
-        <p class="body mt-1.5" id="gmMore"></p>
-        <div class="dbox good mt-4"><div class="eyebrow">Story first</div><p id="gmStory"></p></div>
-      </div>
-      <p class="hint mt-4" id="gmChange"></p>
-    </section>
-
-    <!-- Part 2 -->
+    <!-- Part 1 -->
     <div class="part-h" id="part-you">
-      <span class="part-n">Part 2 of 3</span>
+      <span class="part-n">Part 1 of 3</span>
       <h2 class="part-t">About you</h2>
       <p class="part-d">Why you create the way you do.</p>
     </div>
@@ -1286,9 +1172,56 @@
       <div class="card tri mt-4" id="znList"></div>
     </section>
 
-    <!-- Part 3 -->
+    <!-- Send it to a friend: right after "About you", once they know their type -->
+    <div class="card card-pad mt-6 share-bar">
+      <h2 class="t-card">Send it to a friend</h2>
+      <p class="body mt-1">See what they get, and how the two of you would make content together.</p>
+      <div class="flex flex-wrap items-center gap-3 mt-4">
+        <button type="button" class="btn btn-primary send-btn">Send to a friend <span aria-hidden="true">→</span></button>
+        <button type="button" class="btn btn-ghost copy-btn">Copy invite link</button>
+      </div>
+      <p class="hint mt-3 share-note" aria-live="polite"></p>
+      <div class="gr-start" id="grStart" hidden>
+        <button type="button" class="text-btn !px-0" id="grStartBtn" aria-expanded="false" aria-controls="grForm">Or start a group for your team or friends <span aria-hidden="true">↓</span></button>
+        <form id="grForm" class="mt-2" hidden novalidate>
+          <div class="field !mb-3">
+            <label for="grName">Name your group</label>
+            <input type="text" id="grName" maxlength="40" autocomplete="off" placeholder="e.g. Content crew, Our team" />
+          </div>
+          <button type="submit" class="btn btn-ghost" id="grCreate">Create the group link</button>
+          <p class="hint mt-3">One link for everyone. Your first name and type will show to anyone with the link. No phone numbers or emails.</p>
+        </form>
+        <p class="hint mt-2" id="grFormNote" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- Your group: everyone who joined from the group link, the group's mix and its gaps -->
+    <section class="rsec" id="group" hidden aria-labelledby="grTitle">
+      <div class="eyebrow">Your group</div>
+      <h2 class="t-large mt-2" id="grTitle"></h2>
+      <p class="lead mt-2" id="grLead"></p>
+      <div class="card card-pad mt-6" id="grMix"></div>
+      <ul class="cast mt-4" id="grList"></ul>
+      <div class="flex flex-wrap items-center gap-3 mt-6" id="grActions"></div>
+      <p class="hint mt-3" id="grNote" aria-live="polite"></p>
+    </section>
+
+    <!-- You and a friend: shown once a friend's link has been opened on this phone -->
+    <section class="rsec" id="pair" hidden aria-labelledby="prTitle">
+      <div class="eyebrow" id="prEyebrow">You and your friend</div>
+      <div class="pr-chips mt-3" id="prChips" role="group" aria-label="Compare with"></div>
+      <div class="card glow card-pad md:!p-10 mt-4">
+        <div class="pr-duo" id="prDuo"></div>
+        <h2 class="t-large mt-7" id="prTitle"></h2>
+        <p class="lead mt-3" id="prLead"></p>
+      </div>
+      <div class="card tri mt-4" id="prRows"></div>
+      <div class="card card-pad mt-4 overflow-x-auto" id="prCompare"></div>
+    </section>
+
+    <!-- Part 2 -->
     <div class="part-h" id="part-watch">
-      <span class="part-n">Part 3 of 3</span>
+      <span class="part-n">Part 2 of 3</span>
       <h2 class="part-t">Watch-outs</h2>
       <p class="part-d">What trips your type up, and what to do instead.</p>
     </div>
@@ -1339,6 +1272,87 @@
       <h2 class="t-large mt-2" id="aiTitle">Your edge in a feed full of AI</h2>
       <p class="lead mt-3" id="aiRule"></p>
       <div class="card tri mt-6" id="aiList"></div>
+    </section>
+
+    <!-- Part 3 -->
+    <div class="part-h" id="part-plan">
+      <span class="part-n">Part 3 of 3</span>
+      <h2 class="part-t">Your plan</h2>
+      <p class="part-d">What to post, starting this week.</p>
+    </div>
+
+    <!-- Start here: one first post for this week, picked from their camera answer, with their topic filled in -->
+    <section class="card glow card-pad md:!p-10 mt-6" id="startHere" aria-labelledby="fpTitle">
+      <div class="eyebrow">Start here</div>
+      <h2 class="t-large mt-2" id="fpTitle">Your first post this week</h2>
+      <div class="field !mb-0 mt-5">
+        <label for="topicIn">First, what do you make content about?</label>
+        <input type="text" id="topicIn" maxlength="40" autocomplete="off" placeholder="e.g. yoga, my bakery, property, skincare" />
+      </div>
+      <div class="fp mt-6" id="fpBox"></div>
+    </section>
+
+    <!-- This week: three ticks, kept on this phone -->
+    <div class="card card-pad mt-4" id="weekCard">
+      <h3 class="t-card">This week</h3>
+      <p class="hint mt-1">Three things. Tick them off as you go. Your ticks stay on this phone.</p>
+      <ul class="week mt-4" id="weekList"></ul>
+    </div>
+
+    <!-- Your winning strategy -->
+    <section class="rsec" id="strategy" aria-labelledby="stTitle">
+      <div class="eyebrow">Your winning strategy</div>
+      <h2 class="t-large mt-2" id="stTitle"></h2>
+      <p class="lead mt-3" id="stBody"></p>
+      <p class="sh-note mt-5" id="stWhy"></p>
+      <div class="dgrid mt-6" id="stBoxes"></div>
+      <div class="card glow card-pad md:!p-10 mt-6">
+        <div class="eyebrow">Before every post, ask</div>
+        <p class="t-large mt-3" id="rAsk"></p>
+      </div>
+    </section>
+
+    <!-- How this will look for you: three formats, creators like you, your first 30 days -->
+    <section class="rsec" id="formats" aria-labelledby="fmTitle">
+      <div class="eyebrow">How this will look for you</div>
+      <h2 class="t-large mt-2" id="fmTitle">Your three best formats</h2>
+      <p class="lead mt-3">What each one looks like, your first post, and how to make it.</p>
+      <div class="card glow card-pad md:!p-10 mt-6">
+        <div class="eyebrow">How you stand out</div>
+        <p class="body mt-2" id="soIntro"></p>
+        <p class="t-section mt-4" id="soWay"></p>
+        <p class="body mt-1.5" id="soMore"></p>
+        <div class="dbox good mt-4"><div class="eyebrow">Try</div><p id="soTry"></p></div>
+      </div>
+      <ol class="fx-list mt-8" id="fmList"></ol>
+    </section>
+
+    <!-- Your first 30 days -->
+    <section class="rsec" id="roadmap" aria-labelledby="rmTitle">
+      <div class="eyebrow">Your first 30 days</div>
+      <h2 class="t-large mt-2" id="rmTitle">30 days to post like you</h2>
+      <p class="body mt-2">One focus a week. Small, rough and posted beats big and saved.</p>
+      <ol class="rm mt-6" id="rmWeeks"></ol>
+    </section>
+
+    <!-- Try this: three habits for after your first week -->
+    <div class="card glow card-pad md:!p-10 mt-6 try-card">
+      <div class="eyebrow">Try this</div>
+      <h3 class="t-card mt-2">Three habits for after your first week</h3>
+      <ol class="try-list mt-5" id="rTry"></ol>
+    </div>
+
+    <!-- Your next growth move -->
+    <section class="rsec" id="growth" aria-labelledby="gmTitle">
+      <div class="eyebrow">After your 30 days</div>
+      <h2 class="t-large mt-2" id="gmTitle">Your next growth move</h2>
+      <p class="body mt-2" id="gmIntro"></p>
+      <div class="card card-pad mt-5">
+        <p class="t-section" id="gmWay"></p>
+        <p class="body mt-1.5" id="gmMore"></p>
+        <div class="dbox good mt-4"><div class="eyebrow">Story first</div><p id="gmStory"></p></div>
+      </div>
+      <p class="hint mt-4" id="gmChange"></p>
     </section>
 
     </div>
@@ -1392,19 +1406,6 @@
     </section>
 
     <div class="rcol">
-    <!-- How to use this -->
-    <section class="rsec" id="use" aria-labelledby="useTitle">
-      <div class="eyebrow">How to use this</div>
-      <h2 class="t-large mt-2" id="useTitle">Read it once, then use one part at a time.</h2>
-      <ol class="try-list mt-6">
-        <li><div><b>Read it top to bottom, once.</b><span>If a line doesn't sound like you, skip it. You know yourself better than any quiz.</span></div></li>
-        <li><div><b>Make your first post this week.</b><span>It's in Start here, at the top. Rough is fine.</span></div></li>
-        <li><div><b>Ask your one question before every post.</b><span>It's in your winning strategy. It catches your blind spot before your audience does.</span></div></li>
-        <li><div><b>Show it to whoever helps you.</b><span>An editor, a friend or your team. "Who to lean on" tells them what to take off your plate.</span></div></li>
-        <li><div><b>Come back in a month.</b><span>Open your saved link to see your plan again. As you practise, your strength can change, so take the quiz again and see what moved.</span></div></li>
-      </ol>
-    </section>
-
     <!-- What a creator archetype is, how yours was worked out, and the science behind it -->
     <section class="rsec" id="about" aria-labelledby="abTitle">
       <div class="eyebrow">Why this works</div>
@@ -1535,7 +1536,7 @@
       start: 'A sit-down conversation series, filmed like you\'re talking to one person.'
     },
     write_spark: {
-      name: 'The Truth Teller', like: ['Scott Galloway', 'Codie Sanchez', 'Simon Cowell'],
+      name: 'The Truth Teller', like: ['Simon Cowell', 'Gordon Ramsay', 'Codie Sanchez'],
       head: 'You say what everyone\'s thinking, first.',
       blurb: 'You say what everyone\'s thinking, first. You spot what your industry gets wrong, and your bold takes give people a reason to follow.',
       about: 'You have opinions and the words to land them. You notice what\'s wrong in your industry and you\'re not afraid to say it.',
@@ -1672,7 +1673,6 @@
     'Ryan Reynolds': ['ryan-reynolds.jpg', 'Dick Thomas Johnson', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Deadpool_2_Japan_Premiere_Red_Carpet_Ryan_Reynolds_(cropped).jpg'],
     'Jimmy Fallon': ['jimmy-fallon.jpg', 'Montclair Film', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Jimmy_Fallon-TTL_4575_(11046141004)_(5x7_cropped_and_rotated).jpg'],
     'Oprah Winfrey': ['oprah-winfrey.jpg', 'US Embassy South Africa', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Oprah_Winfrey_2016.jpg'],
-    'Scott Galloway': ['scott-galloway.jpg', 'Phil Whitehouse (cropped)', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Scott_Galloway_(51933097365)_(cropped).jpg'],
     'Simon Cowell': ['simon-cowell.jpg', 'UKinUSA', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Simon_Cowell_at_Greater_Together_LA_2026_(cropped)_2.jpg'],
     'Simon Sinek': ['simon-sinek.jpg', 'Lance Cpl. Brendan Mullin', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Simon_Sinek_speaks_to_I_MIG_Marines_(2)_(cropped).jpg'],
     'Naval Ravikant': ['naval-ravikant.jpg', 'Elias Bizannes', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Naval_Ravikant_(cropped).jpg'],
@@ -3498,7 +3498,7 @@
     const week = (n, days, title, items) => '<li class="rm-w"><div class="wk">Week ' + n + '<span>Days ' + days + '</span></div><h3>' + title + '</h3><ul>' + items.map(li).join('') + '</ul></li>';
     return [
       week(1, '1–7', 'Start rough', [
-        'Your <b>This week</b> list at the top: your first post, your step for where you are, and two more quick versions of <b>' + esc(fp.name) + '</b>.']),
+        'Your <b>This week</b> list at the top of your plan: your first post, your step for where you are, and two more quick versions of <b>' + esc(fp.name) + '</b>.']),
       week(2, '8–14', 'Find your format', [
         'Try all three: <b>' + esc(f[0][0]) + '</b>, <b>' + esc(f[1][0]) + '</b> and <b>' + esc(f[2][0]) + '</b>.',
         'Post 3 times and note which one people react to most.',
