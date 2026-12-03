@@ -583,6 +583,21 @@
   .pr-cmp thead th{ border-top:0; padding-top:0; font:600 10.5px/1.2 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); }
   .pr-cmp tbody th{ font-weight:500; color:var(--dim); }
   .pr-cmp td{ color:var(--ink); }
+  /* Start here, this week, keep your result */
+  .fp-hook{ font:500 clamp(20px,2.4vw,24px)/1.35 var(--display); letter-spacing:-.015em; color:var(--ink); }
+  .fp-steps{ display:grid; gap:8px; padding-left:20px; font-size:15.5px; line-height:1.55; color:var(--mute); }
+  .fp-steps li::marker{ color:var(--accent-ink); font-weight:600; }
+  .blank.filled{ background:none; padding:0; color:var(--accent-ink); }
+  .week{ display:grid; gap:0; list-style:none; }
+  .week li + li{ border-top:1px solid var(--hair); }
+  .week label{ display:grid; grid-template-columns:24px minmax(0,1fr); gap:12px; padding:12px 0; cursor:pointer; }
+  .week input{ width:20px; height:20px; margin-top:2px; accent-color:var(--accent); cursor:pointer; }
+  .week input:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:2px; }
+  .week b{ display:block; font:500 17px/1.3 var(--display); color:var(--ink); }
+  .week span span{ display:block; margin-top:3px; font-size:15px; line-height:1.55; color:var(--mute); }
+  .week input:checked + span b{ text-decoration:line-through; text-decoration-color:var(--accent); color:var(--mute); }
+  .keep-link{ padding:12px 14px; border-radius:12px; background:var(--fill); font:500 13.5px/1.5 var(--mono); color:var(--ink); word-break:break-all; user-select:all; }
+
   /* Groups */
   .gr-start{ margin-top:18px; padding-top:12px; border-top:1px solid var(--hair); }
   .g-opt{ display:flex; gap:12px; align-items:flex-start; margin:4px 0 6px; padding:14px 16px; border-radius:14px; background:var(--accent-soft); border:1px solid rgba(224,145,58,.35);
@@ -864,6 +879,15 @@
   <div class="wrap">
     <div class="intro-grid">
       <div class="intro-top">
+        <!-- Shown to someone who has taken the quiz on this phone before -->
+        <div class="invite enter d1" id="welcome" hidden>
+          <span class="inv-fig" id="wbFig" aria-hidden="true"></span>
+          <div class="min-w-0">
+            <div class="eyebrow">Welcome back</div>
+            <p class="inv-t" id="wbText"></p>
+            <p class="hint mt-1">Your result is saved on this phone, with your plan.</p>
+          </div>
+        </div>
         <!-- Shown when someone opens a friend's link: who sent it and what they got -->
         <div class="invite enter d1" id="invite" hidden>
           <span class="inv-fig" id="invFig" aria-hidden="true"></span>
@@ -994,13 +1018,43 @@
       </div>
     </div>
 
+    <!-- Start here: one first post for this week, picked from their camera answer, with their topic filled in -->
+    <section class="card glow card-pad md:!p-10 mt-6" id="startHere" aria-labelledby="fpTitle">
+      <div class="eyebrow">Start here</div>
+      <h2 class="t-large mt-2" id="fpTitle">Your first post this week</h2>
+      <div class="field !mb-0 mt-5">
+        <label for="topicIn">First, what do you make content about?</label>
+        <input type="text" id="topicIn" maxlength="40" autocomplete="off" placeholder="e.g. yoga, my bakery, property, skincare" />
+      </div>
+      <div class="fp mt-6" id="fpBox"></div>
+    </section>
+
+    <!-- This week: three ticks, kept on this phone -->
+    <div class="card card-pad mt-4" id="weekCard">
+      <h3 class="t-card">This week</h3>
+      <p class="hint mt-1">Three things. Tick them off as you go. Your ticks stay on this phone.</p>
+      <ul class="week mt-4" id="weekList"></ul>
+    </div>
+
+    <!-- Keep your result: their own link, and a PDF of the plan -->
+    <div class="card card-pad mt-4" id="keepCard">
+      <h3 class="t-card">Keep your result</h3>
+      <p class="body mt-1">This link is yours. Bookmark it, or save it somewhere safe. We keep improving the results, so your link always shows the newest version of yours.</p>
+      <p class="keep-link mt-4" id="myLinkText"></p>
+      <div class="flex flex-wrap items-center gap-3 mt-4">
+        <button type="button" class="btn btn-primary" id="pdfBtn">Download my plan (PDF)</button>
+        <button type="button" class="btn btn-ghost" id="copyMine">Copy my link</button>
+      </div>
+      <p class="hint mt-3" id="keepNote" aria-live="polite"></p>
+    </div>
+
     <!-- Send it to a friend: right after the reveal, when people most want to share -->
     <div class="card card-pad mt-6 share-bar">
       <h2 class="t-card">Send it to a friend</h2>
       <p class="body mt-1">See what they get, and how the two of you would make content together.</p>
       <div class="flex flex-wrap items-center gap-3 mt-4">
         <button type="button" class="btn btn-primary send-btn">Send to a friend <span aria-hidden="true">→</span></button>
-        <button type="button" class="btn btn-ghost copy-btn">Copy your link</button>
+        <button type="button" class="btn btn-ghost copy-btn">Copy invite link</button>
       </div>
       <p class="hint mt-3 share-note" aria-live="polite"></p>
       <div class="gr-start" id="grStart" hidden>
@@ -1085,58 +1139,23 @@
       <div class="sub-map mt-4" id="subMap"></div>
     </section>
 
-    <!-- What a creator archetype is, how yours was worked out, and the science behind it -->
-    <section class="rsec" id="about" aria-labelledby="abTitle">
-      <div class="eyebrow">What this is, and how it works</div>
-      <h2 class="t-large mt-2" id="abTitle">What a creator archetype is</h2>
-      <p class="lead mt-3">It's your natural way of making content: how you share an idea, and how you come across when you do. There are 8. Four ways of sharing (Talking, Writing, Filming and Teaching), each in two elements (Fire and Water).</p>
-      <div class="dgrid mt-6">
-        <div class="dbox"><div class="eyebrow">What it's for</div><p>Deciding what to post, where to film it, which formats to use, and what to stop forcing or hand to someone else.</p></div>
-        <div class="dbox good"><div class="eyebrow">Why it matters</div><p>Most people start by copying creators they like. It rarely lasts, because it's someone else's way. When your content fits how you already talk, write, film or teach, it feels easier, so you keep going. Keeping going is what grows an audience.</p></div>
-      </div>
-
-      <h3 class="t-section sub-h">How we worked out yours</h3>
-      <p class="body mt-3" id="hwYours"></p>
-
-      <h3 class="t-section sub-h">The science behind it</h3>
-      <div class="card tri mt-5">
-        <div class="tri-row">
-          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-3.9 2.3-5 .3 1.6 1 2.6 2 3 .4-3-.2-5.6.7-8z"/></svg></span>
-          <div><h4 class="t-card">Fire and Water come from extraversion</h4><p class="body mt-1.5">Extraversion is one of the most studied traits in psychology, and one of the "Big Five". It's about where you get your energy. Fire people get it from people and pace. Water people get it from depth and calm. Neither is better, they just grow an audience differently.</p></div>
-        </div>
-        <div class="tri-row">
-          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l2.5 2.5 M3.5 12a8.5 8.5 0 1 0 2.5-6 M3 4v4h4"/></svg></span>
-          <div><h4 class="t-card">We ask what you already do</h4><p class="body mt-1.5">The questions are about a holiday story, a talk tomorrow, a problem at work. Not what you'd like to post. What people already do is a far better guide to what they'll keep doing than what they wish they did.</p></div>
-        </div>
-        <div class="tri-row">
-          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M2.5 20a5.5 5.5 0 0 1 11 0 M16 11a3 3 0 1 0 0-6 M18 20a5.5 5.5 0 0 0-3.2-5"/></svg></span>
-          <div><h4 class="t-card">Archetypes are an old idea</h4><p class="body mt-1.5">The psychologist Carl Jung described characters that show up in stories in every culture. Brands have used archetypes for decades so people recognise them. We use them the same way, so people recognise you.</p></div>
-        </div>
-        <div class="tri-row">
-          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
-          <div><h4 class="t-card">Build on strengths, don't fix weaknesses</h4><p class="body mt-1.5">Research on strengths, including Gallup's, finds people stay more engaged when they spend their time on what they're naturally good at. That's why your result leads with your superpower and tells you what to hand off.</p></div>
-        </div>
-      </div>
-      <p class="hint mt-4">This isn't a clinical personality test. It's a starting point, made by Win Media Studios from what we see when people film content: the ones who keep posting are the ones whose content fits them. Your mix can change as you practise.</p>
-    </section>
-
     <!-- How to use this -->
     <section class="rsec" id="use" aria-labelledby="useTitle">
       <div class="eyebrow">How to use this</div>
       <h2 class="t-large mt-2" id="useTitle">Read it once, then use one part at a time.</h2>
       <ol class="try-list mt-6">
         <li><div><b>Read it top to bottom, once.</b><span>If a line doesn't sound like you, skip it. You know yourself better than any quiz.</span></div></li>
-        <li><div><b>Pick one format and post it this week.</b><span>Your three formats are near the bottom. Start with the first one. Rough is fine.</span></div></li>
+        <li><div><b>Make your first post this week.</b><span>It's in Start here, at the top. Rough is fine.</span></div></li>
         <li><div><b>Ask your one question before every post.</b><span>It's in your winning strategy. It catches your blind spot before your audience does.</span></div></li>
         <li><div><b>Show it to whoever helps you.</b><span>An editor, a friend or your team. "Who to lean on" tells them what to take off your plate.</span></div></li>
-        <li><div><b>Come back in a month.</b><span>As you practise, your strength can change. Take the quiz again and see what moved.</span></div></li>
+        <li><div><b>Come back in a month.</b><span>Open your saved link to see your plan again. As you practise, your strength can change, so take the quiz again and see what moved.</span></div></li>
       </ol>
     </section>
 
     <!-- Try this: three things to do this week -->
     <div class="card glow card-pad md:!p-10 mt-10 try-card">
       <div class="eyebrow">Try this</div>
-      <h3 class="t-card mt-2">Three things to do this week</h3>
+      <h3 class="t-card mt-2">Three habits for after your first week</h3>
       <ol class="try-list mt-5" id="rTry"></ol>
     </div>
 
@@ -1269,6 +1288,42 @@
       </div>
       <p class="hint mt-4" id="gmChange"></p>
     </section>
+
+    <!-- What a creator archetype is, how yours was worked out, and the science behind it -->
+    <section class="rsec" id="about" aria-labelledby="abTitle">
+      <div class="eyebrow">Why this works</div>
+      <h2 class="t-large mt-2" id="abTitle">What a creator archetype is</h2>
+      <p class="lead mt-3">It's your natural way of making content: how you share an idea, and how you come across when you do. There are 8. Four ways of sharing (Talking, Writing, Filming and Teaching), each in two elements (Fire and Water).</p>
+      <div class="dgrid mt-6">
+        <div class="dbox"><div class="eyebrow">What it's for</div><p>Deciding what to post, where to film it, which formats to use, and what to stop forcing or hand to someone else.</p></div>
+        <div class="dbox good"><div class="eyebrow">Why it matters</div><p>Most people start by copying creators they like. It rarely lasts, because it's someone else's way. When your content fits how you already talk, write, film or teach, it feels easier, so you keep going. Keeping going is what grows an audience.</p></div>
+      </div>
+
+      <h3 class="t-section sub-h">How we worked out yours</h3>
+      <p class="body mt-3" id="hwYours"></p>
+
+      <h3 class="t-section sub-h">The science behind it</h3>
+      <div class="card tri mt-5">
+        <div class="tri-row">
+          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-3.9 2.3-5 .3 1.6 1 2.6 2 3 .4-3-.2-5.6.7-8z"/></svg></span>
+          <div><h4 class="t-card">Fire and Water come from extraversion</h4><p class="body mt-1.5">Extraversion is one of the most studied traits in psychology, and one of the "Big Five". It's about where you get your energy. Fire people get it from people and pace. Water people get it from depth and calm. Neither is better, they just grow an audience differently.</p></div>
+        </div>
+        <div class="tri-row">
+          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l2.5 2.5 M3.5 12a8.5 8.5 0 1 0 2.5-6 M3 4v4h4"/></svg></span>
+          <div><h4 class="t-card">We ask what you already do</h4><p class="body mt-1.5">The questions are about a holiday story, a talk tomorrow, a problem at work. Not what you'd like to post. What people already do is a far better guide to what they'll keep doing than what they wish they did.</p></div>
+        </div>
+        <div class="tri-row">
+          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M2.5 20a5.5 5.5 0 0 1 11 0 M16 11a3 3 0 1 0 0-6 M18 20a5.5 5.5 0 0 0-3.2-5"/></svg></span>
+          <div><h4 class="t-card">Archetypes are an old idea</h4><p class="body mt-1.5">The psychologist Carl Jung described characters that show up in stories in every culture. Brands have used archetypes for decades so people recognise them. We use them the same way, so people recognise you.</p></div>
+        </div>
+        <div class="tri-row">
+          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
+          <div><h4 class="t-card">Build on strengths, don't fix weaknesses</h4><p class="body mt-1.5">Research on strengths, including Gallup's, finds people stay more engaged when they spend their time on what they're naturally good at. That's why your result leads with your superpower and tells you what to hand off.</p></div>
+        </div>
+      </div>
+      <p class="hint mt-4">This isn't a clinical personality test. It's a starting point, made by Win Media Studios from what we see when people film content: the ones who keep posting are the ones whose content fits them. Your mix can change as you practise.</p>
+    </section>
+
     </div>
 
     <!-- Your next step: three ways to start, side by side -->
@@ -3218,7 +3273,7 @@
   }
 
   /* ---------- What to post: the example screens ---------- */
-  const hookHTML = t => esc(t).replace(/\[(.+?)\]/g, '<span class="blank">$1</span>');
+  const hookHTML = t => esc(t).replace(/\[(.+?)\]/g, '<span class="blank" data-ph="$1">$1</span>');
   const RAIL = '<span class="mk-rail" aria-hidden="true">' + [
     'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
     'M4 5h16v11H9l-5 4z',
@@ -3265,10 +3320,22 @@
       default: return phone('cam', me() + '<span class="mk-shade"></span>' + cap() + RAIL + USER);
     }
   }
-  function formatsHTML(r) {
+  // The three formats: [[name, first post], kind, from your strength?]
+  function formatList(r) {
     const a = r.a, kinds = FMT_KIND[r.key];
-    const list = [[a.formats[0], kinds[0]], [a.formats[1], kinds[1]],
+    return [[a.formats[0], kinds[0]], [a.formats[1], kinds[1]],
       r.side ? [[SIDES[r.side].fmt, SIDES[r.side].post], SIDE_KIND[r.side], true] : [a.formats[2], kinds[2]]];
+  }
+  // Start here: the first format, unless they'd rather not be on camera; then the first one where their face is optional.
+  const KIND_TIME = { cam: 20, react: 20, event: 45, bts: 30, chat: 45, vo: 30, line: 15, split: 30, cuts: 60, text: 30, photos: 20, live: 30, ask: 20, list: 20 };
+  function firstPost(r) {
+    const list = formatList(r), shy = r.cam === 'avoid' || r.cam === 'voice';
+    let pick = list[0];
+    if (shy && ON_CAM[KIND[pick[1]][0]]) pick = list.find(x => !ON_CAM[KIND[x[1]][0]]) || [[SIDES.write.fmt, SIDES.write.post], 'vo'];
+    return { name: pick[0][0], hook: pick[0][1], kind: pick[1], faceFree: shy && !ON_CAM[KIND[pick[1]][0]] };
+  }
+  function formatsHTML(r) {
+    const list = formatList(r);
     return list.map(([f, kind, side], n) => {
       const k = KIND[kind];
       return '<li class="fx">' +
@@ -3315,13 +3382,13 @@
 
   // The 30-day roadmap: one focus a week, filled in from their own type, formats, sub-type and hand-off.
   function roadmapHTML(r) {
-    const a = r.a, d = DEEP[r.key], sub = subOf(r), f = a.formats;
+    const a = r.a, d = DEEP[r.key], sub = subOf(r), f = a.formats, fp = firstPost(r);
     const li = t => '<li>' + t + '</li>';
     const week = (n, days, title, items) => '<li class="rm-w"><div class="wk">Week ' + n + '<span>Days ' + days + '</span></div><h3>' + title + '</h3><ul>' + items.map(li).join('') + '</ul></li>';
     return [
       week(1, '1–7', 'Start rough', [
-        'Post <b>3 quick, rough versions of ' + esc(f[0][0]) + '</b>. No edit longer than 20 minutes.',
-        'Your first one: “' + esc(f[0][1]) + '”.',
+        'Post <b>3 quick, rough versions of ' + esc(fp.name) + '</b>. No edit longer than 20 minutes.',
+        'Your first one: “' + hookHTML(fp.hook) + '”.',
         'On camera: ' + esc(CAM_TIP[r.cam][1])]),
       week(2, '8–14', 'Find your format', [
         'Try all three: <b>' + esc(f[0][0]) + '</b>, <b>' + esc(f[1][0]) + '</b> and <b>' + esc(f[2][0]) + '</b>.',
@@ -3387,7 +3454,7 @@
       $('#subEssence').textContent = sub.essence;
       $('#subHow').textContent = sub.how;
       $('#subBoxes').innerHTML = box('As a ' + ENERGY[r.energy] + ' ' + sub.name.replace(/^The /, ''), r.energy === 'spark' ? sub.fire : sub.water) +
-        box('Signature post: ' + sub.post[0], '“' + sub.post[1] + '”', 'good');
+        '<div class="dbox good"><div class="eyebrow">' + esc('Signature post: ' + sub.post[0]) + '</div><p>“' + hookHTML(sub.post[1]) + '”</p></div>';
     } else {
       $('#subName').textContent = 'Pure ' + shortName(r.key);
       $('#subEssence').textContent = 'All your answers pointed one way.';
@@ -3503,7 +3570,8 @@
     $('#rAsk').textContent = a.ask;
     paintSub(r);
 
-    $('#oStart').innerHTML = 'Start with <b>' + esc(a.formats[0][0]) + '</b>. Your first post: “' + esc(a.formats[0][1]) + '”. Posted counts more than perfect.';
+    const fp0 = firstPost(r);
+    $('#oStart').innerHTML = 'Start with <b>' + esc(fp0.name) + '</b>. Your first post: “' + hookHTML(fp0.hook) + '”. Posted counts more than perfect.';
     paintJoin(); paintChallenge();
     const ticks = arr => arr.map(t => '<li>' + CHECK + '<span>' + esc(t) + '</span></li>').join('');
     $('#oWhy').innerHTML = ticks(reasons(r));
@@ -3514,7 +3582,8 @@
       (r.side ? ' (' + subOf(r).name.replace(/^The /, '') + ' sub-type)' : '') + '. I\'d like to ask about 1:1 coaching.');
     paintCast(r);
     paintPair(r);
-    saveMine();
+    saveMine(r);
+    paintPlan(r);
     lastSync = syncGroup(r);
 
     const wa = 'Hi WMS, I took the creator quiz. I\'m ' + a.name + ' (' + (r.side ? subOf(r).name.replace(/^The /, '') + ' sub-type' : 'pure') + '). My question: ';
@@ -3530,6 +3599,7 @@
   }
 
   $('#retake').addEventListener('click', () => {
+    try { history.replaceState(null, '', location.pathname); } catch (_) {}
     state.answers = new Array(Q.length).fill(null); state.second = new Array(Q.length).fill(null); state.order = newOrder(); state.unlocked = false; state.i = 0; save();
     show('s-quiz'); renderQ(1); qText.focus({ preventScroll: true });
   });
@@ -3735,7 +3805,7 @@
 
   // Your own answers, kept so that opening a friend's link later can show "you and them" without a retake.
   const mineOk = m => m && Array.isArray(m.answers) && m.answers.length === Q.length && m.answers.every(a => a !== null) && orderOk(m.order);
-  const saveMine = () => store.set('localStorage', MINE_KEY, { answers: state.answers, second: state.second, order: state.order, at: Date.now() });
+  const saveMine = r => store.set('localStorage', MINE_KEY, { answers: state.answers, second: state.second, order: state.order, key: r ? r.key : '', g: r ? r.g : '', at: Date.now() });
 
   function myLink(r) {
     const q = new URLSearchParams({ t: SLUG[r.key] });
@@ -3777,7 +3847,7 @@
     $('#invSub').textContent = MODES[mode].label + ' · ' + ENERGY[energy] + '. Find yours, and see how you\'d make content together.';
     const start = $('#startBtn'), pairBtn = $('#pairBtn');
     if (mineOk(store.get('localStorage', MINE_KEY))) {
-      pairBtn.hidden = false;
+      pairBtn.hidden = false; pairBtn.dataset.kind = 'friend';
       pairBtn.innerHTML = 'See you and ' + esc(f.n || 'your friend') + ' <span aria-hidden="true">→</span>';
       start.classList.replace('btn-primary', 'btn-ghost');
       start.textContent = 'Take it again';
@@ -3788,14 +3858,14 @@
   $('#pairBtn').addEventListener('click', () => {
     const m = store.get('localStorage', MINE_KEY);
     if (!mineOk(m)) return;
-    const isGroup = $('#pairBtn').dataset.kind === 'group';
+    const kind = $('#pairBtn').dataset.kind, isGroup = kind === 'group';
     // "Add me to <group>" is their yes to joining it.
     if (isGroup && groupCode && !joinedTo(groupCode)) joinNext = true;
     state.answers = m.answers; state.second = Array.isArray(m.second) && m.second.length === Q.length ? m.second : new Array(Q.length).fill(null);
     state.order = m.order; state.unlocked = true; save();
     renderResult(); show('s-result'); watchStats();
     if (isGroup) lastSync.then(() => setTimeout(() => scrollToEl($('#group')), 300));
-    else goToPair();
+    else if (kind === 'friend') goToPair();
   });
   function goToPair() {
     const el = $('#pair');
@@ -4118,8 +4188,154 @@
     } catch (_) { /* group not reachable: show the normal front page */ }
   }
 
+
+  /* ---------- Your plan: Start here, this week, your own link, the PDF ---------- */
+  const TOPIC_KEY = 'wms_topic', WEEK_KEY = 'wms_week';
+  const FIELD_PH = { 'your field': 1, 'topic': 1, 'what you do': 1 };   // blanks the topic box fills
+  const cleanTopic = t => String(t || '').replace(/[<>{}\[\]]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  let topic = cleanTopic(store.get('localStorage', TOPIC_KEY));
+  function applyTopic() {
+    document.querySelectorAll('.blank[data-ph]').forEach(el => {
+      const fill = topic && FIELD_PH[el.dataset.ph];
+      el.textContent = fill ? topic : el.dataset.ph;
+      el.classList.toggle('filled', !!fill);
+    });
+  }
+  // Their own result link: the answers, packed into a short code. Opening it shows their result with the newest content.
+  const resultCode = () => '1' + state.answers.join('') + '-' + MODE_QS.map(i => state.second[i] === null ? 'x' : state.second[i]).join('');
+  function readResultCode(c) {
+    const m = new RegExp('^1([0-9]{' + Q.length + '})-([0-9x]{' + MODE_QS.length + '})$').exec(c || '');
+    if (!m) return null;
+    const answers = m[1].split('').map(Number);
+    if (!answers.every((a, i) => a < Q[i].o.length)) return null;
+    const second = new Array(Q.length).fill(null);
+    m[2].split('').forEach((ch, n) => { const i = MODE_QS[n], v = +ch; if (ch !== 'x' && v < Q[i].o.length && v !== answers[i]) second[i] = v; });
+    return { answers, second };
+  }
+  const myQuery = () => '?r=' + resultCode() + (topic ? '&about=' + encodeURIComponent(topic) : '');
+  const myResultLink = () => SITE + myQuery();
+  function showMyLink() {
+    $('#myLinkText').textContent = myResultLink();
+    try { history.replaceState(null, '', location.pathname + myQuery()); } catch (_) {}
+  }
+  // Their stage step, with a face-free way to do it when they said they'd rather not be on camera.
+  const weekStep = r => {
+    const st = DEEPER[r.key].stage[r.stage][2], shy = r.cam === 'avoid' || r.cam === 'voice';
+    return st + (shy && /camera|film yourself|go live/i.test(st) ? ' If you\'re not ready to be on camera yet, do it as a voiceover over footage for now.' : '');
+  };
+  function paintPlan(r) {
+    const fp = firstPost(r), k = KIND[fp.kind];
+    $('#topicIn').value = topic;
+    $('#fpBox').innerHTML = '<div class="eyebrow">' + esc(SET[k[0]].name) + '</div><h3 class="t-section mt-1">' + esc(fp.name) + '</h3>' +
+      '<p class="fp-hook mt-3">“' + hookHTML(fp.hook) + '”</p>' +
+      '<p class="hint mt-2">About ' + KIND_TIME[fp.kind] + ' minutes. Rough is fine.</p>' +
+      '<ol class="fp-steps mt-4">' + k[1].map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>' +
+      (fp.faceFree ? '<p class="sh-note mt-5">' + icon('M12 8v5 M12 16.5h.01 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z') + '<span>You said you\'d rather not be on camera, so this one keeps your face optional.</span></p>' : '');
+    // This week: three ticks, kept per result on this phone
+    const items = [['Post your first post.', 'The one above. Before you post it, ask: “' + r.a.ask + '”'],
+      ['Your next step.', weekStep(r)],
+      ['Post two more quick versions.', 'Same format, a new idea each time, before the week is out. No edit longer than 20 minutes.']];
+    const code = resultCode(), all = store.get('localStorage', WEEK_KEY) || {}, ticks = Array.isArray(all[code]) ? all[code] : [];
+    $('#weekList').innerHTML = items.map((it, n) => '<li><label><input type="checkbox" data-w="' + n + '"' + (ticks[n] ? ' checked' : '') + ' /><span><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></span></label></li>').join('');
+    showMyLink();
+    applyTopic();
+  }
+  $('#weekList').addEventListener('change', e => {
+    const box = e.target.closest('input[data-w]'); if (!box) return;
+    const all = store.get('localStorage', WEEK_KEY) || {}, code = resultCode(), t = Array.isArray(all[code]) ? all[code] : [false, false, false];
+    t[+box.dataset.w] = box.checked; all[code] = t; store.set('localStorage', WEEK_KEY, all);
+  });
+  $('#topicIn').addEventListener('input', e => {
+    topic = cleanTopic(e.target.value);
+    store.set('localStorage', TOPIC_KEY, topic);
+    applyTopic(); if (current) showMyLink();
+  });
+  $('#copyMine').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(myResultLink()); $('#keepNote').textContent = 'Copied. Save it in your notes or bookmarks.'; }
+    catch (_) { $('#keepNote').textContent = 'Press and hold the link above to copy it.'; }
+  });
+
+  // The PDF: a one-page plan made on the phone (jsPDF, loaded only when they tap the button).
+  function loadJsPDF() {
+    if (window.jspdf) return Promise.resolve(window.jspdf.jsPDF);
+    return new Promise((ok, fail) => {
+      const sc = document.createElement('script');
+      sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+      sc.onload = () => window.jspdf ? ok(window.jspdf.jsPDF) : fail(new Error('no jspdf'));
+      sc.onerror = fail; document.head.appendChild(sc);
+    });
+  }
+  const fillText = t => String(t).replace(/\[(.+?)\]/g, (m, ph) => topic && FIELD_PH[ph] ? topic : '[' + ph + ']').replace(/\*\*/g, '');
+  async function downloadPlan() {
+    if (!current) return;
+    const btn = $('#pdfBtn'), note = $('#keepNote');
+    btn.disabled = true; btn.textContent = 'Making your PDF…';
+    try {
+      const JsPDF = await loadJsPDF(), r = current, a = r.a, doc = new JsPDF({ unit: 'mm', format: 'a4' });
+      const W = 210, M = 18, maxW = W - 2 * M; let y = 20;
+      const ink = [26, 22, 18], mute = [95, 88, 80], accent = [184, 102, 28];
+      const room = h => { if (y + h > 282) { doc.addPage(); y = 20; } };
+      const text = (t, size, style, color, gap) => {
+        doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, color || ink);
+        const lines = doc.splitTextToSize(fillText(t), maxW), h = lines.length * size * 0.42;
+        room(h); doc.text(lines, M, y + size * 0.35); y += h + (gap == null ? 2 : gap);
+      };
+      const label = t => { y += 3; text(t.toUpperCase(), 8.5, 'bold', accent, 1.5); };
+      const bullet = (t, box) => {
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5);
+        const lines = doc.splitTextToSize(fillText(t), maxW - 7), h = lines.length * 4.4;
+        room(h + 1); doc.setTextColor.apply(doc, ink);
+        if (box) { doc.setDrawColor.apply(doc, accent); doc.rect(M, y + 0.6, 3.4, 3.4); } else { doc.setFillColor.apply(doc, accent); doc.circle(M + 1.5, y + 2.2, 0.7, 'F'); }
+        doc.text(lines, M + 7, y + 3.6); y += h + 1.6;
+      };
+      const first = myFirst(), fp = firstPost(r), k = KIND[fp.kind], sub = subOf(r);
+      text('creatorarchetype.com', 8.5, 'bold', accent, 3);
+      text(first ? first + '\'s creator plan' : 'Your creator plan', 22, 'bold', ink, 2);
+      text('You\'re ' + a.name + (sub ? ', ' + sub.name.replace(/^The /, 'the ') + ' sub-type' : '') + '. ' + MODES[r.mode].label + ' and ' + ENERGY[r.energy] + '.' + (topic ? ' You make content about ' + topic + '.' : ''), 11, 'normal', mute, 3);
+      text(SENTENCE[r.key], 11.5, 'normal', ink, 2);
+      text('Your strategy: ' + CORE[r.key].strategy, 10.5, 'italic', mute, 2);
+      label('Start here: your first post'); text(fp.name + ' · ' + SET[k[0]].name + ' · about ' + KIND_TIME[fp.kind] + ' minutes', 10.5, 'bold', ink, 1.5);
+      text('“' + fp.hook + '”', 13, 'normal', ink, 2); k[1].forEach(t => bullet(t));
+      label('This week'); bullet('Post your first post. Before you post it, ask: “' + a.ask + '”', true);
+      bullet('Your next step: ' + weekStep(r), true); bullet('Post two more quick versions, a new idea each time. No edit longer than 20 minutes.', true);
+      label('Your three best formats'); formatList(r).forEach(([f, kind]) => bullet(f[0] + ' (' + SET[KIND[kind][0]].name.toLowerCase() + '). First post: “' + f[1] + '”'));
+      label('Where you shine'); text('Best for you: ' + SHINE[r.key].best.map(x => SET[x].name).join(' and ') + '. ' + SHINE[r.key].why, 10.5, 'normal', ink, 1);
+      label('Before every post, ask'); text(a.ask, 12, 'bold', ink, 1);
+      label('Your 30 days'); ['Week 1: post 3 quick, rough versions of ' + fp.name + '.', 'Week 2: try all three formats and see which one people react to most.',
+        'Week 3: ' + (sub ? 'add your strength with your signature post: ' + sub.post[0] + '.' : 'post your best format 3 times, a new idea each time.') + ' Hand off what drains you.',
+        'Week 4: batch-film 4 of your best format in one sitting, and plan next month.'].forEach(t => bullet(t));
+      label('Keep your result'); text('This link is yours. Bookmark it. We keep improving the results, and your link always shows the newest version of yours:', 10, 'normal', mute, 1);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor.apply(doc, accent);
+      const link = myResultLink(), ll = doc.splitTextToSize(link, maxW); room(ll.length * 4.2); doc.textWithLink(ll[0], M, y + 3.4, { url: link }); if (ll.length > 1) doc.text(ll.slice(1), M, y + 7.6); y += ll.length * 4.2 + 2;
+      doc.save('creator-plan-' + SLUG[r.key] + '.pdf');
+      note.textContent = 'Your plan is downloading. It has your link in it too.';
+    } catch (_) {
+      note.textContent = 'The PDF didn\'t load. Check your connection, or save the link above instead.';
+    } finally { btn.disabled = false; btn.textContent = 'Download my plan (PDF)'; }
+  }
+  $('#pdfBtn').addEventListener('click', downloadPlan);
+
+  // Welcome back: someone who took the quiz on this phone before can jump straight to their result.
+  function paintWelcome() {
+    const m = store.get('localStorage', MINE_KEY);
+    if (!mineOk(m) || !ARCH[m.key]) return;
+    $('#welcome').hidden = false;
+    $('#wbFig').innerHTML = charHTML(m.key, { g: m.g, eager: true });
+    $('#wbText').innerHTML = 'You\'re <b>' + esc(ARCH[m.key].name) + '</b>.';
+    const pairBtn = $('#pairBtn'), start = $('#startBtn');
+    pairBtn.hidden = false; pairBtn.dataset.kind = 'mine';
+    pairBtn.innerHTML = 'See my result again <span aria-hidden="true">→</span>';
+    start.classList.replace('btn-primary', 'btn-ghost'); start.textContent = 'Take it again';
+  }
+
   /* ---------- Start ---------- */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  // Opened from their own result link: show that result (and their topic), whatever this phone had before.
+  (function () {
+    const q = new URLSearchParams(location.search), res = readResultCode(q.get('r'));
+    if (q.has('about')) { topic = cleanTopic(q.get('about')); store.set('localStorage', TOPIC_KEY, topic); }
+    if (res) { state.answers = res.answers; state.second = res.second; state.unlocked = true; save(); }
+  })();
   // Opened from a group link: remember which group, then tidy the address.
   const gq = new URLSearchParams(location.search).get('g');
   if (groupsOn() && /^[a-f0-9]{8}$/.test(gq || '')) {
@@ -4139,7 +4355,7 @@
     else if (groupCode) lastSync.then(() => setTimeout(() => scrollToEl($('#group')), 300));
   } else {
     document.body.dataset.s = 'intro'; hud('s-intro');
-    if (invited) paintInvite(invited); else if (groupCode) paintGroupInvite(groupCode);
+    if (invited) paintInvite(invited); else if (groupCode) paintGroupInvite(groupCode); else paintWelcome();
   }
 })();
 </script>
