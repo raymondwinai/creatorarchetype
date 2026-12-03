@@ -550,6 +550,43 @@
   .sec-blend{ padding-top:24px; border-top:1px solid var(--hair); }
   @media (min-width:768px){ .sec-top{ grid-template-columns:120px minmax(0,1fr); gap:24px; } .sec-fig{ height:160px; } }
 
+  /* Friend invite (front page) */
+  .invite{ display:flex; align-items:center; gap:14px; max-width:520px; margin-bottom:24px; padding:12px 18px 12px 12px; border-radius:20px;
+    background:var(--card); border:1px solid rgba(224,145,58,.35); box-shadow:var(--lift-1); }
+  .inv-fig{ position:relative; flex:none; width:66px; height:84px; overflow:hidden; border-radius:14px; background:#0e0d0c; }
+  .inv-fig img{ position:absolute; left:50%; bottom:-3px; height:112%; width:auto; max-width:none; transform:translateX(-50%); }
+  .inv-t{ margin-top:4px; font:500 21px/1.25 var(--display); letter-spacing:-.015em; color:var(--ink); }
+  .inv-t b{ font-weight:600; color:var(--accent-ink); }
+  /* Send it to a friend */
+  .share-bar{ border-color:rgba(224,145,58,.35); }
+  /* You and a friend */
+  .pr-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .pr-chips:empty{ display:none; }
+  .pr-chip{ min-height:40px; padding:0 15px; border-radius:980px; border:1px solid var(--hair); background:var(--card); color:var(--mute); font-size:14px; font-weight:600;
+    transition:transform .3s var(--spring), opacity .2s ease; }
+  .pr-chip:hover{ color:var(--ink); border-color:rgba(255,255,255,.24); }
+  .pr-chip:active{ transform:scale(.95); }
+  .pr-chip:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:2px; }
+  .pr-chip[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .pr-duo{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:end; gap:12px; }
+  .pr-p{ text-align:center; min-width:0; }
+  .pr-p .fig{ position:relative; display:block; height:190px; overflow:hidden; border-radius:16px; background:#0e0d0c; border:1px solid var(--hair); }
+  .pr-p .fig img{ position:absolute; left:50%; bottom:-4px; height:108%; width:auto; max-width:none; transform:translateX(-50%); }
+  .pr-p .fig img.flip{ transform:translateX(-50%) scaleX(-1); }
+  .pr-p .fig .glyph{ position:absolute; inset:30%; color:var(--accent-ink); }
+  .pr-p b{ display:block; margin-top:10px; font:500 17px/1.2 var(--display); letter-spacing:-.01em; }
+  .pr-p small{ display:block; margin-top:3px; font:600 10.5px/1.3 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); }
+  .pr-plus{ align-self:center; padding-bottom:44px; font:500 28px/1 var(--display); color:var(--dim); }
+  @media (min-width:768px){ .pr-p .fig{ height:240px; } }
+  .pr-cmp{ width:100%; border-collapse:collapse; font-size:14.5px; line-height:1.4; }
+  .pr-cmp th, .pr-cmp td{ padding:11px 10px 11px 0; text-align:left; vertical-align:top; border-top:1px solid var(--hair); }
+  .pr-cmp thead th{ border-top:0; padding-top:0; font:600 10.5px/1.2 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); }
+  .pr-cmp tbody th{ font-weight:500; color:var(--dim); }
+  .pr-cmp td{ color:var(--ink); }
+  /* Friends on the all-8 grid */
+  .castc .fr{ display:flex; flex-wrap:wrap; gap:4px; margin-top:9px; padding:0 4px; }
+  .castc .fr span{ padding:3px 9px; border-radius:980px; background:var(--accent-soft); color:var(--accent-ink); font-size:12px; font-weight:600; }
+
   /* What lights you up */
   .lit{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
   .lit li{ display:flex; flex-direction:column; gap:12px; padding:16px; border-radius:18px; background:var(--card); border:1px solid var(--hair); list-style:none;
@@ -797,9 +834,19 @@
   <div class="wrap">
     <div class="intro-grid">
       <div class="intro-top">
+        <!-- Shown when someone opens a friend's link: who sent it and what they got -->
+        <div class="invite enter d1" id="invite" hidden>
+          <span class="inv-fig" id="invFig" aria-hidden="true"></span>
+          <div class="min-w-0">
+            <div class="eyebrow" id="invEyebrow">A friend sent you this</div>
+            <p class="inv-t" id="invText"></p>
+            <p class="hint mt-1" id="invSub"></p>
+          </div>
+        </div>
         <h1 class="t-hero enter d1" tabindex="-1" data-focus>There are 8 kinds of creators. <span class="hl">What type are you?</span></h1>
         <p class="lead intro-lead max-w-[520px] enter d2">Some people light up on camera. Some write one line that stays with you all day. Some can't stop filming. <b class="ask">Find out which one you are, and what to post because of it.</b></p>
         <div class="intro-cta flex flex-wrap items-center gap-x-5 gap-y-3 enter d3">
+          <button type="button" class="btn btn-primary" id="pairBtn" hidden></button>
           <button type="button" class="btn btn-primary" id="startBtn">Start the quiz <span aria-hidden="true">→</span></button>
           <span class="hint">Free · 15 questions · about 3 minutes</span>
         </div>
@@ -916,6 +963,30 @@
         </div>
       </div>
     </div>
+
+    <!-- Send it to a friend: right after the reveal, when people most want to share -->
+    <div class="card card-pad mt-6 share-bar">
+      <h2 class="t-card">Send it to a friend</h2>
+      <p class="body mt-1">See what they get, and how the two of you would make content together.</p>
+      <div class="flex flex-wrap items-center gap-3 mt-4">
+        <button type="button" class="btn btn-primary send-btn">Send to a friend <span aria-hidden="true">→</span></button>
+        <button type="button" class="btn btn-ghost copy-btn">Copy your link</button>
+      </div>
+      <p class="hint mt-3 share-note" aria-live="polite"></p>
+    </div>
+
+    <!-- You and a friend: shown once a friend's link has been opened on this phone -->
+    <section class="rsec" id="pair" hidden aria-labelledby="prTitle">
+      <div class="eyebrow" id="prEyebrow">You and your friend</div>
+      <div class="pr-chips mt-3" id="prChips" role="group" aria-label="Compare with"></div>
+      <div class="card glow card-pad md:!p-10 mt-4">
+        <div class="pr-duo" id="prDuo"></div>
+        <h2 class="t-large mt-7" id="prTitle"></h2>
+        <p class="lead mt-3" id="prLead"></p>
+      </div>
+      <div class="card tri mt-4" id="prRows"></div>
+      <div class="card card-pad mt-4 overflow-x-auto" id="prCompare"></div>
+    </section>
 
     <!-- Who you are -->
     <section class="rsec !mt-12" id="who" aria-labelledby="rHead">
@@ -1119,6 +1190,7 @@
     <section class="rsec">
       <div class="eyebrow">All 8 creator types</div>
       <h2 class="t-large mt-2">See where your friends land</h2>
+      <p class="body mt-2" id="castHint"></p>
       <ul class="cast mt-6" id="resultCast"></ul>
     </section>
 
@@ -1127,6 +1199,7 @@
       <h3 class="t-card">Share your type</h3>
       <p class="body mt-1">Save your character as an image for your story, and see what your friends get.</p>
       <div class="flex flex-wrap items-center gap-3 mt-5">
+        <button type="button" class="btn btn-primary send-btn">Send to a friend <span aria-hidden="true">→</span></button>
         <button type="button" class="btn btn-ghost" id="saveBtn">Save for your story</button>
         <a class="btn btn-ghost" id="waBtn" href="https://wa.me/6582644989" target="_blank" rel="noopener">Questions? WhatsApp us</a>
       </div>
@@ -1929,15 +2002,18 @@
     return '<span class="glyph">' + glyphSVG(key) + '</span>';
   }
   const charSrc = (key, g) => CHAR_DIR + fileOf(key, g) + '.webp';
-  function castHTML(me, g) {
+  // friends: people whose links you've opened, shown by name on their type.
+  function castHTML(me, g, friends) {
     return ORDER.map(k => {
       const a = ARCH[k], parts = k.split('_'), isMe = k === me;
+      const fr = (friends || []).filter(f => f.key === k).map(f => f.n || 'A friend');
+      const frHTML = fr.length ? '<span class="fr">' + fr.slice(0, 3).map(n => '<span>' + esc(n) + '</span>').join('') + (fr.length > 3 ? '<span>+' + (fr.length - 3) + '</span>' : '') + '</span>' : '';
       return '<li class="castc' + (isMe ? ' me' : '') + '"' + (isMe ? ' aria-current="true"' : '') + '>' +
         (isMe ? '<span class="pill pill-accent you">You</span>' : '') +
         '<span class="fig">' + charHTML(k, { g: g }) + '</span>' +
         '<span class="nm">' + esc(a.name) + '</span>' +
         '<span class="mm">' + MODES[parts[0]].label + ' · ' + ENERGY[parts[1]] + '</span>' +
-        '<span class="lk">Like ' + esc(a.like[0]) + '</span></li>';
+        '<span class="lk">Like ' + esc(a.like[0]) + '</span>' + frHTML + '</li>';
     }).join('');
   }
 
@@ -2604,7 +2680,13 @@
     $('#oCore').innerHTML = ticks(['Ideas and scripts for ' + aName(r.key) + '.', 'Plan, film and edit in one place.', 'People on the early list get in first.']);
     $('#coachBtn').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hi WMS, I took the creator quiz. I\'m ' + a.name +
       (r.side ? ' (' + subOf(r).name.replace(/^The /, '') + ' sub-type)' : '') + '. I\'d like to ask about 1:1 coaching.');
-    $('#resultCast').innerHTML = castHTML(r.key, r.g);
+    const friends = friendsFor(r);
+    $('#resultCast').innerHTML = castHTML(r.key, r.g, friends);
+    $('#castHint').textContent = friends.length
+      ? 'Your friends show up on their type. ' + (friends.length === 1 ? '1 friend so far' : friends.length + ' friends so far') + '. Send your link to more of them.'
+      : 'Send your link to friends. When they send theirs back, they show up here on their type.';
+    paintPair(r);
+    saveMine();
 
     const wa = 'Hi WMS, I took the creator quiz. I\'m ' + a.name + ' (' + (r.side ? subOf(r).name.replace(/^The /, '') + ' sub-type' : 'pure') + '). My question: ';
     $('#waBtn').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(wa);
@@ -2774,11 +2856,256 @@
     }
   });
 
+  /* ---------- Friends: your share link, the invite it opens, and "you and a friend" ----------
+     No server: the link carries the sender's type (?t=host&s=write&p=67-33-0-0&e=83&g=f&n=Ray&src=friend).
+     Friends whose links you open are kept on this phone only (localStorage), so they can sit on your grid. */
+  const FRIENDS_KEY = 'wms_friends', MINE_KEY = 'wms_mine';
+  const SITE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin + '/' : 'https://creatorarchetype.com/';
+  const SLUG_KEY = Object.fromEntries(Object.entries(SLUG).map(([k, v]) => [v, k]));
+  const cleanName = t => String(t || '').replace(/[^\p{L}\p{M}' .-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+  const myFirst = () => { const l = store.get('localStorage', LEAD_KEY); return l && l.name ? cleanName(l.name.trim().split(/\s+/)[0]) : ''; };
+
+  // A person on either side of a pair: { me, n, key, mode, energy, side, pct (or null), e (or null), g, hand (or null) }
+  function person(o) {
+    const [mode, energy] = o.key.split('_');
+    let hand = null;
+    if (o.pct) {
+      const low = Math.min.apply(null, MODE_ORDER.map(m => o.pct[m]));
+      hand = MODE_ORDER.filter(m => m !== mode && m !== o.side && o.pct[m] === low);
+    }
+    return Object.assign({ mode, energy }, o, { hand });
+  }
+  function readFriendLink() {
+    const q = new URLSearchParams(location.search), key = SLUG_KEY[q.get('t')];
+    if (!key) return null;
+    const mode = key.split('_')[0], side = MODES[q.get('s')] && q.get('s') !== mode ? q.get('s') : null;
+    const p = (q.get('p') || '').split('-').map(v => parseInt(v, 10));
+    const okP = p.length === 4 && p.every(v => v >= 0 && v <= 100);
+    const e = parseInt(q.get('e'), 10);
+    const pct = okP ? Object.fromEntries(MODE_ORDER.map((m, i) => [m, p[i]])) : null;
+    const n = cleanName(q.get('n'));
+    return { n, key, side, pct, e: e >= 50 && e <= 100 ? e : null, g: /^[fm]$/.test(q.get('g')) ? q.get('g') : '',
+      id: n ? 'n:' + n.toLowerCase() : 'k:' + key + ':' + (q.get('p') || ''), at: Date.now() };
+  }
+  const friendsAll = () => { const f = store.get('localStorage', FRIENDS_KEY); return Array.isArray(f) ? f.filter(x => x && SLUG[x.key]) : []; };
+  function addFriend(f) {
+    const list = friendsAll().filter(x => x.id !== f.id);
+    list.unshift(f);
+    store.set('localStorage', FRIENDS_KEY, list.slice(0, 24));
+  }
+  // Friends to show next to this result (not you, if you opened your own link).
+  const friendsFor = r => { const me = myFirst().toLowerCase(); return friendsAll().filter(f => !(me && f.n.toLowerCase() === me && f.key === r.key)); };
+  let activeFriend = null;
+
+  // Your own answers, kept so that opening a friend's link later can show "you and them" without a retake.
+  const mineOk = m => m && Array.isArray(m.answers) && m.answers.length === Q.length && m.answers.every(a => a !== null) && orderOk(m.order);
+  const saveMine = () => store.set('localStorage', MINE_KEY, { answers: state.answers, second: state.second, order: state.order, at: Date.now() });
+
+  function myLink(r) {
+    const q = new URLSearchParams({ t: SLUG[r.key] });
+    if (r.side) q.set('s', r.side);
+    q.set('p', MODE_ORDER.map(m => r.pct[m]).join('-'));
+    q.set('e', elemPct(r));
+    if (r.g) q.set('g', r.g);
+    if (myFirst()) q.set('n', myFirst());
+    q.set('src', 'friend');
+    return SITE + '?' + q.toString();
+  }
+  const shareText = r => 'I got ' + r.a.name + ' on Creator Archetype. Guess what you\'ll get, then take it and see how we\'d make content together:';
+  function shareNote(t) { document.querySelectorAll('.share-note').forEach(n => { n.textContent = t; }); }
+  async function sendToFriend() {
+    if (!current) return;
+    const url = myLink(current), text = shareText(current);
+    if (navigator.share) {
+      try { await navigator.share({ text: text, url: url }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener');
+  }
+  async function copyLink() {
+    if (!current) return;
+    const url = myLink(current);
+    try { await navigator.clipboard.writeText(shareText(current) + ' ' + url); shareNote('Copied. Paste it into a chat with a friend.'); }
+    catch (_) { shareNote('Your link: ' + url); }
+  }
+  document.querySelectorAll('.send-btn').forEach(b => b.addEventListener('click', sendToFriend));
+  document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', copyLink));
+
+  /* The invite on the front page */
+  function paintInvite(f) {
+    const [mode, energy] = f.key.split('_'), who = f.n || 'Your friend';
+    $('#invite').hidden = false;
+    $('#invFig').innerHTML = charHTML(f.key, { g: f.g, eager: true });
+    $('#invEyebrow').textContent = f.n ? f.n + ' sent you this' : 'A friend sent you this';
+    $('#invText').innerHTML = esc(who) + ' got <b>' + esc(ARCH[f.key].name) + '</b>.';
+    $('#invSub').textContent = MODES[mode].label + ' · ' + ENERGY[energy] + '. Find yours, and see how you\'d make content together.';
+    const start = $('#startBtn'), pairBtn = $('#pairBtn');
+    if (mineOk(store.get('localStorage', MINE_KEY))) {
+      pairBtn.hidden = false;
+      pairBtn.innerHTML = 'See you and ' + esc(f.n || 'your friend') + ' <span aria-hidden="true">→</span>';
+      start.classList.replace('btn-primary', 'btn-ghost');
+      start.textContent = 'Take it again';
+    } else {
+      start.innerHTML = 'Find yours <span aria-hidden="true">→</span>';
+    }
+  }
+  $('#pairBtn').addEventListener('click', () => {
+    const m = store.get('localStorage', MINE_KEY);
+    if (!mineOk(m)) return;
+    state.answers = m.answers; state.second = Array.isArray(m.second) && m.second.length === Q.length ? m.second : new Array(Q.length).fill(null);
+    state.order = m.order; state.unlocked = true; save();
+    renderResult(); show('s-result'); watchStats();
+    goToPair();
+  });
+  function goToPair() {
+    const el = $('#pair');
+    if (el.hidden) return;
+    setTimeout(() => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 84, behavior: reduce ? 'auto' : 'smooth' }), 450);
+  }
+
+  /* You and a friend */
+  // Two different ways: a name for the pair, how it works, and one thing to make together.
+  const DUO = {
+    'talk|write': ['a talk show', 'One of you says it out loud, the other writes the lines that make it land.', 'A weekly 60-second take. One writes the hook and three points, the other says it to camera.'],
+    'talk|show': ['a vlog team', 'One of you is in front of the camera, the other is behind it.', 'A walk-and-talk. One talks through a real day, the other films it and cuts it fast.'],
+    'talk|teach': ['a masterclass', 'One of you keeps it lively, the other keeps it clear.', 'A Q&A. One asks the questions people really ask, the other answers each in three steps.'],
+    'write|show': ['a short-film team', 'One of you finds the words, the other finds the pictures.', 'Quiet footage with one strong line. One films, the other writes the line.'],
+    'write|teach': ['a guidebook team', 'One of you makes it sharp, the other makes it useful.', 'A carousel series. One lays out the steps, the other writes the hook and the captions.'],
+    'show|teach': ['a tutorial team', 'One of you shows it, the other explains it.', 'A how-to filmed from above. One plans the steps, the other films and edits it.']
+  };
+  const duoKey = (a, b) => MODE_ORDER.indexOf(a) < MODE_ORDER.indexOf(b) ? a + '|' + b : b + '|' + a;
+  // The same way: a name for the pair, how to split the job when nothing else tells you apart, and one thing to make.
+  const MATCH = {
+    talk: ['co-hosts', 'Take turns: one asks, one answers, and swap every episode.', 'A two-person chat on one question your audience keeps asking.'],
+    write: ['a writers\' room', 'One writes the first draft, the other cuts it in half.', 'A "two takes" carousel: the same question, answered by each of you.'],
+    show: ['a film crew', 'One plans and directs, the other shoots and edits. Swap on the next one.', 'A before and after of something you made together.'],
+    teach: ['co-teachers', 'One teaches the steps, the other takes the questions.', 'A live Q&A where you split the questions between you.']
+  };
+  // Same way, opposite element: one thing to make that uses both energies.
+  const FLIP_MAKE = {
+    talk: 'An interview. The Fire one asks quick questions, the Water one gives the honest answers.',
+    write: 'A take and a reply. The Fire one writes the bold opener, the Water one the thoughtful answer.',
+    show: 'One shoot, two edits: a fast cut and a slow one. Post both and see which wins.',
+    teach: 'A lesson in two parts: a punchy "why" from the Fire one, then a calm "how" from the Water one.'
+  };
+  // What each way does in a pair: [you form, they form].
+  const ROLE = {
+    talk: ['front the camera and say it', 'fronts the camera and says it'],
+    write: ['write the hook and the script', 'writes the hook and the script'],
+    show: ['film, frame and edit it', 'films, frames and edits it'],
+    teach: ['turn it into clear steps', 'turns it into clear steps']
+  };
+  const HARD = { talk: 'be on camera', write: 'write the scripts', show: 'film and edit', teach: 'turn it into steps' };
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  // "you write…" / "Ray writes…"
+  const does = (p, role) => (p.me ? 'you ' + role[0] : esc(p.n || 'your friend') + ' ' + role[1]);
+  const nameOf = p => p.me ? 'you' : esc(p.n || 'your friend');
+
+  function pairRows(A, B) {
+    const rows = [], kind = A.key === B.key ? 'match' : A.mode === B.mode ? 'flip' : 'duo';
+    const row = (ic, title, text, extra) => '<div class="tri-row"><span class="tri-ic" aria-hidden="true">' + icon(ic) + '</span><div><h3 class="t-card">' + title + '</h3><p class="body mt-1.5">' + text + '</p>' + (extra || '') + '</div></div>';
+    // Who does what
+    let split;
+    if (kind === 'duo') {
+      split = cap(does(A, ROLE[A.mode])) + '. ' + cap(does(B, ROLE[B.mode])) + '.';
+    } else if (kind === 'flip') {
+      const fire = A.energy === 'spark' ? A : B, water = fire === A ? B : A;
+      split = cap(nameOf(fire)) + (fire.me ? ' open' : ' opens') + ' the video and ' + (fire.me ? 'bring' : 'brings') + ' the energy. ' +
+        cap(nameOf(water)) + (water.me ? ' go' : ' goes') + ' deeper and ' + (water.me ? 'land' : 'lands') + ' the point. You both ' + ROLE[A.mode][0] + '.';
+    } else if (A.side && B.side && A.side !== B.side) {
+      split = 'You both ' + ROLE[A.mode][0] + '. Your strengths are different, so split the rest: ' + does(A, ROLE[A.side]) + ', and ' + does(B, ROLE[B.side]) + '.';
+    } else if (A.e !== null && B.e !== null && Math.abs(A.e - B.e) >= 5) {
+      const hi = A.e > B.e ? A : B, lo = hi === A ? B : A, el = ENERGY[A.energy];
+      split = 'You both ' + ROLE[A.mode][0] + '. ' + cap(nameOf(hi)) + (hi.me ? '\'re' : ' is') + ' more ' + el + ' (' + hi.e + '% to ' + lo.e + '%), so ' +
+        nameOf(hi) + (hi.me ? ' open' : ' opens') + ' and ' + nameOf(lo) + (lo.me ? ' land' : ' lands') + ' the point.';
+    } else {
+      split = 'You\'re very alike, so you\'ll both want the same job. ' + MATCH[A.mode][1];
+    }
+    rows.push(row('M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M2.5 20a5.5 5.5 0 0 1 11 0 M16 11a3 3 0 1 0 0-6 M18 20a5.5 5.5 0 0 0-3.2-5', 'Who does what', split));
+    // One thing to make together
+    const make = kind === 'duo' ? DUO[duoKey(A.mode, B.mode)][2] : kind === 'flip' ? FLIP_MAKE[A.mode] : MATCH[A.mode][2];
+    rows.push(row('M4 6.5h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z M16 10.5l5.5-3v9l-5.5-3', 'Make this together', esc(make)));
+    // The gap: shared (honest), or covered by the other person
+    if (A.hand && B.hand) {
+      const shared = A.hand.filter(m => B.hand.includes(m));
+      const coversA = A.hand.filter(m => m === B.mode || m === B.side), coversB = B.hand.filter(m => m === A.mode || m === A.side);
+      const bits = [];
+      if (coversA.length) bits.push('Your hardest part, ' + listJoin(coversA.map(m => MODES[m].label)) + ', comes easily to ' + nameOf(B) + '.');
+      if (coversB.length) bits.push(cap(nameOf(B)) + '\'s hardest part, ' + listJoin(coversB.map(m => MODES[m].label)) + ', comes easily to you.');
+      const star = 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z';
+      if (bits.length) rows.push(row(star, 'You cover each other', bits.join(' ')));
+      if (shared.length) {
+        rows.push(row('M12 9v4 M12 16.5h.01 M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z', 'A gap you share',
+          esc(listJoin(shared.map(m => MODES[m].label))) + (shared.length > 1 ? ' are the hardest parts' : ' is the hardest part') + ' for both of you, so neither of you will want to ' +
+          shared.map(m => HARD[m]).join(', or ') + '. Bring in a third person, or a crew.',
+          '<a class="lnk mt-3 text-[15px] font-semibold" href="#rec">See who can help ↓</a>'));
+      } else if (!bits.length && A.hand.length && B.hand.length) {
+        rows.push(row(star, 'Different gaps',
+          'You find ' + listJoin(A.hand.map(m => MODES[m].label)) + ' hardest, and ' + nameOf(B) + ' finds ' + listJoin(B.hand.map(m => MODES[m].label)) + ' hardest. You won\'t both dodge the same job.'));
+      }
+    }
+    return { kind, html: rows.join('') };
+  }
+  function pairCompare(A, B) {
+    const pc = (p, m) => p.pct ? ' ' + p.pct[m] + '%' : '';
+    const cell = {
+      type: p => esc(ARCH[p.key].name),
+      sup: p => MODES[p.mode].label + pc(p, p.mode),
+      str: p => p.side ? MODES[p.side].label + pc(p, p.side) : (p.pct ? 'None yet' : '–'),
+      el: p => ENERGY[p.energy] + (p.e !== null ? ' ' + p.e + '%' : ''),
+      hard: p => p.hand ? (p.hand.length ? listJoin(p.hand.map(m => MODES[m].label)) : 'Nothing stands out') : '–'
+    };
+    const tr = (label, k) => '<tr><th scope="row">' + label + '</th><td>' + cell[k](A) + '</td><td>' + cell[k](B) + '</td></tr>';
+    return '<table class="pr-cmp"><thead><tr><th scope="col"><span class="sr-only">What</span></th><th scope="col">You</th><th scope="col">' + esc(B.n || 'Your friend') + '</th></tr></thead><tbody>' +
+      tr('Type', 'type') + tr('Superpower', 'sup') + tr('Strength', 'str') + tr('Element', 'el') + tr('Finds hardest', 'hard') + '</tbody></table>';
+  }
+  function paintPair(r) {
+    const list = friendsFor(r), sec = $('#pair');
+    if (!list.length) { sec.hidden = true; return; }
+    const f = list.find(x => x.id === activeFriend) || list[0];
+    activeFriend = f.id;
+    sec.hidden = false;
+    const A = person({ me: true, n: 'You', key: r.key, side: r.side, pct: r.pct, e: elemPct(r), g: r.g });
+    const B = person(f), fname = esc(f.n || 'your friend');
+    $('#prEyebrow').textContent = 'You and ' + (f.n || 'your friend');
+    $('#prChips').innerHTML = list.length > 1 ? list.map(x => '<button type="button" class="pr-chip" data-id="' + esc(x.id) + '" aria-pressed="' + (x.id === f.id) + '">' +
+      esc(x.n || ARCH[x.key].name) + '</button>').join('') : '';
+    const same = fileOf(A.key, A.g) === fileOf(B.key, B.g);
+    const fig = (p, flip) => '<div class="pr-p"><span class="fig" aria-hidden="true">' + (flip ? charHTML(p.key, { g: p.g }).replace('<img', '<img class="flip"') : charHTML(p.key, { g: p.g })) + '</span>' +
+      '<b>' + (p.me ? 'You' : esc(p.n || 'Your friend')) + '</b><small>' + esc(ARCH[p.key].name) + '</small></div>';
+    $('#prDuo').innerHTML = fig(A) + '<span class="pr-plus" aria-hidden="true">+</span>' + fig(B, same);
+    const rows = pairRows(A, B);
+    if (rows.kind === 'match') {
+      $('#prTitle').textContent = 'You\'re both ' + r.a.name + '.';
+      $('#prLead').textContent = 'Same superpower, same energy. That makes you ' + MATCH[A.mode][0] + ', as long as you don\'t both reach for the same job. Here\'s how to split it.';
+    } else if (rows.kind === 'flip') {
+      $('#prTitle').textContent = 'Same superpower, opposite energy.';
+      $('#prLead').innerHTML = 'You both lead with ' + MODES[A.mode].label + ', but ' + (A.energy === 'spark' ? 'you\'re Fire and ' + fname + ' is Water' : 'you\'re Water and ' + fname + ' is Fire') +
+        '. One brings the energy, the other brings the depth.';
+    } else {
+      $('#prTitle').textContent = 'Together, you\'re ' + DUO[duoKey(A.mode, B.mode)][0] + '.';
+      $('#prLead').textContent = DUO[duoKey(A.mode, B.mode)][1];
+    }
+    $('#prRows').innerHTML = rows.html;
+    $('#prCompare').innerHTML = pairCompare(A, B);
+  }
+  $('#prChips').addEventListener('click', e => {
+    const b = e.target.closest('.pr-chip');
+    if (!b || !current) return;
+    activeFriend = b.dataset.id; paintPair(current);
+  });
+
   /* ---------- Start ---------- */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  // Opened from a friend's link: remember them, then tidy the address so a reload or re-share doesn't carry their details.
+  const invited = readFriendLink();
+  if (invited) {
+    addFriend(invited); activeFriend = invited.id;
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (_) {}
+  }
   document.getElementById('year').textContent = new Date().getFullYear();
-  if (state.unlocked && complete()) { renderResult(); show('s-result'); watchStats(); }
-  else { document.body.dataset.s = 'intro'; hud('s-intro'); }
+  if (state.unlocked && complete()) { renderResult(); show('s-result'); watchStats(); if (invited) goToPair(); }
+  else { document.body.dataset.s = 'intro'; hud('s-intro'); if (invited) paintInvite(invited); }
 })();
 </script>
 </body>
