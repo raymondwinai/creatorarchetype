@@ -314,8 +314,17 @@
   .opt.on2 .rk{ background:var(--accent-soft); color:var(--accent-ink); }
   /* Back / Next stay on screen on short windows, so Next never hides below the fold */
   .q-actions{ position:sticky; z-index:5; bottom:0; padding:12px 0 calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(to top, #0a0a0a 62%, rgba(10,10,10,0)); }
-  .qhint{ margin-top:12px; font-size:15px; line-height:1.5; color:var(--mute); }
-  .qhint b{ color:var(--ink); font-weight:600; }
+  /* The hint under a question: big and bright enough to read before answering */
+  .qhint{ margin-top:16px; font-size:clamp(18px,2.4vw,21px); line-height:1.45; color:#d8d1c5; text-wrap:balance; }
+  .qhint b{ color:var(--accent-ink); font-weight:600; }
+  /* Shows once two answers are picked, so the order can be flipped without starting again */
+  .swap-btn{ display:inline-flex; align-items:center; gap:8px; margin-top:12px; min-height:44px; padding:0 14px; border-radius:980px; border:1px solid rgba(224,145,58,.45);
+    background:transparent; color:var(--accent-ink); font-size:15px; font-weight:600; cursor:pointer; transition:background-color .2s ease, transform .3s var(--spring); }
+  .swap-btn[hidden]{ display:none; }
+  .swap-btn svg{ width:16px; height:16px; }
+  .swap-btn:hover{ background:var(--accent-soft); }
+  .swap-btn:active{ transform:scale(.96); }
+  .swap-btn:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:3px; }
   @media (min-width:768px){ .opt{ min-height:66px; padding:14px 20px 14px 14px; font-size:17px; } }
 
   /* ---------- SLATE (the end of the questions) ---------- */
@@ -935,7 +944,7 @@
         <h2 class="for-h">This is for you if you…</h2>
         <ul class="learn mt-2">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>know you should be posting, but aren't sure what</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>want to be the face of what you're building</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>want people to know the person behind your business</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>have tried copying other creators, and it never felt like you</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>want people to know what you do before you've even met</span></li>
         </ul>
@@ -953,6 +962,7 @@
       <h2 class="qtext" id="qText" tabindex="-1" data-focus></h2>
       <p class="qhint" id="qHint" hidden></p>
       <div class="opts mt-7 md:mt-9" id="qOpts" role="group" aria-labelledby="qText"></div>
+      <button type="button" class="swap-btn" id="qSwap" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M21 16l-4 4-4-4"/></svg>Swap 1st and 2nd</button>
     </div>
     <div class="q-actions mt-6 flex items-center justify-between gap-4">
       <button type="button" class="text-btn" id="qBack">← Back</button>
@@ -1338,13 +1348,14 @@
       <div class="rcol">
         <div class="eyebrow">Want help?</div>
         <h2 class="t-large mt-2" id="recTitle">Pick how you want to start.</h2>
+        <p class="hint mt-2" id="recFrom" hidden></p>
         <div class="start-box mt-6">
           <div class="eyebrow !text-[11.5px]">Your day 1, whichever you pick</div>
           <p class="mt-1.5 text-[15.5px] leading-[1.6]" id="oStart"></p>
         </div>
       </div>
       <div class="offers mt-8">
-        <article class="offer card glow float">
+        <article class="offer card glow float" id="offCh">
           <span class="pill pill-accent">Start here</span>
           <div class="offer-k mt-4">With a group</div>
           <h3 class="t-section mt-1">30-Day Camera Confidence Challenge</h3>
@@ -1355,7 +1366,7 @@
             <p class="hint mt-3" id="chNote" aria-live="polite"></p>
           </div>
         </article>
-        <article class="offer card">
+        <article class="offer card" id="offCoach">
           <span class="pill pill-grey">3 months</span>
           <div class="offer-k mt-4">With a coach</div>
           <h3 class="t-section mt-1">1:1 content coaching</h3>
@@ -1366,7 +1377,7 @@
             <p class="hint mt-3">Opens WhatsApp. We'll reply to you personally.</p>
           </div>
         </article>
-        <article class="offer card">
+        <article class="offer card" id="offCore">
           <span class="pill pill-grey">Coming soon</span>
           <div class="offer-k mt-4">On your own</div>
           <h3 class="t-section mt-1">Core Studio</h3>
@@ -1827,15 +1838,15 @@
   const CAM_TIP = {
     love: ['You love the camera', 'Use it. Film in batches while you\'re in the mood, and keep every take short.'],
     warm: ['You warm up after a minute', 'Record one throwaway take to warm up, then keep the next one.'],
-    voice: ['You\'d rather talk over footage', 'Start with voiceovers and text videos over B-roll of your work. Add short face-to-camera clips once you\'re used to hearing yourself.'],
+    voice: ['You\'d rather use your voice, not your face', 'Start with voiceovers and text videos over B-roll of your work. Add short face-to-camera clips once you\'re used to hearing yourself.'],
     avoid: ['You\'d rather not be on camera', 'You don\'t need to be, to start. Text videos, voiceovers and B-roll of your work all build trust. When you\'re ready, a prompter and a crew make it far easier.']
   };
   // From the inner-voice question.
   const IMP = {
-    cred: ['Who am I to talk about this?', 'You don\'t need to be the world\'s expert. You need to be a few steps ahead of the person watching, and honest about what you know.'],
+    cred: ['Other people know way more than me.', 'You don\'t need to be the world\'s expert. You need to be a few steps ahead of the person watching, and honest about what you know.'],
     perfect: ['It\'s not good enough yet.', 'Nobody sees the version in your head, only what you post. Finished and good beats perfect and private.'],
-    judge: ['What will people think of me?', 'Most people scroll past without a second thought. The few who stop are the ones you\'re talking to.'],
-    invisible: ['Nobody will watch it anyway.', 'Every account starts with a few views. Make it for the one right person, not a crowd. That person is who you\'re building for.']
+    judge: ['What will my friends and family say?', 'The people who care about you will be glad you tried. Everyone else scrolls past without a second thought.'],
+    invisible: ['Why bother? It\'ll only get a few views.', 'Every account starts with a few views. Make it for the one right person, not a crowd. That person is who you\'re building for.']
   };
   const HAND_MODE = {
     talk: 'Talking to camera. Lean on voiceover, text and B-roll, or film with a prompter and a crew.',
@@ -1876,16 +1887,16 @@
       ['Help writing a message or caption.', { m: 'write' }],
       ['Help making something look good.', { m: 'show' }],
       ['Help understanding how something works.', { m: 'teach' }] ] },
-    { part: 1, tie: 5, q: 'A friend asks about your last holiday. What do you do?', o: [
-      ['Tell them all about it.', { m: 'talk' }],
-      ['Write them a long message.', { m: 'write' }],
-      ['Show them my photos and videos.', { m: 'show' }],
-      ['Send them tips for their own trip.', { m: 'teach' }] ] },
+    { part: 1, tie: 5, q: 'A friend messages you about your last holiday. What do you send back?', o: [
+      ['A voice note telling them all about it.', { m: 'talk' }],
+      ['A long message with the whole story.', { m: 'write' }],
+      ['My best photos and videos.', { m: 'show' }],
+      ['Tips for planning their own trip.', { m: 'teach' }] ] },
     { part: 1, fixed: true, hint: 'Pick what you do most of the time.', q: 'When you tell a story, how does it come out?', o: [
       ['Loud and animated, hands going.', { e: 'spark', p: 2 }],
-      ['Quick and upbeat.', { e: 'spark', p: 1 }],
-      ['Relaxed and warm.', { e: 'steady', p: 1 }],
-      ['Quiet and calm.', { e: 'steady', p: 2 }] ] },
+      ['Fast, with a joke or two.', { e: 'spark', p: 1 }],
+      ['Warmly, with all the little details.', { e: 'steady', p: 1 }],
+      ['Calmly, in just a few words.', { e: 'steady', p: 2 }] ] },
     { part: 1, tie: 4, q: 'You\'re stuck on a problem. What helps most?', o: [
       ['Talking it through with someone.', { m: 'talk' }],
       ['Writing it down.', { m: 'write' }],
@@ -1906,28 +1917,32 @@
       ['Slow and easy, with a few close friends.', { e: 'steady', p: 1 }] ] },
     { part: 1, tie: 2, q: 'Which compliment would mean the most to you?', o: [
       ['“I could listen to you talk all day.”', { m: 'talk' }],
-      ['“Your message said exactly how I felt.”', { m: 'write' }],
-      ['“Everything you make looks so good.”', { m: 'show' }],
+      ['“What you wrote said exactly how I felt.”', { m: 'write' }],
+      ['“You have a very unique style. I can always tell when something\'s yours.”', { m: 'show' }],
       ['“You explained that better than anyone.”', { m: 'teach' }] ] },
     // Part 2 doesn't change your type. It picks the camera tips and the inner-voice advice on the result.
     { part: 2, fixed: true, hint: 'Be honest. This changes your advice, not your type.', q: 'The camera is on and it\'s your turn to talk. Honestly, how do you feel?', o: [
       ['I love it.', { cam: 'love' }],
       ['Awkward at first, then I\'m fine.', { cam: 'warm' }],
-      ['I\'d rather talk over footage than be in it.', { cam: 'voice' }],
-      ['I\'d rather not be on camera at all.', { cam: 'avoid' }] ] },
+      ['I\'m OK with my voice, but not my face.', { cam: 'voice' }],
+      ['I\'d rather not be in it at all.', { cam: 'avoid' }] ] },
     { part: 2, hint: 'They might all sound familiar. Pick the loudest one.', q: 'Right before you share something online, which voice in your head is loudest?', o: [
-      ['“Who am I to talk about this?”', { imp: 'cred' }],
+      ['“Other people know way more than me.”', { imp: 'cred' }],
       ['“It\'s not good enough yet.”', { imp: 'perfect' }],
-      ['“What will people think of me?”', { imp: 'judge' }],
-      ['“Nobody will watch it anyway.”', { imp: 'invisible' }] ] },
+      ['“What will my friends and family say?”', { imp: 'judge' }],
+      ['“Why bother? It\'ll only get a few views.”', { imp: 'invisible' }] ] },
     { part: 3, fixed: true, q: 'Where are you right now?', o: [
-      ['My business or brand is doing well. I want to be the face of it.', { stage: 'est' }],
+      ['My business is doing well, but people know the business, not me.', { stage: 'est' }],
       ['I\'m up and running, and I want more people to know my name.', { stage: 'grow' }],
       ['I\'m just starting to build my personal brand.', { stage: 'start' }] ] },
-    { part: 3, fixed: true, q: 'How do you feel about making content?', o: [
-      ['I\'d rather someone did it for me. I\'ll just show up.', { need: 'dfy' }],
-      ['I want to make it myself, with the right tools.', { need: 'diy' }],
-      ['I can do it. I just need a proper studio and crew.', { need: 'studio' }],
+    // The last question asks what they want from their content. It picks which offer leads in "Want help?":
+    // clients -> coaching, an easier way -> Core Studio, everything else -> the challenge. Keep at least 4 answers so old result links still open.
+    { part: 3, fixed: true, q: 'What do you want most from your content?', o: [
+      ['More clients or customers.', { need: 'clients' }],
+      ['To reach more people.', { need: 'reach' }],
+      ['To learn how to make good content.', { need: 'learn' }],
+      ['To feel confident on camera.', { need: 'camera' }],
+      ['An easier way to plan, script and edit it.', { need: 'core' }],
       ['I\'m not sure yet.', { need: 'unsure' }] ] }
   ];
   const PART_LABEL = { 1: 'Part 1 · You', 2: 'Part 2 · You and the camera', 3: 'Part 3 · Your business' };
@@ -2042,7 +2057,7 @@
     const cam = {
       love: 'You already enjoy the camera. Thirty days turns that into a habit people can count on.',
       warm: 'You warm up after a minute. A month of daily reps makes that minute disappear.',
-      voice: 'You\'d rather talk over footage. The challenge lets you start there and build up.',
+      voice: 'You\'d rather use your voice, not your face. The challenge lets you start there and build up.',
       avoid: 'You\'d rather not be on camera. The first days are tiny on purpose, so it never feels like a leap.'
     };
     return [cam[r.cam],
@@ -2342,7 +2357,7 @@
     growChange: ['If you ever change direction completely:', 'Change privately first. Tell the story of what changed before you teach the new thing. Learn in public and say you\'re learning. Losing some followers means a better fit, not failure.'],
     callout: ['Own your part, and say thank you.', 'Fix what you can, without promising the world.', 'Then set the record straight once, calmly.']
   };
-  const STAGE_LABEL = { start: 'Just starting', grow: 'Up and running', est: 'Doing well, want to be the face' };
+  const STAGE_LABEL = { start: 'Just starting', grow: 'Up and running', est: 'Business doing well' };
   const DEEPER = {
  "talk_spark": {
   "stage": {
@@ -2986,7 +3001,7 @@
     const multi = isMulti(state.i);
     const hint = $('#qHint');
     hint.hidden = !(multi || q.hint);
-    hint.innerHTML = multi ? '<b>Two feel true? Pick both.</b> Your first pick counts more.' : (q.hint ? esc(q.hint) : '');
+    hint.innerHTML = multi ? '<b>Do 2 options feel true? Pick both.</b> Your first pick counts more.' : (q.hint ? esc(q.hint) : '');
     $('#qNext').hidden = !multi;
     state.order[state.i].forEach((idx, pos) => {
       const b = document.createElement('button');
@@ -3027,6 +3042,7 @@
       rk.textContent = first ? '1st' : sec ? '2nd' : '';
     });
     $('#qNext').disabled = a === null;
+    $('#qSwap').hidden = !(multi && a !== null && b2 !== null);
   }
 
   function advance(delay) {
@@ -3044,14 +3060,20 @@
     if (advancing) return;
     const i = state.i;
     if (!isMulti(i)) { state.answers[i] = idx; save(); paintPicks(); advance(260); return; }
-    // Tap a pick again to take it back; a third answer replaces the 2nd. Two picks moves on by itself.
+    // Tap a pick again to take it back; a third answer replaces the 2nd. Nothing moves on by itself here:
+    // they can change or swap their picks, then press Next.
     if (state.answers[i] === idx) { state.answers[i] = state.second[i]; state.second[i] = null; }
     else if (state.second[i] === idx) state.second[i] = null;
     else if (state.answers[i] === null) state.answers[i] = idx;
     else state.second[i] = idx;
     save(); paintPicks();
-    if (state.answers[i] !== null && state.second[i] !== null) advance(520);
   }
+  $('#qSwap').addEventListener('click', () => {
+    const i = state.i;
+    if (advancing || state.answers[i] === null || state.second[i] === null) return;
+    const t = state.answers[i]; state.answers[i] = state.second[i]; state.second[i] = t;
+    save(); paintPicks();
+  });
   $('#qNext').addEventListener('click', () => { if (!advancing && state.answers[state.i] !== null) advance(0); });
 
   $('#startBtn').addEventListener('click', () => {
@@ -3149,9 +3171,9 @@
     ENERGY[r.energy].toLowerCase(), STAGE_WORD[r.stage], NEED_WORD[r.need], CAM_WORD[r.cam],
     'voice: ' + IMP_WORD[r.imp], 'character: ' + (r.g === 'f' ? 'woman' : r.g === 'm' ? 'man' : 'either'), 'from: ' + source].join(' · ');
   const STAGE_WORD = { est: 'established', grow: 'growing', start: 'starting out' };
-  const NEED_WORD = { dfy: 'wants a team', diy: 'do it myself', studio: 'studio and crew', unsure: 'not sure' };
+  const NEED_WORD = { clients: 'wants clients', reach: 'wants reach', learn: 'wants to learn', camera: 'camera confidence', core: 'Core Studio', unsure: 'not sure' };
   const CAM_WORD = { love: 'loves camera', warm: 'warms up', voice: 'voiceover only', avoid: 'avoids camera' };
-  const IMP_WORD = { cred: 'who am I', perfect: 'not good enough', judge: 'what will people think', invisible: 'nobody will watch' };
+  const IMP_WORD = { cred: 'others know more', perfect: 'not good enough', judge: 'friends and family', invisible: 'why bother' };
 
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -3418,6 +3440,28 @@
   /* ---------- Small boxes (used across the result) ---------- */
   const box = (label, text, cls) => '<div class="dbox' + (cls ? ' ' + cls : '') + '"><div class="eyebrow">' + esc(label) + '</div><p>' + esc(text) + '</p></div>';
 
+  /* ---------- Which offer leads, from "What do you want most from your content?" ----------
+     More clients -> coaching first. An easier way to make it -> Core Studio first. Anything else -> the challenge first.
+     The lead card gets the glow, the accent pill and the solid button; the challenge comes next if it isn't leading. */
+  const LEAD_OFFER = { clients: 'offCoach', core: 'offCore' };
+  function paintOfferOrder(r) {
+    const leadId = LEAD_OFFER[r.need] || 'offCh';
+    const order = [leadId].concat(['offCh', 'offCoach', 'offCore'].filter(id => id !== leadId));
+    const box = $('#offCh').parentNode;
+    order.forEach(id => box.appendChild(document.getElementById(id)));
+    const BTN = { offCh: '#chJoin', offCoach: '#coachBtn', offCore: '#stripJoin' };
+    order.forEach(id => {
+      const on = id === leadId, c = document.getElementById(id), b = $(BTN[id]);
+      c.classList.toggle('glow', on); c.classList.toggle('float', on);
+      c.querySelector('.pill').className = 'pill ' + (on ? 'pill-accent' : 'pill-grey');
+      b.classList.toggle('btn-primary', on); b.classList.toggle('btn-ghost', !on);
+    });
+    $('#offCh .pill').textContent = leadId === 'offCh' ? 'Start here' : '30 days';
+    const ans = r.need && r.need !== 'unsure' ? Q[NEED_Q].o.find(o => o[1].need === r.need) : null;
+    $('#recFrom').hidden = !ans;
+    $('#recFrom').textContent = ans ? 'From your answer: \u201c' + ans[0] + '\u201d' : '';
+  }
+
   /* ---------- Core Studio early list ---------- */
   const CORE_KEY = 'wms_core_list';
   let joinedNow = false;
@@ -3640,9 +3684,10 @@
     paintJoin(); paintChallenge();
     const ticks = arr => arr.map(t => '<li>' + CHECK + '<span>' + esc(t) + '</span></li>').join('');
     $('#oWhy').innerHTML = ticks(reasons(r));
-    $('#oCoach').innerHTML = ticks(['A content plan built around being ' + aName(r.key) + (r.side ? ' (' + subOf(r).name.replace(/^The /, '') + ')' : '') + '.',
+    $('#oCoach').innerHTML = ticks([(r.need === 'clients' ? 'A content plan built to bring you clients, as ' : 'A content plan built around being ') + aName(r.key) + (r.side ? ' (' + subOf(r).name.replace(/^The /, '') + ')' : '') + '.',
       'Feedback on what you post, between calls.', 'You learn to make it yourself, so it lasts after the three months.']);
     $('#oCore').innerHTML = ticks(['Ideas and scripts for ' + aName(r.key) + '.', 'Plan, film and edit in one place.', 'People on the early list get in first.']);
+    paintOfferOrder(r);
     $('#coachBtn').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hi WMS, I took the creator quiz. I\'m ' + a.name +
       (r.side ? ' (' + subOf(r).name.replace(/^The /, '') + ' sub-type)' : '') + '. I\'d like to ask about 1:1 coaching.');
     paintCast(r);
