@@ -1246,7 +1246,8 @@
   // Add the other version's file name to CHAR_IMG / CHAR_VID once its still / clip is there; until then everyone sees the first one.
   const GENDER = { host: 'm', confidant: 'f', commentator: 'm', narrator: 'f', director: 'f', curator: 'm', coach: 'f', professor: 'm' };
   const otherG = slug => GENDER[slug] === 'm' ? 'f' : 'm';
-  const CHAR_IMG = { host: 1, confidant: 1, commentator: 1, narrator: 1, director: 1, curator: 1, coach: 1, professor: 1 };
+  const CHAR_IMG = { host: 1, confidant: 1, commentator: 1, narrator: 1, director: 1, curator: 1, coach: 1, professor: 1,
+                    'commentator-f': 1, 'narrator-m': 1, 'curator-f': 1, 'coach-m': 1 };
   // Looping clips on plain black (Higgsfield MAGI-2, 1-2 Dec 2026), one per type.
   // The number is the clip's size: the jumpers rise above their still's frame (Host 25%, Filmmaker 24%, Motivator 19%),
   // so they're drawn smaller to keep the jump inside the result card and below the slate's clapper.
