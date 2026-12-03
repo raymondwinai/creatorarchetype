@@ -583,6 +583,21 @@
   .pr-cmp thead th{ border-top:0; padding-top:0; font:600 10.5px/1.2 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); }
   .pr-cmp tbody th{ font-weight:500; color:var(--dim); }
   .pr-cmp td{ color:var(--ink); }
+  /* The three parts of the result, and the jump bar under the reel */
+  .jump{ display:flex; flex-wrap:wrap; gap:8px; }
+  .jump a{ display:inline-flex; align-items:center; min-height:40px; padding:0 15px; border-radius:980px; border:1px solid var(--hair); background:var(--card);
+    color:var(--mute); font-size:14px; font-weight:600; transition:transform .3s var(--spring), opacity .2s ease; }
+  .jump a:hover{ color:var(--ink); border-color:rgba(224,145,58,.5); }
+  .jump a:active{ transform:scale(.95); }
+  .jump a:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:2px; }
+  .part-h{ margin-top:110px; padding-top:30px; border-top:1px solid rgba(224,145,58,.35); scroll-margin-top:84px; }
+  .jump + .part-h{ margin-top:48px; }
+  .part-n{ font:600 11px/1.2 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--accent-ink); }
+  .part-t{ margin-top:8px; font:600 clamp(34px,5.4vw,50px)/1.04 var(--display); letter-spacing:-.03em; text-wrap:balance; }
+  .part-d{ margin-top:8px; font-size:17px; line-height:1.5; color:var(--mute); }
+  .part-h + *{ margin-top:28px !important; }
+  #rec{ scroll-margin-top:84px; }
+
   /* Start here, this week, keep your result */
   .fp-hook{ font:500 clamp(20px,2.4vw,24px)/1.35 var(--display); letter-spacing:-.015em; color:var(--ink); }
   .fp-steps{ display:grid; gap:8px; padding-left:20px; font-size:15.5px; line-height:1.55; color:var(--mute); }
@@ -1018,6 +1033,18 @@
       </div>
     </div>
 
+    <!-- Jump to a part -->
+    <nav class="jump mt-6" aria-label="Jump to a part of your result">
+      <a href="#part-plan">Your plan</a><a href="#part-you">About you</a><a href="#part-watch">Watch-outs</a><a href="#rec">Want help?</a>
+    </nav>
+
+    <!-- Part 1 -->
+    <div class="part-h" id="part-plan">
+      <span class="part-n">Part 1 of 3</span>
+      <h2 class="part-t">Your plan</h2>
+      <p class="part-d">What to post, starting this week.</p>
+    </div>
+
     <!-- Start here: one first post for this week, picked from their camera answer, with their topic filled in -->
     <section class="card glow card-pad md:!p-10 mt-6" id="startHere" aria-labelledby="fpTitle">
       <div class="eyebrow">Start here</div>
@@ -1095,6 +1122,69 @@
       <div class="card card-pad mt-4 overflow-x-auto" id="prCompare"></div>
     </section>
 
+    <!-- Your winning strategy -->
+    <section class="rsec" id="strategy" aria-labelledby="stTitle">
+      <div class="eyebrow">Your winning strategy</div>
+      <h2 class="t-large mt-2" id="stTitle"></h2>
+      <p class="lead mt-3" id="stBody"></p>
+      <p class="sh-note mt-5" id="stWhy"></p>
+      <div class="dgrid mt-6" id="stBoxes"></div>
+      <div class="card glow card-pad md:!p-10 mt-6">
+        <div class="eyebrow">Before every post, ask</div>
+        <p class="t-large mt-3" id="rAsk"></p>
+      </div>
+    </section>
+
+    <!-- How this will look for you: three formats, creators like you, your first 30 days -->
+    <section class="rsec" id="formats" aria-labelledby="fmTitle">
+      <div class="eyebrow">How this will look for you</div>
+      <h2 class="t-large mt-2" id="fmTitle">Your three best formats</h2>
+      <p class="lead mt-3">What each one looks like, your first post, and how to make it.</p>
+      <div class="card glow card-pad md:!p-10 mt-6">
+        <div class="eyebrow">How you stand out</div>
+        <p class="body mt-2" id="soIntro"></p>
+        <p class="t-section mt-4" id="soWay"></p>
+        <p class="body mt-1.5" id="soMore"></p>
+        <div class="dbox good mt-4"><div class="eyebrow">Try</div><p id="soTry"></p></div>
+      </div>
+      <ol class="fx-list mt-8" id="fmList"></ol>
+    </section>
+
+    <!-- Your first 30 days -->
+    <section class="rsec" id="roadmap" aria-labelledby="rmTitle">
+      <div class="eyebrow">Your first 30 days</div>
+      <h2 class="t-large mt-2" id="rmTitle">30 days to post like you</h2>
+      <p class="body mt-2">One focus a week. Small, rough and posted beats big and saved.</p>
+      <ol class="rm mt-6" id="rmWeeks"></ol>
+    </section>
+
+    <!-- Try this: three habits for after your first week -->
+    <div class="card glow card-pad md:!p-10 mt-6 try-card">
+      <div class="eyebrow">Try this</div>
+      <h3 class="t-card mt-2">Three habits for after your first week</h3>
+      <ol class="try-list mt-5" id="rTry"></ol>
+    </div>
+
+    <!-- Your next growth move -->
+    <section class="rsec" id="growth" aria-labelledby="gmTitle">
+      <div class="eyebrow">After your 30 days</div>
+      <h2 class="t-large mt-2" id="gmTitle">Your next growth move</h2>
+      <p class="body mt-2" id="gmIntro"></p>
+      <div class="card card-pad mt-5">
+        <p class="t-section" id="gmWay"></p>
+        <p class="body mt-1.5" id="gmMore"></p>
+        <div class="dbox good mt-4"><div class="eyebrow">Story first</div><p id="gmStory"></p></div>
+      </div>
+      <p class="hint mt-4" id="gmChange"></p>
+    </section>
+
+    <!-- Part 2 -->
+    <div class="part-h" id="part-you">
+      <span class="part-n">Part 2 of 3</span>
+      <h2 class="part-t">About you</h2>
+      <p class="part-d">Why you create the way you do.</p>
+    </div>
+
     <!-- Who you are -->
     <section class="rsec !mt-12" id="who" aria-labelledby="rHead">
       <div class="eyebrow">Who you are</div>
@@ -1103,7 +1193,7 @@
       <p class="body mt-5" id="rAbout"></p>
       <div class="card card-pad mt-7">
         <ul class="dlist core-list" id="coreList"></ul>
-        <p class="hint mt-3">Your strategy is how you act, decide and relate to people. Come back to it when you need clarity. Your core drivers are what keep you going. Your essence is what's naturally yours.</p>
+        <p class="hint mt-3">Your motto is how you act, decide and relate to people. Come back to it when you need clarity. Your core drivers are what keep you going. Your essence is what's naturally yours.</p>
       </div>
       <div class="card card-pad mt-4 stats" id="statsWho"></div>
       <div class="dbox good mt-4"><div class="eyebrow">How people know it's you</div><p id="rKnown"></p></div>
@@ -1139,45 +1229,12 @@
       <div class="sub-map mt-4" id="subMap"></div>
     </section>
 
-    <!-- How to use this -->
-    <section class="rsec" id="use" aria-labelledby="useTitle">
-      <div class="eyebrow">How to use this</div>
-      <h2 class="t-large mt-2" id="useTitle">Read it once, then use one part at a time.</h2>
-      <ol class="try-list mt-6">
-        <li><div><b>Read it top to bottom, once.</b><span>If a line doesn't sound like you, skip it. You know yourself better than any quiz.</span></div></li>
-        <li><div><b>Make your first post this week.</b><span>It's in Start here, at the top. Rough is fine.</span></div></li>
-        <li><div><b>Ask your one question before every post.</b><span>It's in your winning strategy. It catches your blind spot before your audience does.</span></div></li>
-        <li><div><b>Show it to whoever helps you.</b><span>An editor, a friend or your team. "Who to lean on" tells them what to take off your plate.</span></div></li>
-        <li><div><b>Come back in a month.</b><span>Open your saved link to see your plan again. As you practise, your strength can change, so take the quiz again and see what moved.</span></div></li>
-      </ol>
-    </section>
-
-    <!-- Try this: three things to do this week -->
-    <div class="card glow card-pad md:!p-10 mt-10 try-card">
-      <div class="eyebrow">Try this</div>
-      <h3 class="t-card mt-2">Three habits for after your first week</h3>
-      <ol class="try-list mt-5" id="rTry"></ol>
-    </div>
-
-    <!-- Your winning strategy -->
-    <section class="rsec" id="strategy" aria-labelledby="stTitle">
-      <div class="eyebrow">Your winning strategy</div>
-      <h2 class="t-large mt-2" id="stTitle"></h2>
-      <p class="lead mt-3" id="stBody"></p>
-      <p class="sh-note mt-5" id="stWhy"></p>
-      <div class="dgrid mt-6" id="stBoxes"></div>
-      <div class="card glow card-pad md:!p-10 mt-6">
-        <div class="eyebrow">Before every post, ask</div>
-        <p class="t-large mt-3" id="rAsk"></p>
-      </div>
-    </section>
-
-    <!-- Using AI: what you do better than AI, what to watch, what to let AI do, what to keep -->
-    <section class="rsec" id="ai" aria-labelledby="aiTitle">
-      <div class="eyebrow">Using AI</div>
-      <h2 class="t-large mt-2" id="aiTitle">Your edge in a feed full of AI</h2>
-      <p class="lead mt-3" id="aiRule"></p>
-      <div class="card tri mt-6" id="aiList"></div>
+    <!-- Creators who work like you -->
+    <section class="rsec" id="famous" aria-labelledby="famTitle">
+      <div class="eyebrow">Creators who work like you</div>
+      <h2 class="t-large mt-2" id="famTitle">You're in good company</h2>
+      <div class="fam mt-6" id="rFam"></div>
+      <p class="hint mt-4">Famous examples are for illustration only. They aren't affiliated with Win Media Studios. Photos via Wikimedia Commons, credited under each one.</p>
     </section>
 
     <!-- How you work: your rhythm, where you shine, how to film -->
@@ -1208,6 +1265,21 @@
       <p class="lead mt-3">Every type has an unhealthy side, a healthy side, and a balanced one where your gift works for other people too. Most of us move between all three. Notice which one you're in.</p>
       <div class="dgrid mt-6" id="exBoxes"></div>
     </section>
+
+    <!-- Superpower, strength, what to work towards, who to lean on -->
+    <section class="rsec" id="zones" aria-labelledby="znTitle">
+      <div class="eyebrow">Your superpower, strength, growth and help</div>
+      <h2 class="t-large mt-2" id="znTitle">Where to spend your energy</h2>
+      <div class="card card-pad mt-6 stats" id="statsZones"></div>
+      <div class="card tri mt-4" id="znList"></div>
+    </section>
+
+    <!-- Part 3 -->
+    <div class="part-h" id="part-watch">
+      <span class="part-n">Part 3 of 3</span>
+      <h2 class="part-t">Watch-outs</h2>
+      <p class="part-d">What trips your type up, and what to do instead.</p>
+    </div>
 
     <!-- What to avoid -->
     <section class="rsec" id="avoid" aria-labelledby="avTitle">
@@ -1249,79 +1321,12 @@
       </div>
     </section>
 
-    <!-- Superpower, strength, what to work towards, who to lean on -->
-    <section class="rsec" id="zones" aria-labelledby="znTitle">
-      <div class="eyebrow">Your superpower, strength, growth and help</div>
-      <h2 class="t-large mt-2" id="znTitle">Where to spend your energy</h2>
-      <div class="card card-pad mt-6 stats" id="statsZones"></div>
-      <div class="card tri mt-4" id="znList"></div>
-    </section>
-
-    <!-- How this will look for you: three formats, creators like you, your first 30 days -->
-    <section class="rsec" id="formats" aria-labelledby="fmTitle">
-      <div class="eyebrow">How this will look for you</div>
-      <h2 class="t-large mt-2" id="fmTitle">Your three best formats</h2>
-      <p class="lead mt-3">What each one looks like, your first post, and how to make it.</p>
-      <div class="card glow card-pad md:!p-10 mt-6">
-        <div class="eyebrow">How you stand out</div>
-        <p class="body mt-2" id="soIntro"></p>
-        <p class="t-section mt-4" id="soWay"></p>
-        <p class="body mt-1.5" id="soMore"></p>
-        <div class="dbox good mt-4"><div class="eyebrow">Try</div><p id="soTry"></p></div>
-      </div>
-      <ol class="fx-list mt-8" id="fmList"></ol>
-
-      <h3 class="t-section sub-h">Creators who work like you</h3>
-      <div class="fam mt-6" id="rFam"></div>
-      <p class="hint mt-4">Famous examples are for illustration only. They aren't affiliated with Win Media Studios. Photos via Wikimedia Commons, credited under each one.</p>
-
-      <h3 class="t-section sub-h" id="rmTitle">30 days to post like you</h3>
-      <p class="body mt-2">One focus a week. Small, rough and posted beats big and saved.</p>
-      <ol class="rm mt-6" id="rmWeeks"></ol>
-
-      <h3 class="t-section sub-h">Your next growth move</h3>
-      <p class="body mt-2" id="gmIntro"></p>
-      <div class="card card-pad mt-5">
-        <p class="t-section" id="gmWay"></p>
-        <p class="body mt-1.5" id="gmMore"></p>
-        <div class="dbox good mt-4"><div class="eyebrow">Story first</div><p id="gmStory"></p></div>
-      </div>
-      <p class="hint mt-4" id="gmChange"></p>
-    </section>
-
-    <!-- What a creator archetype is, how yours was worked out, and the science behind it -->
-    <section class="rsec" id="about" aria-labelledby="abTitle">
-      <div class="eyebrow">Why this works</div>
-      <h2 class="t-large mt-2" id="abTitle">What a creator archetype is</h2>
-      <p class="lead mt-3">It's your natural way of making content: how you share an idea, and how you come across when you do. There are 8. Four ways of sharing (Talking, Writing, Filming and Teaching), each in two elements (Fire and Water).</p>
-      <div class="dgrid mt-6">
-        <div class="dbox"><div class="eyebrow">What it's for</div><p>Deciding what to post, where to film it, which formats to use, and what to stop forcing or hand to someone else.</p></div>
-        <div class="dbox good"><div class="eyebrow">Why it matters</div><p>Most people start by copying creators they like. It rarely lasts, because it's someone else's way. When your content fits how you already talk, write, film or teach, it feels easier, so you keep going. Keeping going is what grows an audience.</p></div>
-      </div>
-
-      <h3 class="t-section sub-h">How we worked out yours</h3>
-      <p class="body mt-3" id="hwYours"></p>
-
-      <h3 class="t-section sub-h">The science behind it</h3>
-      <div class="card tri mt-5">
-        <div class="tri-row">
-          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-3.9 2.3-5 .3 1.6 1 2.6 2 3 .4-3-.2-5.6.7-8z"/></svg></span>
-          <div><h4 class="t-card">Fire and Water come from extraversion</h4><p class="body mt-1.5">Extraversion is one of the most studied traits in psychology, and one of the "Big Five". It's about where you get your energy. Fire people get it from people and pace. Water people get it from depth and calm. Neither is better, they just grow an audience differently.</p></div>
-        </div>
-        <div class="tri-row">
-          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l2.5 2.5 M3.5 12a8.5 8.5 0 1 0 2.5-6 M3 4v4h4"/></svg></span>
-          <div><h4 class="t-card">We ask what you already do</h4><p class="body mt-1.5">The questions are about a holiday story, a talk tomorrow, a problem at work. Not what you'd like to post. What people already do is a far better guide to what they'll keep doing than what they wish they did.</p></div>
-        </div>
-        <div class="tri-row">
-          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M2.5 20a5.5 5.5 0 0 1 11 0 M16 11a3 3 0 1 0 0-6 M18 20a5.5 5.5 0 0 0-3.2-5"/></svg></span>
-          <div><h4 class="t-card">Archetypes are an old idea</h4><p class="body mt-1.5">The psychologist Carl Jung described characters that show up in stories in every culture. Brands have used archetypes for decades so people recognise them. We use them the same way, so people recognise you.</p></div>
-        </div>
-        <div class="tri-row">
-          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
-          <div><h4 class="t-card">Build on strengths, don't fix weaknesses</h4><p class="body mt-1.5">Research on strengths, including Gallup's, finds people stay more engaged when they spend their time on what they're naturally good at. That's why your result leads with your superpower and tells you what to hand off.</p></div>
-        </div>
-      </div>
-      <p class="hint mt-4">This isn't a clinical personality test. It's a starting point, made by Win Media Studios from what we see when people film content: the ones who keep posting are the ones whose content fits them. Your mix can change as you practise.</p>
+    <!-- Using AI: what you do better than AI, what to watch, what to let AI do, what to keep -->
+    <section class="rsec" id="ai" aria-labelledby="aiTitle">
+      <div class="eyebrow">Using AI</div>
+      <h2 class="t-large mt-2" id="aiTitle">Your edge in a feed full of AI</h2>
+      <p class="lead mt-3" id="aiRule"></p>
+      <div class="card tri mt-6" id="aiList"></div>
     </section>
 
     </div>
@@ -1329,7 +1334,7 @@
     <!-- Your next step: three ways to start, side by side -->
     <section class="rsec" id="rec" aria-labelledby="recTitle">
       <div class="rcol">
-        <div class="eyebrow">Your next step</div>
+        <div class="eyebrow">Want help?</div>
         <h2 class="t-large mt-2" id="recTitle">Pick how you want to start.</h2>
         <div class="start-box mt-6">
           <div class="eyebrow !text-[11.5px]">Your day 1, whichever you pick</div>
@@ -1374,6 +1379,54 @@
     </section>
 
     <div class="rcol">
+    <!-- How to use this -->
+    <section class="rsec" id="use" aria-labelledby="useTitle">
+      <div class="eyebrow">How to use this</div>
+      <h2 class="t-large mt-2" id="useTitle">Read it once, then use one part at a time.</h2>
+      <ol class="try-list mt-6">
+        <li><div><b>Read it top to bottom, once.</b><span>If a line doesn't sound like you, skip it. You know yourself better than any quiz.</span></div></li>
+        <li><div><b>Make your first post this week.</b><span>It's in Start here, at the top. Rough is fine.</span></div></li>
+        <li><div><b>Ask your one question before every post.</b><span>It's in your winning strategy. It catches your blind spot before your audience does.</span></div></li>
+        <li><div><b>Show it to whoever helps you.</b><span>An editor, a friend or your team. "Who to lean on" tells them what to take off your plate.</span></div></li>
+        <li><div><b>Come back in a month.</b><span>Open your saved link to see your plan again. As you practise, your strength can change, so take the quiz again and see what moved.</span></div></li>
+      </ol>
+    </section>
+
+    <!-- What a creator archetype is, how yours was worked out, and the science behind it -->
+    <section class="rsec" id="about" aria-labelledby="abTitle">
+      <div class="eyebrow">Why this works</div>
+      <h2 class="t-large mt-2" id="abTitle">What a creator archetype is</h2>
+      <p class="lead mt-3">It's your natural way of making content: how you share an idea, and how you come across when you do. There are 8. Four ways of sharing (Talking, Writing, Filming and Teaching), each in two elements (Fire and Water).</p>
+      <div class="dgrid mt-6">
+        <div class="dbox"><div class="eyebrow">What it's for</div><p>Deciding what to post, where to film it, which formats to use, and what to stop forcing or hand to someone else.</p></div>
+        <div class="dbox good"><div class="eyebrow">Why it matters</div><p>Most people start by copying creators they like. It rarely lasts, because it's someone else's way. When your content fits how you already talk, write, film or teach, it feels easier, so you keep going. Keeping going is what grows an audience.</p></div>
+      </div>
+
+      <h3 class="t-section sub-h">How we worked out yours</h3>
+      <p class="body mt-3" id="hwYours"></p>
+
+      <h3 class="t-section sub-h">The science behind it</h3>
+      <div class="card tri mt-5">
+        <div class="tri-row">
+          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.4 1.2-3.9 2.3-5 .3 1.6 1 2.6 2 3 .4-3-.2-5.6.7-8z"/></svg></span>
+          <div><h4 class="t-card">Fire and Water come from extraversion</h4><p class="body mt-1.5">Extraversion is one of the most studied traits in psychology, and one of the "Big Five". It's about where you get your energy. Fire people get it from people and pace. Water people get it from depth and calm. Neither is better, they just grow an audience differently.</p></div>
+        </div>
+        <div class="tri-row">
+          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l2.5 2.5 M3.5 12a8.5 8.5 0 1 0 2.5-6 M3 4v4h4"/></svg></span>
+          <div><h4 class="t-card">We ask what you already do</h4><p class="body mt-1.5">The questions are about a holiday story, a talk tomorrow, a problem at work. Not what you'd like to post. What people already do is a far better guide to what they'll keep doing than what they wish they did.</p></div>
+        </div>
+        <div class="tri-row">
+          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M2.5 20a5.5 5.5 0 0 1 11 0 M16 11a3 3 0 1 0 0-6 M18 20a5.5 5.5 0 0 0-3.2-5"/></svg></span>
+          <div><h4 class="t-card">Archetypes are an old idea</h4><p class="body mt-1.5">The psychologist Carl Jung described characters that show up in stories in every culture. Brands have used archetypes for decades so people recognise them. We use them the same way, so people recognise you.</p></div>
+        </div>
+        <div class="tri-row">
+          <span class="tri-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
+          <div><h4 class="t-card">Build on strengths, don't fix weaknesses</h4><p class="body mt-1.5">Research on strengths, including Gallup's, finds people stay more engaged when they spend their time on what they're naturally good at. That's why your result leads with your superpower and tells you what to hand off.</p></div>
+        </div>
+      </div>
+      <p class="hint mt-4">This isn't a clinical personality test. It's a starting point, made by Win Media Studios from what we see when people film content: the ones who keep posting are the ones whose content fits them. Your mix can change as you practise.</p>
+    </section>
+
     <!-- All 8 -->
     <section class="rsec">
       <div class="eyebrow">All 8 creator types</div>
@@ -1689,7 +1742,7 @@
   const DEEP = {
     talk_spark: {
       cam: 'Stand up, or walk and talk. Fast cuts. Bullet points, not a script. Film ten in one go while your energy is up.',
-      imp: 'Fun gets their attention. Your point is what keeps them. Put one clear takeaway in every video.',
+      imp: 'You don\'t need to be the expert to be worth watching. People come for how you make them feel, then stay for what you know.',
       flopTend: 'You take it personally and rush out three more.',
       flopDo: 'Check the hook, not your worth. Change the first line and try it again next week.',
       stuck: 'I do this for fun. Charging for it feels weird.',
@@ -1698,7 +1751,7 @@
     },
     talk_steady: {
       cam: 'Sit down, camera at eye level, soft light. Longer takes. Picture one real person before you press record.',
-      imp: 'People don\'t need a show from you. They need someone they trust. Talk to one person.',
+      imp: 'Being liked isn\'t your job. Being honest is. The people who stay are the ones you want.',
       flopTend: 'You go quiet for weeks.',
       flopDo: 'Reply to the people who did comment. They\'re your audience, and they want more.',
       stuck: 'Asking for money spoils the relationship.',
@@ -1707,16 +1760,16 @@
     },
     write_spark: {
       cam: 'Tight frame, punchy single takes, text on screen. Write your first line word for word, then speak freely.',
-      imp: 'You earned your opinion by doing the work. Show the proof: an example, a number, a story.',
+      imp: 'Your view counts because you\'ve lived it. You don\'t need anyone\'s permission to say it.',
       flopTend: 'You blame the algorithm, or say it louder.',
-      flopDo: 'Ask yourself: was it clear, or just loud? Add one piece of proof and try again.',
+      flopDo: 'Ask yourself: was it clear, or just loud? Sharpen the first line and try again next week.',
       stuck: 'Selling is for people with nothing to say.',
       healthy: 'My opinions attract the people who agree with me.',
       hand: 'Filming, visuals and a regular posting routine.'
     },
     write_steady: {
       cam: 'Voiceover over B-roll, or read from a prompter. One line per take. Let text on screen do half the work.',
-      imp: 'Posted and good beats perfect and private. Decide what "good enough" means before you start.',
+      imp: 'Your quiet way of seeing things is the point, not a weakness. Say it the way you\'d write it to a friend.',
       flopTend: 'You rewrite everything and decide you\'re not a video person.',
       flopDo: 'Keep the words. Test a new hook and a new first frame.',
       stuck: 'Good work should speak for itself.',
@@ -1725,36 +1778,36 @@
     },
     show_spark: {
       cam: 'Plan a shot list first. Moving shots, lots of B-roll, a fast edit. You only need to be on screen in short bursts.',
-      imp: 'Quick posts carry your message. Big pieces carry your brand. You need both.',
+      imp: 'You don\'t need the best gear to be worth watching. Your eye is the skill, not the camera.',
       flopTend: 'You blame the production and spend more on the next one.',
-      flopDo: 'Test the idea quickly and cheaply first, then go big on the one that works.',
+      flopDo: 'Check the first second. Recut the opening, not the whole film.',
       stuck: 'I\'ll charge more once my work looks perfect.',
       healthy: 'The craft is the product, and I price it that way.',
       hand: 'The message, the captions and posting regularly.'
     },
     show_steady: {
       cam: 'Still frames, natural light, slow B-roll, one line of text. Add a voiceover only if it helps.',
-      imp: 'Taste isn\'t a competition. Say one clear thing, in your own style.',
+      imp: 'Taste isn\'t a competition. Your way of seeing is enough to start.',
       flopTend: 'You quietly delete it.',
-      flopDo: 'Leave it up. Check one thing: does the point land in the first second?',
+      flopDo: 'Post the next one anyway, in the same style. A look needs repeating before people notice it.',
       stuck: 'Talking about price ruins the mood.',
       healthy: 'A calm, clear offer fits my style.',
       hand: 'Talking to camera, calls to action and sales copy.'
     },
     teach_spark: {
       cam: 'Stand up, look straight into the lens and number your points. Go live for questions.',
-      imp: 'Share what worked, with real proof. Being specific beats hype.',
+      imp: 'You don\'t need it all figured out to help. Be honest about where you are right now.',
       flopTend: 'You push harder and louder.',
-      flopDo: 'Give one clear step people can take today, instead of a pep talk.',
+      flopDo: 'Ask a few viewers what stopped them doing it. Their answer is your next post.',
       stuck: 'If I really cared, I\'d help for free.',
       healthy: 'When people pay, they show up and do the work.',
       hand: 'Structure, editing and planning longer pieces.'
     },
     teach_steady: {
       cam: 'Sit down, slow down, and keep a screen or whiteboard beside you. Put your outline on a prompter.',
-      imp: 'You only need to be a few steps ahead, and honest about what you don\'t know.',
+      imp: 'Being clear is your gift. You don\'t need another qualification to use it.',
       flopTend: 'You add more detail.',
-      flopDo: 'Cut it in half. One idea per video, and open with the question people ask you.',
+      flopDo: 'Make it shorter. Cut the intro and start with the answer.',
       stuck: 'I\'ll charge more once I\'m more qualified.',
       healthy: 'Clarity saves people time and money. That\'s what they pay for.',
       hand: 'Hooks, energy, editing pace and personal stories.'
@@ -2004,30 +2057,30 @@
   const boldMarks = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   // Try this: three things to do this week, aimed at each type's blind spot.
   const TRY = {
-    talk_spark: [['Say the point first.', 'Open with what you do or what they\'ll get, then bring the energy.'],
+    talk_spark: [['Bring someone in.', 'Once a week, film with a friend, a client or a stranger. You\'re better with someone to bounce off.'],
       ['One take, like you\'re live.', 'Don\'t re-film the fun out of it. Energy beats polish.'],
-      ['Pick one thing to be known for.', 'Come back to the same topic every week, so the laughs lead somewhere.']],
-    talk_steady: [['Say what you do, out loud.', 'Once in every video, say plainly who you help and how to start with you.'],
-      ['Talk to one person.', 'Picture one real person behind the lens and talk to them.'],
+      ['Reply on camera.', 'Answer one comment a week with a quick video. It turns viewers into regulars.']],
+    talk_steady: [['Share a client story.', 'With their OK, tell one story a week about someone you\'ve helped. It shows what you do without selling.'],
+      ['Answer in public.', 'When someone messages you a good question, answer it in a post, without their name.'],
       ['Turn a chat into content.', 'Record one real conversation this week and post the best two minutes.']],
-    write_spark: [['Back every take with proof.', 'One example, number or story per opinion. Edge plus proof builds trust.'],
-      ['Say what you\'re for.', 'For every "stop doing this", give the better way.'],
+    write_spark: [['Mine the comments.', 'The best argument against you is your next topic.'],
+      ['Give credit.', 'Once a month, praise someone in your field who\'s getting it right.'],
       ['Write it, then say it.', 'Turn your sharpest line into a 30-second clip to camera.']],
-    write_steady: [['Post the draft.', 'Pick one idea from your notes and post it today, before it\'s perfect.'],
+    write_steady: [['Keep a line bank.', 'Save every good line you write or say out loud. Pull from it when you\'re stuck.'],
       ['One line, one picture.', 'Put your best line on a simple photo or short clip.'],
       ['Read it out loud.', 'Record yourself reading one piece. Your voice makes the words land.']],
-    show_spark: [['Shoot the idea, not the masterpiece.', 'A 20-second phone version this week beats a perfect film next month.'],
-      ['Turn the sound off and watch.', 'If the point still lands, it\'s ready to post.'],
+    show_spark: [['Film someone else\'s story.', 'Once a month, make a piece about someone else. It grows you both.'],
+      ['Let people pick.', 'Run a poll on what to film next, then film the winner.'],
       ['Keep a shot list on your phone.', 'When a frame grabs you, note it. That\'s your idea bank.']],
-    show_steady: [['Put the message on screen.', 'Add one line of text that says what you do or what they\'ll learn.'],
-      ['Keep one look.', 'Same colours, same light, same pace in every post, so people know it\'s you.'],
+    show_steady: [['Make a series.', 'Post the same kind of shot each week, so people look out for it.'],
+      ['Talk to the people who save.', 'Reply to everyone who saves or shares, and ask what drew them in.'],
       ['Show the work behind the work.', 'Film your process quietly. People trust what they can watch.']],
-    teach_spark: [['Give one real step.', 'End every video with one thing they can do in the next 10 minutes.'],
-      ['Show the proof.', 'Share one result, yours or someone you helped, with the numbers.'],
+    teach_spark: [['Run a 7-day challenge.', 'Give people one small action a day for a week, and check in at the end.'],
+      ['Post a low day.', 'Share one honest, low-energy day. It makes the high ones believable.'],
       ['Go deeper once a week.', 'Make one longer piece that teaches properly, not just fires people up.']],
-    teach_steady: [['Put your face on it.', 'Start each lesson with 5 seconds of you, talking to camera.'],
-      ['Share why you care.', 'Tell one personal story about your topic. People choose the person they know.'],
-      ['Cut it in half.', 'Teach one step per post, not the whole course.']]
+    teach_steady: [['Draw it.', 'Sketch one simple diagram for your next lesson. People remember pictures.'],
+      ['Teach live once a month.', 'Answer questions as they come, and save the best answers as clips.'],
+      ['Link your lessons.', 'End each post by pointing to the one that comes next.']]
   };
   // Your element, in plain words (Who you are).
   const ELEMENT_TEXT = {
@@ -2045,7 +2098,7 @@
       week: '2 to 3 posts a week. One longer conversation, and one or two videos to camera.',
       real: 'A client asks you something on a call. Afterwards you record a 90-second answer, as if you\'re still talking to them, and post it.' },
     write_spark: { h: 'Own a position, and back it up every time.',
-      body: 'People follow a point of view. Pick the one thing your industry gets wrong and come back to it every week, from a new angle. Your takes start the conversation. Your proof makes people trust you.',
+      body: 'People follow a point of view. Pick the one thing your industry gets wrong and come back to it every week, from a new angle. Your takes start the conversation. Showing how you know makes people trust you.',
       week: '3 to 4 posts a week. Two takes to camera, one carousel and one reaction.',
       real: 'You see a post giving bad advice in your field. You write your reply in three lines, then say it to camera with one real example.' },
     write_steady: { h: 'Find one idea worth saying, and say it five ways.',
@@ -2106,7 +2159,7 @@
     talk_steady: 'Once in every video, say plainly what you do and who it\'s for.',
     write_spark: 'Give one example, number or story for every opinion.',
     write_steady: 'Decide what "good enough" means before you start, then post it.',
-    show_spark: 'Watch it with the sound off. If the point still lands, post it.',
+    show_spark: 'Put one line of text on screen in the first second that says what it\'s about.',
     show_steady: 'Add one line that says what you do or what they\'ll learn.',
     teach_spark: 'End with one real step and one piece of proof.',
     teach_steady: 'One idea per post, and put your face on it.'
@@ -2240,11 +2293,11 @@
       balanced: ['Making a place where people feel safe to grow, and looking after yourself so you can keep showing up.', 'When I\'m looked after, I can look after them.'] },
     write_spark: {
       unhealthy: ['Fighting to be right. Every post is against someone, and the comments become a battle you have to win.', 'If they disagree, they\'re wrong.'],
-      healthy: ['Bold and fair. You say what others won\'t, with proof, and you say what you\'re for.', 'Here\'s what\'s broken, and here\'s what works.'],
+      healthy: ['Bold and fair. You say what others won\'t, and people know what you stand for.', 'Here\'s what\'s broken, and here\'s what works.'],
       balanced: ['Using your voice to make your field better, and giving credit when someone changes your mind.', 'I\'d rather move the conversation forward than win it.'] },
     write_steady: {
       unhealthy: ['Hiding in the drafts. Nothing is ready, and you quietly judge people who post more than you.', 'If it\'s not perfect, it\'s not worth saying.'],
-      healthy: ['Sharing your thinking while it\'s useful. Good enough goes out, and people feel understood.', 'Clear and true beats perfect and private.'],
+      healthy: ['Sharing your thinking while it\'s useful, so people feel understood.', 'Clear and true beats perfect and private.'],
       balanced: ['Writing to help people see their own lives more clearly, not to look clever.', 'If it helps one person name what they feel, it\'s done its job.'] },
     show_spark: {
       unhealthy: ['Chasing the perfect shot. Big projects swallow weeks, and nothing goes out unless it\'s impressive.', 'If it doesn\'t wow them, it\'s a waste.'],
@@ -2256,7 +2309,7 @@
       balanced: ['Helping people slow down and notice what matters, mess included.', 'Real and beautiful can live in the same frame.'] },
     teach_spark: {
       unhealthy: ['Hype over help. Bigger promises, louder posts, and no room for a bad day.', 'If I stop pushing, everyone will stop.'],
-      healthy: ['Energy with a real next step and proof behind it.', 'Here\'s the step. Here\'s someone who did it.'],
+      healthy: ['Energy that leaves people better off, not just fired up.', 'Here\'s the step. Here\'s someone who did it.'],
       balanced: ['Helping people find their own drive, so they keep going without you.', 'My job is to make myself less needed.'] },
     teach_steady: {
       unhealthy: ['Hiding behind facts. Long corrections, more qualifications, and no sign of the person behind them.', 'I can\'t speak until I know everything.'],
@@ -2273,7 +2326,7 @@
     offIntro: 'The parts of you that got praised became your personality. The parts that didn\'t went out of sight. Both shape your content.',
     offSign: ['The warning sign:', 'If making your own content feels flat, you might be playing an older version of yourself.'],
     offSell: ['On selling:', 'If selling makes you feel sleazy, that\'s worth looking at. It isn\'t a reason never to sell.'],
-    voiceIntro: 'When the voice in your head gets loud, you can get overconfident, doubt yourself, or stay balanced. Only balanced gets you posting.',
+    voiceIntro: 'When the voice in your head gets loud, you can get overconfident, doubt yourself, or stay grounded. Only grounded gets you posting.',
     standIntro: 'Most topics have been covered already. You stand out in one of three ways: a new twist, saying what others won\'t, or saying it better.',
     growIntro: 'There are four ways to grow: wider (more topics or formats), deeper (more specialist), climbing (bigger stages) or changing direction.',
     growChange: ['If you ever change direction completely:', 'Change privately first. Tell the story of what changed before you teach the new thing. Learn in public and say you\'re learning. Losing some followers means a better fit, not failure.'],
@@ -3223,11 +3276,11 @@
     const row = (ic, title, text, ins, insLabel, extra, after) => '<div class="tri-row"><span class="tri-ic" aria-hidden="true">' + icon(AV_IC[ic]) + '</span><div>' +
       (extra ? '<div class="flex items-center gap-3"><h3 class="t-card">' + title + '</h3>' + extra + '</div>' : '<h3 class="t-card">' + title + '</h3>') +
       '<p class="body mt-1.5">' + text + '</p>' + (ins ? '<p class="ins"><b>' + (insLabel || 'Instead') + '</b>' + ins + '</p>' : '') + (after || '') + '</div></div>';
-    // Three answers to their own inner voice: overconfident, self-doubt, balanced (Raymond's choice of words over the book's).
+    // Three answers to their own inner voice: overconfident, self-doubt, grounded (Raymond's choice of words over the book's).
     const v = DEEPER[r.key].voice[r.imp];
     const v3 = '<div class="v3"><p class="v3-i" style="display:block">' + esc(DEEPER_SHARED.voiceIntro) + '</p>' +
       '<p><b>Overconfident</b><span>“' + esc(v[0]) + '”</span></p><p><b>Self-doubt</b><span>“' + esc(v[1]) + '”</span></p>' +
-      '<p class="st"><b>Balanced</b><span>“' + esc(v[2]) + '”</span></p></div>';
+      '<p class="st"><b>Grounded</b><span>“' + esc(v[2]) + '”</span></p></div>';
     return [
       row('blind', esc(bl[1]), esc(bl[2]), esc(BLIND_FIX[r.key])),
       row('copy', 'Copying ' + esc(opp.name), esc(a.dont) + ' ' + esc(opp.name) + ', like ' + esc(listJoin(opp.like)) + ', is great at that. It\'s just not your style.', '', '',
@@ -3389,17 +3442,15 @@
     const week = (n, days, title, items) => '<li class="rm-w"><div class="wk">Week ' + n + '<span>Days ' + days + '</span></div><h3>' + title + '</h3><ul>' + items.map(li).join('') + '</ul></li>';
     return [
       week(1, '1–7', 'Start rough', [
-        'Post <b>3 quick, rough versions of ' + esc(fp.name) + '</b>. No edit longer than 20 minutes.',
-        'Your first one: “' + hookHTML(fp.hook) + '”.',
-        'On camera: ' + esc(CAM_TIP[r.cam][1])]),
+        'Your <b>This week</b> list at the top: your first post, your step for where you are, and two more quick versions of <b>' + esc(fp.name) + '</b>.']),
       week(2, '8–14', 'Find your format', [
         'Try all three: <b>' + esc(f[0][0]) + '</b>, <b>' + esc(f[1][0]) + '</b> and <b>' + esc(f[2][0]) + '</b>.',
         'Post 3 times and note which one people react to most.',
-        'Before each post, ask: ' + esc(a.ask)]),
+        'Reply to every comment. It\'s the fastest way to learn what people want.']),
       week(3, '15–21', sub ? 'Add your strength' : 'Go all in', [
         sub ? 'Make your signature post as ' + esc(sub.name.replace(/^The /, 'a ')) + ': <b>' + esc(sub.post[0]) + '</b>.' : 'Post your best format 3 times. Same format, new idea each time.',
-        'Hand off what drains you: <b>' + esc(d.hand.charAt(0).toLowerCase() + d.hand.slice(1).replace(/\.$/, '')) + '</b>.',
-        'If a post flops: ' + esc(d.flopDo)]),
+        'Look at your three posts with the most saves or shares, and make one more like each.',
+        'Hand off one thing that drains you. Your list is in <b>Where to spend your energy</b>.']),
       week(4, '22–30', 'Make it a system', [
         'Pick the format that worked best and <b>batch-film 4 of them</b> in one sitting.',
         'Plan next month: one bigger piece, plus three quick posts a week.',
@@ -3486,7 +3537,7 @@
     const r = compute(); current = r;
     const a = r.a;
     const lead = store.get('localStorage', LEAD_KEY);
-    const first = lead && lead.name ? lead.name.trim().split(/\s+/)[0] : '';
+    const first = myFirst();
 
     $('#rMedia').innerHTML = charHTML(r.key, { g: r.g, video: !reduce, eager: true });
     const vid = $('#rMedia video'); if (vid) vid.play().catch(() => {});
@@ -3504,7 +3555,7 @@
     $('#rSentence').innerHTML = boldMarks(SENTENCE[r.key]);
     $('#rAbout').textContent = a.about;
     const core = CORE[r.key], chips = arr => '<span class="core-chips">' + arr.map(t => '<i>' + esc(t) + '</i>').join('') + '</span>';
-    $('#coreList').innerHTML = '<li><b>Your strategy</b><span>' + esc(core.strategy) + '</span></li>' +
+    $('#coreList').innerHTML = '<li><b>Your motto</b><span>' + esc(core.strategy) + '</span></li>' +
       '<li><b>Core drivers</b>' + chips(core.drivers) + '</li><li><b>Essence</b>' + chips(core.essence) + '</li>';
     const ex = EXPRESS[r.key], exBox = (label, v, cls) => '<div class="dbox' + (cls ? ' ' + cls : '') + '"><div class="eyebrow">' + label + '</div><p>' + esc(v[0]) + '</p><p class="sl">“' + esc(v[1]) + '”</p></div>';
     $('#exBoxes').innerHTML = exBox('Unhealthy', ex.unhealthy, 'dim') + exBox('Healthy', ex.healthy) + exBox('Balanced', ex.balanced, 'good');
@@ -3540,7 +3591,7 @@
     $('#sgTitle').textContent = STAGE_LABEL[r.stage];
     $('#sgFrom').textContent = stageAnswer ? 'From your answer: “' + stageAnswer[0] + '”' : '';
     $('#sgIntro').textContent = DS.stageIntro;
-    $('#sgBoxes').innerHTML = box('How it feels', sg[0]) + box('What\'s in the way', sg[1], 'dim') + box('Your next step', sg[2], 'good');
+    $('#sgBoxes').innerHTML = box('How it feels', sg[0]) + box('What\'s in the way', sg[1], 'dim') + box('Your next step', 'It\'s the second tick in This week, at the top of your plan.', 'good');
     $('#sgFlat').innerHTML = icon('M12 8v5 M12 16.5h.01 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z') + '<span><b>' + esc(DS.stageFlat[0]) + '</b> ' + esc(DS.stageFlat[1]) + '</span>';
     $('#offIntro').textContent = DS.offIntro;
     $('#offList').innerHTML = ['Praised for', 'What you hide', 'The sign', 'Try'].map((l, n) => '<li><b>' + l + '</b><span>' + esc(dl.offline[n]) + '</span></li>').join('');
@@ -3573,7 +3624,7 @@
     paintSub(r);
 
     const fp0 = firstPost(r);
-    $('#oStart').innerHTML = 'Start with <b>' + esc(fp0.name) + '</b>. Your first post: “' + hookHTML(fp0.hook) + '”. Posted counts more than perfect.';
+    $('#oStart').innerHTML = 'Your first post in <b>Start here</b>: ' + esc(fp0.name) + '. Posted counts more than perfect.';
     paintJoin(); paintChallenge();
     const ticks = arr => arr.map(t => '<li>' + CHECK + '<span>' + esc(t) + '</span></li>').join('');
     $('#oWhy').innerHTML = ticks(reasons(r));
@@ -4234,8 +4285,8 @@
       '<ol class="fp-steps mt-4">' + k[1].map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>' +
       (fp.faceFree ? '<p class="sh-note mt-5">' + icon('M12 8v5 M12 16.5h.01 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z') + '<span>You said you\'d rather not be on camera, so this one keeps your face optional.</span></p>' : '');
     // This week: three ticks, kept per result on this phone
-    const items = [['Post your first post.', 'The one above. Before you post it, ask: “' + r.a.ask + '”'],
-      ['Your next step.', weekStep(r)],
+    const items = [['Post your first post.', 'The one above. Before you post it, ask your question from Your winning strategy.'],
+      ['Your step for where you are.', weekStep(r)],
       ['Post two more quick versions.', 'Same format, a new idea each time, before the week is out. No edit longer than 20 minutes.']];
     const code = resultCode(), all = store.get('localStorage', WEEK_KEY) || {}, ticks = Array.isArray(all[code]) ? all[code] : [];
     $('#weekList').innerHTML = items.map((it, n) => '<li><label><input type="checkbox" data-w="' + n + '"' + (ticks[n] ? ' checked' : '') + ' /><span><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></span></label></li>').join('');
@@ -4295,10 +4346,10 @@
       text(first ? first + '\'s creator plan' : 'Your creator plan', 22, 'bold', ink, 2);
       text('You\'re ' + a.name + (sub ? ', ' + sub.name.replace(/^The /, 'the ') + ' sub-type' : '') + '. ' + MODES[r.mode].label + ' and ' + ENERGY[r.energy] + '.' + (topic ? ' You make content about ' + topic + '.' : ''), 11, 'normal', mute, 3);
       text(SENTENCE[r.key], 11.5, 'normal', ink, 2);
-      text('Your strategy: ' + CORE[r.key].strategy, 10.5, 'italic', mute, 2);
+      text('Your motto: ' + CORE[r.key].strategy, 10.5, 'italic', mute, 2);
       label('Start here: your first post'); text(fp.name + ' · ' + SET[k[0]].name + ' · about ' + KIND_TIME[fp.kind] + ' minutes', 10.5, 'bold', ink, 1.5);
       text('“' + fp.hook + '”', 13, 'normal', ink, 2); k[1].forEach(t => bullet(t));
-      label('This week'); bullet('Post your first post. Before you post it, ask: “' + a.ask + '”', true);
+      label('This week'); bullet('Post your first post, above.', true);
       bullet('Your next step: ' + weekStep(r), true); bullet('Post two more quick versions, a new idea each time. No edit longer than 20 minutes.', true);
       label('Your three best formats'); formatList(r).forEach(([f, kind]) => bullet(f[0] + ' (' + SET[KIND[kind][0]].name.toLowerCase() + '). First post: “' + f[1] + '”'));
       label('Where you shine'); text('Best for you: ' + SHINE[r.key].best.map(x => SET[x].name).join(' and ') + '. ' + SHINE[r.key].why, 10.5, 'normal', ink, 1);
