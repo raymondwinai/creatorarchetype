@@ -583,6 +583,19 @@
   .pr-cmp thead th{ border-top:0; padding-top:0; font:600 10.5px/1.2 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); }
   .pr-cmp tbody th{ font-weight:500; color:var(--dim); }
   .pr-cmp td{ color:var(--ink); }
+  /* Groups */
+  .gr-start{ margin-top:18px; padding-top:12px; border-top:1px solid var(--hair); }
+  .g-opt{ display:flex; gap:12px; align-items:flex-start; margin:4px 0 6px; padding:14px 16px; border-radius:14px; background:var(--accent-soft); border:1px solid rgba(224,145,58,.35);
+    font-size:14.5px; line-height:1.5; color:var(--ink); cursor:pointer; }
+  .g-opt input{ flex:none; width:20px; height:20px; margin-top:1px; accent-color:var(--accent); cursor:pointer; }
+  .g-opt input:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:2px; }
+  .inv-figs{ display:flex; flex:none; }
+  .inv-figs .inv-fig{ width:54px; height:70px; }
+  .inv-figs .inv-fig + .inv-fig{ margin-left:-20px; box-shadow:-3px 0 0 var(--card); }
+  .btn-sm{ min-height:38px; padding:0 14px; font-size:13.5px; }
+  .castc .cmp{ margin:10px 4px 0; }
+  .gr-gap{ margin-top:14px; }
+
   /* Friends on the all-8 grid */
   .castc .fr{ display:flex; flex-wrap:wrap; gap:4px; margin-top:9px; padding:0 4px; }
   .castc .fr span{ padding:3px 9px; border-radius:980px; background:var(--accent-soft); color:var(--accent-ink); font-size:12px; font-weight:600; }
@@ -931,6 +944,7 @@
               <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="you@company.com" required />
               <div class="field-error">Please enter a valid email.</div>
             </div>
+            <label class="g-opt" id="gGroupOpt" hidden><input type="checkbox" id="fGroup" checked /><span>Add my first name and type to <b id="gGroupName"></b>. Everyone with the group link will see it.</span></label>
             <button type="submit" class="btn btn-primary btn-wide mt-3">Show my full result <span aria-hidden="true">→</span></button>
             <p class="hint mt-4 text-center">We'll show your result straight away. We may WhatsApp you once to see if you have any questions. No spam.</p>
           </form>
@@ -973,7 +987,30 @@
         <button type="button" class="btn btn-ghost copy-btn">Copy your link</button>
       </div>
       <p class="hint mt-3 share-note" aria-live="polite"></p>
+      <div class="gr-start" id="grStart" hidden>
+        <button type="button" class="text-btn !px-0" id="grStartBtn" aria-expanded="false" aria-controls="grForm">Or start a group for your team or friends <span aria-hidden="true">↓</span></button>
+        <form id="grForm" class="mt-2" hidden novalidate>
+          <div class="field !mb-3">
+            <label for="grName">Name your group</label>
+            <input type="text" id="grName" maxlength="40" autocomplete="off" placeholder="e.g. Content crew, Our team" />
+          </div>
+          <button type="submit" class="btn btn-ghost" id="grCreate">Create the group link</button>
+          <p class="hint mt-3">One link for everyone. Your first name and type will show to anyone with the link. No phone numbers or emails.</p>
+        </form>
+        <p class="hint mt-2" id="grFormNote" aria-live="polite"></p>
+      </div>
     </div>
+
+    <!-- Your group: everyone who joined from the group link, the group's mix and its gaps -->
+    <section class="rsec" id="group" hidden aria-labelledby="grTitle">
+      <div class="eyebrow">Your group</div>
+      <h2 class="t-large mt-2" id="grTitle"></h2>
+      <p class="lead mt-2" id="grLead"></p>
+      <div class="card card-pad mt-6" id="grMix"></div>
+      <ul class="cast mt-4" id="grList"></ul>
+      <div class="flex flex-wrap items-center gap-3 mt-6" id="grActions"></div>
+      <p class="hint mt-3" id="grNote" aria-live="polite"></p>
+    </section>
 
     <!-- You and a friend: shown once a friend's link has been opened on this phone -->
     <section class="rsec" id="pair" hidden aria-labelledby="prTitle">
@@ -2279,6 +2316,7 @@
       sendLead(lead);
       store.set('localStorage', 'wms_quiz_sent', sig);
     }
+    joinNext = !!(groupCode && !$('#gGroupOpt').hidden && $('#fGroup').checked);
     state.unlocked = true; save();
     renderResult(true); show('s-result'); watchStats();
   });
@@ -2621,6 +2659,15 @@
     }).join('');
   }
 
+  // The all-8 grid, with friends (and group members) on their type.
+  function paintCast(r) {
+    const friends = friendsFor(r);
+    $('#resultCast').innerHTML = castHTML(r.key, r.g, friends);
+    $('#castHint').textContent = friends.length
+      ? 'Your friends show up on their type. ' + (friends.length === 1 ? '1 friend so far' : friends.length + ' friends so far') + '. Send your link to more of them.'
+      : 'Send your link to friends. When they send theirs back, they show up here on their type.';
+  }
+
   function renderResult(fresh) {
     const r = compute(); current = r;
     const a = r.a;
@@ -2680,13 +2727,10 @@
     $('#oCore').innerHTML = ticks(['Ideas and scripts for ' + aName(r.key) + '.', 'Plan, film and edit in one place.', 'People on the early list get in first.']);
     $('#coachBtn').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hi WMS, I took the creator quiz. I\'m ' + a.name +
       (r.side ? ' (' + subOf(r).name.replace(/^The /, '') + ' sub-type)' : '') + '. I\'d like to ask about 1:1 coaching.');
-    const friends = friendsFor(r);
-    $('#resultCast').innerHTML = castHTML(r.key, r.g, friends);
-    $('#castHint').textContent = friends.length
-      ? 'Your friends show up on their type. ' + (friends.length === 1 ? '1 friend so far' : friends.length + ' friends so far') + '. Send your link to more of them.'
-      : 'Send your link to friends. When they send theirs back, they show up here on their type.';
+    paintCast(r);
     paintPair(r);
     saveMine();
+    lastSync = syncGroup(r);
 
     const wa = 'Hi WMS, I took the creator quiz. I\'m ' + a.name + ' (' + (r.side ? subOf(r).name.replace(/^The /, '') + ' sub-type' : 'pure') + '). My question: ';
     $('#waBtn').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(wa);
@@ -2862,7 +2906,7 @@
   const FRIENDS_KEY = 'wms_friends', MINE_KEY = 'wms_mine';
   const SITE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? location.origin + '/' : 'https://creatorarchetype.com/';
   const SLUG_KEY = Object.fromEntries(Object.entries(SLUG).map(([k, v]) => [v, k]));
-  const cleanName = t => String(t || '').replace(/[^\p{L}\p{M}' .-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+  const cleanName = t => { const c = String(t || '').replace(/[^\p{L}\p{M}' .-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20); return c.charAt(0).toUpperCase() + c.slice(1); };
   const myFirst = () => { const l = store.get('localStorage', LEAD_KEY); return l && l.name ? cleanName(l.name.trim().split(/\s+/)[0]) : ''; };
 
   // A person on either side of a pair: { me, n, key, mode, energy, side, pct (or null), e (or null), g, hand (or null) }
@@ -2894,7 +2938,14 @@
     store.set('localStorage', FRIENDS_KEY, list.slice(0, 24));
   }
   // Friends to show next to this result (not you, if you opened your own link).
-  const friendsFor = r => { const me = myFirst().toLowerCase(); return friendsAll().filter(f => !(me && f.n.toLowerCase() === me && f.key === r.key)); };
+  // (also the other people in your group, once it has loaded; each person once)
+  const friendsFor = r => {
+    const me = myFirst().toLowerCase(), seen = new Set();
+    return friendsAll().concat(groupFriends).filter(f => !(me && f.n.toLowerCase() === me && f.key === r.key)).filter(f => {
+      const k = (f.n || f.id).toLowerCase() + '|' + f.key;
+      if (seen.has(k)) return false; seen.add(k); return true;
+    });
+  };
   let activeFriend = null;
 
   // Your own answers, kept so that opening a friend's link later can show "you and them" without a retake.
@@ -2952,10 +3003,14 @@
   $('#pairBtn').addEventListener('click', () => {
     const m = store.get('localStorage', MINE_KEY);
     if (!mineOk(m)) return;
+    const isGroup = $('#pairBtn').dataset.kind === 'group';
+    // "Add me to <group>" is their yes to joining it.
+    if (isGroup && groupCode && !joinedTo(groupCode)) joinNext = true;
     state.answers = m.answers; state.second = Array.isArray(m.second) && m.second.length === Q.length ? m.second : new Array(Q.length).fill(null);
     state.order = m.order; state.unlocked = true; save();
     renderResult(); show('s-result'); watchStats();
-    goToPair();
+    if (isGroup) lastSync.then(() => setTimeout(() => scrollToEl($('#group')), 300));
+    else goToPair();
   });
   function goToPair() {
     const el = $('#pair');
@@ -3095,8 +3150,197 @@
     activeFriend = b.dataset.id; paintPair(current);
   });
 
+  /* ---------- Groups: one link for a whole group chat or team (stored in Supabase) ----------
+     The database only allows four things: create a group, load one by its code, join it, leave it.
+     It stores first name, type and percentages. Never phone or email. Set SB_KEY to turn groups on. */
+  // Supabase project "Creator Archetype" (Singapore). The publishable key is meant to be public: the tables are locked
+  // and only the four group functions can be called with it (see _options/groups-supabase.sql).
+  const SB_URL = 'https://muxrijfvwjjspzfvlejp.supabase.co', SB_KEY = 'sb_publishable__crHIa-0x4pXcIUsghZ1IA_yL3uAKdI';
+  const GROUPS_KEY = 'wms_groups';   // groups you've joined on this phone: { code, name, id, token, sig }
+  const groupsOn = () => !!SB_KEY;
+  async function rpc(fn, args) {
+    const h = { 'Content-Type': 'application/json', apikey: SB_KEY };
+    if (/^eyJ/.test(SB_KEY)) h.Authorization = 'Bearer ' + SB_KEY;
+    const res = await fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: h, body: JSON.stringify(args) });
+    if (!res.ok) throw new Error(fn + ' ' + res.status);
+    return res.json();
+  }
+  const myGroups = () => { const g = store.get('localStorage', GROUPS_KEY); return Array.isArray(g) ? g.filter(x => x && /^[a-f0-9]{8}$/.test(x.code)) : []; };
+  const joinedTo = code => myGroups().find(x => x.code === code) || null;
+  function saveGroup(e) { const l = myGroups().filter(x => x.code !== e.code); l.unshift(e); store.set('localStorage', GROUPS_KEY, l.slice(0, 10)); }
+  const groupLink = code => SITE + '?g=' + code + '&src=group';
+  const sigOf = r => [r.key, r.side, MODE_ORDER.map(m => r.pct[m]).join('-'), elemPct(r), r.g, myFirst()].join('|');
+  let groupCode = null;      // the group on show (from a ?g= link, or the last one you joined)
+  let groupData = null;      // { code, name, members: [...] }
+  let joinNext = false;      // join the invited group once the result is ready (ticked on the form, or "Add me")
+  let groupFriends = [];     // other members, so they can be compared and shown on the grid
+  let lastSync = Promise.resolve();
+  const scrollToEl = el => { if (el && !el.hidden) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 84, behavior: reduce ? 'auto' : 'smooth' }); };
+
+  async function joinGroup(code, r) {
+    const was = joinedTo(code);
+    const res = await rpc('ca_join_group', { p_code: code, p_name: myFirst() || 'Friend', p_type: r.key, p_side: r.side,
+      p_pct: MODE_ORDER.map(m => r.pct[m]), p_e: elemPct(r), p_g: r.g || '', p_token: was ? was.token : null });
+    saveGroup({ code, name: (groupData && groupData.code === code ? groupData.name : was && was.name) || '', id: res.id, token: res.token, sig: sigOf(r) });
+  }
+  const memberAsFriend = m => {
+    const key = m.t, pct = Array.isArray(m.p) && m.p.length === 4 ? Object.fromEntries(MODE_ORDER.map((x, i) => [x, m.p[i]])) : null;
+    return { id: 'g:' + m.id, n: cleanName(m.n), key, side: MODES[m.s] && m.s !== key.split('_')[0] ? m.s : null, pct, e: m.e || null, g: m.g || '', at: 0 };
+  };
+
+  // After a result is drawn: join if they said yes, keep their entry up to date after a retake, then load and show the group.
+  async function syncGroup(r) {
+    if (!groupsOn()) return;
+    $('#grStart').hidden = false;
+    const code = groupCode || (myGroups()[0] || {}).code;
+    if (!code) { $('#group').hidden = true; return; }
+    try {
+      if (joinNext && !joinedTo(code)) { await joinGroup(code, r); joinNext = false; }
+      for (const g of myGroups()) if (g.sig !== sigOf(r)) { try { await joinGroup(g.code, r); } catch (_) {} }
+      const data = await rpc('ca_get_group', { p_code: code });
+      if (!data) { $('#group').hidden = true; return; }
+      groupData = data; groupCode = code;
+      const me = joinedTo(code);
+      if (me && me.name !== data.name) saveGroup(Object.assign({}, me, { name: data.name }));
+      groupFriends = data.members.filter(m => !me || m.id !== me.id).filter(m => SLUG[m.t]).map(memberAsFriend);
+      paintGroup(r);
+      paintPair(r);
+      paintCast(r);
+    } catch (_) {
+      $('#group').hidden = true;
+    }
+  }
+
+  function paintGroup(r) {
+    const d = groupData, me = joinedTo(d.code), sec = $('#group');
+    sec.hidden = false;
+    const people = d.members.filter(m => SLUG[m.t]);
+    $('#grTitle').textContent = d.name;
+    $('#grLead').textContent = (people.length === 1 ? '1 person' : people.length + ' people') + ' so far. ' +
+      (me ? 'Everyone with the group link sees this.' : 'You\'re not in it yet.');
+    // The mix: who leads with each way, the Fire/Water split, and the ways nobody leads with.
+    const lead = m => m.t.split('_')[0];
+    const rows = MODE_ORDER.map(w => {
+      const names = people.filter(m => lead(m) === w).map(m => me && m.id === me.id ? 'You' : cleanName(m.n) || 'Someone');
+      return '<li><b>' + MODES[w].label + '</b><span>' + (names.length ? esc(listJoin(names)) : '<span class="text-[var(--dim)]">Nobody yet</span>') + '</span></li>';
+    }).join('');
+    const fire = people.filter(m => m.t.endsWith('_spark')).length;
+    const covered = w => people.some(m => lead(m) === w || m.s === w);
+    const gaps = MODE_ORDER.filter(w => !covered(w));
+    const gapHTML = gaps.length
+      ? '<p class="sh-note gr-gap">' + icon('M12 9v4 M12 16.5h.01 M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z') + '<span>Nobody in the group is strong at ' +
+        esc(listJoin(gaps.map(w => MODES[w].label))) + '. That\'s the job to bring help in for. <a class="lnk font-semibold" href="#rec">See who can help ↓</a></span></p>'
+      : '<p class="sh-note gr-gap">' + icon('M5 12.5l4.5 4.5L19 7.5') + '<span>Between you, all four ways are covered.</span></p>';
+    $('#grMix').innerHTML = '<div class="st-h"><span>Who leads with what</span><span class="hint">' + fire + ' Fire · ' + (people.length - fire) + ' Water</span></div>' +
+      '<ul class="dlist mt-3">' + rows + '</ul>' + gapHTML;
+    // Everyone in it; tap someone to compare
+    $('#grList').innerHTML = people.map(m => {
+      const isMe = me && m.id === me.id, f = memberAsFriend(m);
+      return '<li class="castc' + (isMe ? ' me' : '') + '">' + (isMe ? '<span class="pill pill-accent you">You</span>' : '') +
+        '<span class="fig">' + charHTML(m.t, { g: m.g }) + '</span><span class="nm">' + esc(isMe ? 'You' : f.n) + '</span>' +
+        '<span class="mm">' + esc(ARCH[m.t].name) + '</span>' +
+        (isMe ? '' : '<button type="button" class="btn btn-ghost btn-sm cmp" data-id="' + esc(f.id) + '">Compare</button>') + '</li>';
+    }).join('');
+    $('#grActions').innerHTML = me
+      ? '<button type="button" class="btn btn-primary" data-g="send">Send the group link <span aria-hidden="true">→</span></button>' +
+        '<button type="button" class="btn btn-ghost" data-g="copy">Copy the link</button>' +
+        '<button type="button" class="text-btn" data-g="leave">Leave this group</button>'
+      : '<button type="button" class="btn btn-primary" data-g="join">Add me to ' + esc(d.name) + ' <span aria-hidden="true">→</span></button>';
+    $('#grNote').textContent = me ? '' : 'Your first name and type will show to everyone with the group link.';
+  }
+
+  $('#group').addEventListener('click', async e => {
+    const cmp = e.target.closest('.cmp');
+    if (cmp && current) { activeFriend = cmp.dataset.id; paintPair(current); goToPair(); return; }
+    const b = e.target.closest('[data-g]');
+    if (!b || !current || !groupData) return;
+    const act = b.dataset.g, code = groupData.code;
+    const text = 'Join ' + groupData.name + ' on Creator Archetype. Take the quiz and see what everyone in the group is:';
+    if (act === 'send') {
+      if (navigator.share) { try { await navigator.share({ text, url: groupLink(code) }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
+      window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + groupLink(code)), '_blank', 'noopener');
+    } else if (act === 'copy') {
+      try { await navigator.clipboard.writeText(text + ' ' + groupLink(code)); $('#grNote').textContent = 'Copied. Paste it into the group chat.'; }
+      catch (_) { $('#grNote').textContent = 'Your group link: ' + groupLink(code); }
+    } else if (act === 'join') {
+      b.disabled = true;
+      try { await joinGroup(code, current); await syncGroup(current); }
+      catch (_) { b.disabled = false; $('#grNote').textContent = 'That didn\'t work. Check your connection and try again.'; }
+    } else if (act === 'leave') {
+      const me = joinedTo(code); b.disabled = true;
+      try {
+        if (me) await rpc('ca_leave_group', { p_code: code, p_token: me.token });
+        store.set('localStorage', GROUPS_KEY, myGroups().filter(x => x.code !== code));
+        groupFriends = []; groupCode = null;
+        $('#group').hidden = true; paintPair(current);
+        paintCast(current);
+        shareNote('You\'ve left ' + groupData.name + '. Your result has been taken out of it.');
+      } catch (_) { b.disabled = false; $('#grNote').textContent = 'That didn\'t work. Check your connection and try again.'; }
+    }
+  });
+
+  // Start a group from your result
+  $('#grStartBtn').addEventListener('click', () => {
+    const f = $('#grForm'), open = f.hidden;
+    f.hidden = !open; $('#grStartBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) $('#grName').focus();
+  });
+  $('#grForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!current) return;
+    const name = $('#grName').value.replace(/\s+/g, ' ').trim().slice(0, 40), note = $('#grFormNote'), btn = $('#grCreate');
+    if (!name) { note.textContent = 'Give your group a name first.'; $('#grName').focus(); return; }
+    btn.disabled = true; btn.textContent = 'Creating…'; note.textContent = '';
+    try {
+      const code = await rpc('ca_create_group', { p_name: name });
+      groupData = { code, name, members: [] }; groupCode = code;
+      await joinGroup(code, current);
+      await syncGroup(current);
+      $('#grForm').hidden = true; $('#grStartBtn').setAttribute('aria-expanded', 'false');
+      note.textContent = 'Your group is ready. Send the link to the group chat.';
+      const el = $('#group');
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 84, behavior: reduce ? 'auto' : 'smooth' });
+    } catch (_) {
+      note.textContent = 'Couldn\'t create the group. Check your connection and try again.';
+    } finally { btn.disabled = false; btn.textContent = 'Create the group link'; }
+  });
+
+  // The group invite on the front page (and the tick box on the details form)
+  async function paintGroupInvite(code) {
+    try {
+      const d = await rpc('ca_get_group', { p_code: code });
+      if (!d) return;
+      groupData = d;
+      const people = d.members.filter(m => SLUG[m.t]), names = people.map(m => cleanName(m.n));
+      $('#invite').hidden = false;
+      $('#invFig').outerHTML = '<span class="inv-figs" id="invFig" aria-hidden="true">' + people.slice(-3).map(m => '<span class="inv-fig">' + charHTML(m.t, { g: m.g, eager: true }) + '</span>').join('') + '</span>';
+      $('#invEyebrow').textContent = 'You\'re invited to a group';
+      $('#invText').innerHTML = '<b>' + esc(d.name) + '</b>';
+      $('#invSub').textContent = names.length
+        ? (names.length <= 3 ? listJoin(names) : names.slice(0, 2).join(', ') + ' and ' + (names.length - 2) + ' more') + (names.length === 1 ? ' has' : ' have') + ' taken it. See where you land.'
+        : 'Be the first in the group to take it.';
+      const mine = joinedTo(code);
+      $('#gGroupName').textContent = d.name;
+      $('#gGroupOpt').hidden = !!mine;
+      const start = $('#startBtn'), pairBtn = $('#pairBtn');
+      if (mineOk(store.get('localStorage', MINE_KEY))) {
+        pairBtn.hidden = false; pairBtn.dataset.kind = 'group';
+        pairBtn.innerHTML = (mine ? 'See ' : 'Add me to ') + esc(d.name) + ' <span aria-hidden="true">→</span>';
+        start.classList.replace('btn-primary', 'btn-ghost'); start.textContent = 'Take it again';
+      } else {
+        start.innerHTML = 'Find yours <span aria-hidden="true">→</span>';
+      }
+    } catch (_) { /* group not reachable: show the normal front page */ }
+  }
+
   /* ---------- Start ---------- */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  // Opened from a group link: remember which group, then tidy the address.
+  const gq = new URLSearchParams(location.search).get('g');
+  if (groupsOn() && /^[a-f0-9]{8}$/.test(gq || '')) {
+    groupCode = gq;
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (_) {}
+  }
   // Opened from a friend's link: remember them, then tidy the address so a reload or re-share doesn't carry their details.
   const invited = readFriendLink();
   if (invited) {
@@ -3104,8 +3348,14 @@
     try { history.replaceState(null, '', location.pathname + location.hash); } catch (_) {}
   }
   document.getElementById('year').textContent = new Date().getFullYear();
-  if (state.unlocked && complete()) { renderResult(); show('s-result'); watchStats(); if (invited) goToPair(); }
-  else { document.body.dataset.s = 'intro'; hud('s-intro'); if (invited) paintInvite(invited); }
+  if (state.unlocked && complete()) {
+    renderResult(); show('s-result'); watchStats();
+    if (invited) goToPair();
+    else if (groupCode) lastSync.then(() => setTimeout(() => scrollToEl($('#group')), 300));
+  } else {
+    document.body.dataset.s = 'intro'; hud('s-intro');
+    if (invited) paintInvite(invited); else if (groupCode) paintGroupInvite(groupCode);
+  }
 })();
 </script>
 </body>
