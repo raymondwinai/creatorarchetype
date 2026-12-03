@@ -604,7 +604,8 @@
   /* Three answers to your inner voice (inside What to avoid) */
   .v3{ margin-top:14px; padding-top:12px; border-top:1px solid var(--hair); display:grid; gap:8px; }
   .v3 .v3-i{ font-size:14px; line-height:1.5; color:var(--mute); }
-  .v3 p{ display:grid; grid-template-columns:86px minmax(0,1fr); gap:10px; font-size:15px; line-height:1.5; color:var(--mute); }
+  .v3 p{ display:grid; grid-template-columns:118px minmax(0,1fr); gap:10px; font-size:15px; line-height:1.5; color:var(--mute); }
+  @media (max-width:479px){ .v3 p{ grid-template-columns:minmax(0,1fr); gap:2px; } }
   .v3 b{ font:600 10.5px/1.9 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--dim); }
   .v3 p.st{ padding:8px 10px; margin:2px -10px 0; border-radius:12px; background:var(--accent-soft); color:var(--ink); }
   .v3 p.st b{ color:var(--accent-ink); }
@@ -2217,7 +2218,7 @@
     offIntro: 'The parts of you that got praised became your personality. The parts that didn\'t went out of sight. Both shape your content.',
     offSign: ['The warning sign:', 'If making your own content feels flat, you might be playing an older version of yourself.'],
     offSell: ['On selling:', 'If selling makes you feel sleazy, that\'s worth looking at. It isn\'t a reason never to sell.'],
-    voiceIntro: 'When the voice in your head gets loud, you can puff up, shrink, or stay steady. Only steady gets you posting.',
+    voiceIntro: 'When the voice in your head gets loud, you can get overconfident, doubt yourself, or stay balanced. Only balanced gets you posting.',
     standIntro: 'Most topics have been covered already. You stand out in one of three ways: a new twist, saying what others won\'t, or saying it better.',
     growIntro: 'There are four ways to grow: wider (more topics or formats), deeper (more specialist), climbing (bigger stages) or changing direction.',
     growChange: ['If you ever change direction completely:', 'Change privately first. Tell the story of what changed before you teach the new thing. Learn in public and say you\'re learning. Losing some followers means a better fit, not failure.'],
@@ -3165,11 +3166,11 @@
     const row = (ic, title, text, ins, insLabel, extra, after) => '<div class="tri-row"><span class="tri-ic" aria-hidden="true">' + icon(AV_IC[ic]) + '</span><div>' +
       (extra ? '<div class="flex items-center gap-3"><h3 class="t-card">' + title + '</h3>' + extra + '</div>' : '<h3 class="t-card">' + title + '</h3>') +
       '<p class="body mt-1.5">' + text + '</p>' + (ins ? '<p class="ins"><b>' + (insLabel || 'Instead') + '</b>' + ins + '</p>' : '') + (after || '') + '</div></div>';
-    // Three answers to their own inner voice: puffed up, shrunk, steady.
+    // Three answers to their own inner voice: overconfident, self-doubt, balanced (Raymond's choice of words over the book's).
     const v = DEEPER[r.key].voice[r.imp];
     const v3 = '<div class="v3"><p class="v3-i" style="display:block">' + esc(DEEPER_SHARED.voiceIntro) + '</p>' +
-      '<p><b>Puffed up</b><span>“' + esc(v[0]) + '”</span></p><p><b>Shrunk</b><span>“' + esc(v[1]) + '”</span></p>' +
-      '<p class="st"><b>Steady</b><span>“' + esc(v[2]) + '”</span></p></div>';
+      '<p><b>Overconfident</b><span>“' + esc(v[0]) + '”</span></p><p><b>Self-doubt</b><span>“' + esc(v[1]) + '”</span></p>' +
+      '<p class="st"><b>Balanced</b><span>“' + esc(v[2]) + '”</span></p></div>';
     return [
       row('blind', esc(bl[1]), esc(bl[2]), esc(BLIND_FIX[r.key])),
       row('copy', 'Copying ' + esc(opp.name), esc(a.dont) + ' ' + esc(opp.name) + ', like ' + esc(listJoin(opp.like)) + ', is great at that. It\'s just not your style.', '', '',
