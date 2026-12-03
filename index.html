@@ -208,7 +208,8 @@
     .vf .tl, .vf .tr{ top:80px; } .vf .tl, .vf .bl{ left:22px; } .vf .tr, .vf .br{ right:22px; } .vf .bl, .vf .br{ bottom:22px; }
     .hud{ top:86px; left:56px; right:56px; font-size:11.5px; }
   }
-  body[data-s="result"] .stage, body[data-s="result"] .vf i, body[data-s="result"] .hud{ opacity:0; visibility:hidden; }
+  body[data-s="result"] .stage, body[data-s="result"] .vf i, body[data-s="result"] .hud,
+  body[data-s="playbook"] .stage, body[data-s="playbook"] .vf i, body[data-s="playbook"] .hud{ opacity:0; visibility:hidden; }
   /* The intro scrolls, so there the viewfinder frames the first screen and scrolls away with it. */
   body[data-s="intro"] .vf i, body[data-s="intro"] .hud{ position:absolute; }
   body[data-s="intro"] .vf .bl, body[data-s="intro"] .vf .br{ bottom:auto; top:calc(100svh - 34px); }
@@ -611,7 +612,27 @@
   .foot-c{ font-size:12.5px; color:var(--dim); }
 
   /* ---------- THE CREATOR PLAYBOOK ($47) ---------- */
-  .pb-wrap{ margin-top:120px; padding-top:56px; border-top:1px solid rgba(224,145,58,.35); scroll-margin-top:84px; }
+  .pb-solo{ padding-top:28px; }
+  .pb-hello{ margin:0 auto 18px; max-width:46ch; font-size:15px; line-height:1.55; color:var(--mute); }
+  .pb-hello b{ color:var(--ink); font-weight:600; }
+  /* The small Playbook card on the result */
+  #playbook{ scroll-margin-top:84px; }
+  .pbc{ display:grid; grid-template-columns:96px minmax(0,1fr); gap:18px; align-items:center; padding:20px; border-radius:24px;
+    border:1px solid rgba(224,145,58,.42); background:var(--glow), var(--card); box-shadow:var(--lift-2); color:var(--ink); text-decoration:none;
+    transition:transform .35s var(--spring), border-color .2s ease; }
+  @media (min-width:768px){ .pbc{ grid-template-columns:140px minmax(0,1fr); gap:26px; padding:26px; } }
+  .pbc:hover{ transform:translateY(-3px); border-color:var(--accent); }
+  .pbc:active{ transform:scale(.985); }
+  .pbc:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:4px; }
+  .pbc-fig{ position:relative; display:block; height:132px; overflow:hidden; border-radius:16px; background:#0e0d0c; border:1px solid var(--hair); }
+  @media (min-width:768px){ .pbc-fig{ height:180px; } }
+  .pbc-fig img{ position:absolute; left:50%; bottom:0; height:94%; width:auto; max-width:none; transform:translateX(-50%); }
+  .pbc-txt{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-width:0; }
+  .pbc .pb-pill{ padding:6px 11px; font-size:10px; letter-spacing:.1em; }
+  .pbc-h{ font:500 clamp(19px,2.6vw,26px)/1.2 var(--display); letter-spacing:-.02em; text-wrap:balance; }
+  .pbc-h span{ color:var(--accent-ink); }
+  .pbc-p{ font-size:14.5px; line-height:1.55; color:var(--mute); }
+  .pbc-go{ font-size:15px; font-weight:600; color:var(--accent-ink); }
   .pb-center{ text-align:center; }
   .pb-center .lead, .pb-center .body{ margin-inline:auto; max-width:60ch; }
   .pb-pill{ display:inline-flex; align-items:center; gap:9px; padding:8px 16px; border-radius:980px; border:1px solid rgba(224,145,58,.45); background:rgba(224,145,58,.08);
@@ -989,6 +1010,7 @@
   @media (min-width:1024px){ .offers{ grid-template-columns:repeat(3, minmax(0,1fr)); align-items:stretch; } }
   .offer{ display:flex; flex-direction:column; padding:24px; }
   .offer .pill{ align-self:flex-start; }
+  .offer.compact .why{ display:none; }
   .offer-k{ font:600 10.5px/1.2 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
   .offer .why li{ font-size:14.5px; }
   .offer-cta{ margin-top:auto; padding-top:20px; }
@@ -1224,37 +1246,12 @@
       <ol class="try-list mt-6">
         <li><div><b>Read it top to bottom, once.</b><span>If a line doesn't sound like you, skip it. You know yourself better than any quiz.</span></div></li>
         <li><div><b>Make your first post this week.</b><span>It's in Start here, at the top of Your plan. Rough is fine.</span></div></li>
-        <li><div><b>Ask your one question before every post.</b><span>It's in your winning strategy. It catches your blind spot before your audience does.</span></div></li>
+        <li><div><b>Ask one question before every post.</b><span><span id="useAsk"></span> It catches your blind spot before your audience does.</span></div></li>
         <li><div><b>Show it to whoever helps you.</b><span>An editor, a friend or your team. "Who to lean on" tells them what to take off your plate.</span></div></li>
         <li><div><b>Come back in a month.</b><span>Open your saved link to see your plan again. As you practise, your strength can change, so take the quiz again and see what moved.</span></div></li>
       </ol>
       <p class="hint mt-5">Wondering how we worked out your type? It's in <a class="lnk font-semibold" href="#about">Why this works</a>, near the end.</p>
     </section>
-
-    <!-- Keep your result: their own link, and a PDF of the plan -->
-    <div class="card card-pad mt-4" id="keepCard">
-      <h3 class="t-card">Keep your result</h3>
-      <p class="body mt-1">This link is yours. Bookmark it, or save it somewhere safe. We keep improving the results, so your link always shows the newest version of yours.</p>
-      <p class="keep-link mt-4" id="myLinkText"></p>
-      <div class="flex flex-wrap items-center gap-3 mt-4">
-        <button type="button" class="btn btn-primary" id="pdfBtn">Download my plan (PDF)</button>
-        <button type="button" class="btn btn-ghost" id="copyMine">Copy my link</button>
-      </div>
-      <p class="hint mt-3" id="keepNote" aria-live="polite"></p>
-      <div class="hist mt-6" id="histBox" hidden>
-        <div class="eyebrow">Your results on this phone</div>
-        <ul class="hist-list mt-3" id="histList"></ul>
-      </div>
-      <details class="cmp mt-5" id="cmpBox">
-        <summary>Have an older result link? Compare it<i aria-hidden="true"></i></summary>
-        <div class="cmp-row field !mb-0 mt-3">
-          <label for="cmpIn" class="sr-only">Your older result link</label>
-          <input type="url" id="cmpIn" placeholder="Paste your old link here" autocomplete="off" inputmode="url" />
-          <button type="button" class="btn btn-ghost" id="cmpBtn">Compare</button>
-        </div>
-        <p class="hint mt-2" id="cmpNote" aria-live="polite"></p>
-      </details>
-    </div>
 
     <!-- Part 1 -->
     <div class="part-h" id="part-you">
@@ -1419,6 +1416,31 @@
       <div class="card card-pad mt-4 overflow-x-auto" id="prCompare"></div>
     </section>
 
+    <!-- Keep your result: their own link, and a PDF of the plan -->
+    <div class="card card-pad mt-6" id="keepCard">
+      <h3 class="t-card">Keep your result</h3>
+      <p class="body mt-1">This link is yours. Bookmark it, or save it somewhere safe. We keep improving the results, so your link always shows the newest version of yours.</p>
+      <p class="keep-link mt-4" id="myLinkText"></p>
+      <div class="flex flex-wrap items-center gap-3 mt-4">
+        <button type="button" class="btn btn-primary" id="pdfBtn">Download my plan (PDF)</button>
+        <button type="button" class="btn btn-ghost" id="copyMine">Copy my link</button>
+      </div>
+      <p class="hint mt-3" id="keepNote" aria-live="polite"></p>
+      <div class="hist mt-6" id="histBox" hidden>
+        <div class="eyebrow">Your results on this phone</div>
+        <ul class="hist-list mt-3" id="histList"></ul>
+      </div>
+      <details class="cmp mt-5" id="cmpBox">
+        <summary>Have an older result link? Compare it<i aria-hidden="true"></i></summary>
+        <div class="cmp-row field !mb-0 mt-3">
+          <label for="cmpIn" class="sr-only">Your older result link</label>
+          <input type="url" id="cmpIn" placeholder="Paste your old link here" autocomplete="off" inputmode="url" />
+          <button type="button" class="btn btn-ghost" id="cmpBtn">Compare</button>
+        </div>
+        <p class="hint mt-2" id="cmpNote" aria-live="polite"></p>
+      </details>
+    </div>
+
     <!-- Part 2 -->
     <div class="part-h" id="part-watch">
       <span class="part-n">Part 2 of 3</span>
@@ -1430,6 +1452,7 @@
     <section class="rsec" id="avoid" aria-labelledby="avTitle">
       <div class="eyebrow">What to avoid</div>
       <h2 class="t-large mt-2" id="avTitle">The habits that slow you down</h2>
+      <p class="lead mt-3" id="avTease"></p>
       <div class="card tri mt-6" id="avList"></div>
     </section>
 
@@ -1437,6 +1460,7 @@
     <section class="rsec" id="push" aria-labelledby="pbTitle">
       <div class="eyebrow">When people push back</div>
       <h2 class="t-large mt-2" id="pbTitle">Sort the comment first, then decide.</h2>
+      <p class="lead mt-3" id="pbTease"></p>
       <div class="card card-pad mt-6"><ul class="dlist pb-sort" id="pbSort"></ul></div>
       <div class="dgrid mt-4" id="pbBoxes"></div>
       <div class="card card-pad mt-4">
@@ -1451,6 +1475,7 @@
     <section class="rsec" id="privacy" aria-labelledby="pvTitle">
       <div class="eyebrow">What to share</div>
       <h2 class="t-large mt-2" id="pvTitle">Decide what stays private, on purpose.</h2>
+      <p class="lead mt-3" id="pvTease"></p>
       <div class="dgrid mt-6" id="pvBoxes"></div>
       <div class="card card-pad mt-4">
         <h3 class="t-card">The side you keep offline</h3>
@@ -1558,80 +1583,17 @@
 
     </div>
 
-    <!-- The Creator Archetype Playbook ($47): what it adds to the free result, what's inside, how it works, the buy card and questions.
-         Until PLAYBOOK.url is set, the button adds them to the early list (a Lead Tracker row) instead of going to checkout. -->
-    <section class="pb-wrap" id="playbook" aria-labelledby="pbHead">
-      <div class="rcol pb-center">
-        <span class="pb-pill"><i></i>Creator Archetype Playbook · $47</span>
-        <h2 class="pb-h" id="pbHead">Your result says who you are. <span>Your Playbook shows you what to do with it.</span></h2>
-        <p class="lead mt-5" id="pbLead"></p>
-      </div>
-
-      <div class="rcol pb-center pb-block">
-        <div class="eyebrow">Who it's for</div>
-        <h3 class="pb-h2">For anyone who knows they should post, <span>but keeps putting it off</span></h3>
-        <p class="lead mt-4">If you've tried copying other creators and it never felt like you, or you start strong and stop after a week, this is for you. Your Playbook shows you what to post, how to film it and what to say, in a way that fits how you're built. One small step a day.</p>
-      </div>
-
-      <div class="pb-block">
-        <div class="rcol pb-center">
-          <div class="eyebrow">What's inside</div>
-          <h3 class="pb-h2">Your type, <span>turned into a plan you can follow</span></h3>
-          <p class="body mt-3">Written for your type and your topic. Nothing generic.</p>
-        </div>
-        <div class="pb-mock" id="pbMock" aria-hidden="true"></div>
-        <div class="pb-cards">
-          <article class="pb-card"><span class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M9 14l2 2 4-4"/></svg></span><h4>30 days, guided</h4><p>One short lesson a day for your type: what to post, how to film it, and what to do when a post flops.</p></article>
-          <article class="pb-card"><span class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span><h4>Scripts and hooks</h4><p id="pbScripts"></p></article>
-          <article class="pb-card"><span class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3"/><path d="M4 13h16"/></svg></span><h4>Your type at work</h4><p>How to sell, price and get help around your type, plus how to quiet your inner voice and the money story that holds you back.</p></article>
-        </div>
-        <p class="pb-plus"><b>Plus</b> a monthly retake that shows what moved, everything saved to your account, and a live Q&amp;A every month.</p>
-      </div>
-
-      <div class="pb-block">
-        <div class="rcol pb-center">
-          <div class="eyebrow">How it works</div>
-          <h3 class="pb-h2">From your result to your Playbook <span>in a minute</span></h3>
-        </div>
-        <ol class="pb-steps">
-          <li class="done"><span class="pb-n">1</span><h4>Take the free quiz <span class="pb-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Done</span></h4><p>You've done this part. Your type is saved.</p></li>
-          <li><span class="pb-n">2</span><h4>Check out securely</h4><p>$47, paid once. No subscription, nothing to cancel.</p></li>
-          <li><span class="pb-n">3</span><h4>Open your Playbook</h4><p>It opens straight away and is saved to your account, so you can come back any time.</p></li>
-        </ol>
-      </div>
-
-      <div class="pb-block">
-        <div class="pb-buy">
-          <div class="pb-buy-main">
-            <div class="eyebrow">Creator Archetype Playbook</div>
-            <h3 class="pb-h2 !mt-2" id="pbBuyH"></h3>
-            <p class="body mt-3" id="pbBuyP"></p>
-            <div class="pb-price"><b>$47</b><span>USD, one-off</span></div>
-            <button type="button" class="btn btn-primary btn-wide join-btn mt-5" id="pbBtn"></button>
-            <p class="hint mt-3 text-center" id="pbNote" aria-live="polite"></p>
-            <ul class="pb-facts">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>$47 one-off</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>Opens instantly</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6z"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>Your answers stay private</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Free updates</li>
-            </ul>
-          </div>
-          <div class="pb-buy-side" aria-hidden="true">
-            <span class="pb-side-fig" id="pbFig"></span>
-            <div class="eyebrow">Made for you</div>
-            <p id="pbSide"></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="rcol pb-block">
-        <div class="pb-center">
-          <div class="eyebrow">Questions</div>
-          <h3 class="pb-h2">About your Playbook</h3>
-          <p class="body mt-3">Everything you might want to know before you get yours.</p>
-        </div>
-        <div class="pb-faq mt-8" id="pbFaq"></div>
-      </div>
+    <!-- The Playbook on the result: a small card. The full page is its own screen (?go=playbook, or /playbook) so it can be shared -->
+    <section class="rsec" id="playbook" aria-labelledby="pbcTitle">
+      <a class="pbc" id="pbCard" href="./?go=playbook">
+        <span class="pbc-fig" id="pbcFig" aria-hidden="true"></span>
+        <span class="pbc-txt">
+          <span class="pb-pill"><i></i>Creator Archetype Playbook · $47</span>
+          <span class="pbc-h" id="pbcTitle">Your result says who you are. <span>Your Playbook shows you what to do with it.</span></span>
+          <span class="pbc-p" id="pbcP"></span>
+          <span class="pbc-go">See what's inside <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
     </section>
 
     <!-- Your next step: three ways to start, side by side -->
@@ -1737,6 +1699,90 @@
       </div>
     </div>
     <div class="mt-6 text-center"><button type="button" class="text-btn" id="retake">Take the quiz again</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE PLAYBOOK: its own page, so it can be shared (creatorarchetype.com/playbook).
+     Personal when we know their type (from the link or this phone); otherwise the free quiz is step 1. ============ -->
+<section id="s-playbook" class="screen" hidden>
+  <div class="wrap pt-8 md:pt-12 pb-20">
+    <div class="rcol"><a class="lnk text-[14px] font-semibold" id="pbBack" href="./">← Back</a></div>
+    <!-- What it adds to the free result, what's inside, how it works, the buy card and questions.
+         Until PLAYBOOK.url is set, the button adds them to the early list (a Lead Tracker row) instead of going to checkout. -->
+    <div class="pb-solo" id="pbPage">
+      <div class="rcol pb-center">
+        <p class="pb-hello" id="pbHello" hidden></p>
+        <span class="pb-pill"><i></i>Creator Archetype Playbook · $47</span>
+        <h1 class="pb-h" id="pbHead" tabindex="-1" data-focus>Your result says who you are. <span>Your Playbook shows you what to do with it.</span></h1>
+        <p class="lead mt-5" id="pbLead"></p>
+      </div>
+
+      <div class="rcol pb-center pb-block">
+        <div class="eyebrow">Who it's for</div>
+        <h3 class="pb-h2">For anyone who knows they should post, <span>but keeps putting it off</span></h3>
+        <p class="lead mt-4">If you've tried copying other creators and it never felt like you, or you start strong and stop after a week, this is for you. Your Playbook shows you what to post, how to film it and what to say, in a way that fits how you're built. One small step a day.</p>
+      </div>
+
+      <div class="pb-block">
+        <div class="rcol pb-center">
+          <div class="eyebrow">What's inside</div>
+          <h3 class="pb-h2">Your type, <span>turned into a plan you can follow</span></h3>
+          <p class="body mt-3">Written for your type and your topic. Nothing generic.</p>
+        </div>
+        <div class="pb-mock" id="pbMock" aria-hidden="true"></div>
+        <div class="pb-cards">
+          <article class="pb-card"><span class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M9 14l2 2 4-4"/></svg></span><h4>30 days, guided</h4><p>One short lesson a day for your type: what to post, how to film it, and what to do when a post flops.</p></article>
+          <article class="pb-card"><span class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span><h4>Scripts and hooks</h4><p id="pbScripts"></p></article>
+          <article class="pb-card"><span class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3"/><path d="M4 13h16"/></svg></span><h4>Your type at work</h4><p>How to sell, price and get help around your type, plus how to quiet your inner voice and the money story that holds you back.</p></article>
+        </div>
+        <p class="pb-plus"><b>Plus</b> a monthly retake that shows what moved, and a live Q&amp;A every month.</p>
+      </div>
+
+      <div class="pb-block">
+        <div class="rcol pb-center">
+          <div class="eyebrow">How it works</div>
+          <h3 class="pb-h2">From your result to your Playbook <span>in a minute</span></h3>
+        </div>
+        <ol class="pb-steps">
+          <li class="done" id="pbStep1"><span class="pb-n">1</span><h4>Take the free quiz <span class="pb-done" id="pbStep1Done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Done</span></h4><p id="pbStep1P">You've done this part. Your type is saved.</p></li>
+          <li><span class="pb-n">2</span><h4>Check out securely</h4><p>$47, paid once. No subscription, nothing to cancel.</p></li>
+          <li><span class="pb-n">3</span><h4>Open your Playbook</h4><p id="pbStep3P"></p></li>
+        </ol>
+      </div>
+
+      <div class="pb-block">
+        <div class="pb-buy">
+          <div class="pb-buy-main">
+            <div class="eyebrow">Creator Archetype Playbook</div>
+            <h3 class="pb-h2 !mt-2" id="pbBuyH"></h3>
+            <p class="body mt-3" id="pbBuyP"></p>
+            <div class="pb-price"><b>$47</b><span>USD, one-off</span></div>
+            <button type="button" class="btn btn-primary btn-wide join-btn mt-5" id="pbBtn"></button>
+            <p class="hint mt-3 text-center" id="pbNote" aria-live="polite"></p>
+            <ul class="pb-facts" id="pbFacts">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>$47 one-off</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg>Opens instantly</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6z"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>Your answers stay private</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Free updates</li>
+            </ul>
+          </div>
+          <div class="pb-buy-side" aria-hidden="true">
+            <span class="pb-side-fig" id="pbFig"></span>
+            <div class="eyebrow">Made for you</div>
+            <p id="pbSide"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rcol pb-block">
+        <div class="pb-center">
+          <div class="eyebrow">Questions</div>
+          <h3 class="pb-h2">About your Playbook</h3>
+          <p class="body mt-3">Everything you might want to know before you get yours.</p>
+        </div>
+        <div class="pb-faq mt-8" id="pbFaq"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -2353,14 +2399,14 @@
   const aName = key => (/^[AEIOU]/.test(shortName(key)) ? 'an ' : 'a ') + shortName(key);
   // You in a sentence: who they are in one line, with the key phrases in bold (**like this**).
   const SENTENCE = {
-    talk_spark: 'You are built to **light up a room and a camera**, to think out loud, to **turn small moments into a show**, and to **win people over with energy, not polish**.',
+    talk_spark: 'You are built to **turn small moments into a show**, and to **win people over with energy, not polish**.',
     talk_steady: 'You are built to **make one person feel heard**, to ask the question nobody asks, to **go deep instead of loud**, and to **earn trust one honest story at a time**.',
-    write_spark: 'You are built to **say what everyone\'s thinking, first**, to take a clear side, to **turn strong opinions into sharp words**, and to **start the conversation others join**.',
-    write_steady: 'You are built to **put into words what people only feel**, to notice the small truths, to **write the line people save**, and to **let one good idea do the work of ten**.',
-    show_spark: 'You are built to **think in shots**, to **show before you tell**, to move fast when an idea is real, and to **make things people can\'t scroll past**.',
-    show_steady: 'You are built to **notice light, colour and detail**, to give your feed **a mood people know at a glance**, to say more with less, and to **build trust with calm, beautiful work**.',
-    teach_spark: 'You are built to **make people want to act now**, to turn what you know into energy, to **push people past their excuses**, and to **lead from the front**.',
-    teach_steady: 'You are built to **make the confusing parts clear**, to break big ideas into steps, to **teach so well people save it**, and to **become the go-to person in your field**.'
+    write_spark: 'You are built to **take a clear side**, to **turn strong opinions into sharp words**, and to **start the conversation others join**.',
+    write_steady: 'You are built to **notice the small truths**, to **write the line people save**, and to **let one good idea do the work of ten**.',
+    show_spark: 'You are built to **show before you tell**, to **move fast when an idea is real**, and to **turn a plain moment into a shot people remember**.',
+    show_steady: 'You are built to **see beauty in ordinary moments**, to **say more with less**, and to **build trust with calm, beautiful work**.',
+    teach_spark: 'You are built to **lead from the front**, to **turn a pep talk into a plan**, and to **get people moving today, not someday**.',
+    teach_steady: 'You are built to **teach so well people save it**, to **make hard things feel simple**, and to **become the go-to person in your field**.'
   };
   const boldMarks = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
   // Try this: three things to do this week, aimed at each type's blind spot.
@@ -3229,7 +3275,7 @@
 
   /* ---------- Folds: the long result sections show their heading and first line, with "Read more" for the rest ----------
      [section id, how many of its first children stay open]. Everything after that moves into a hidden body. */
-  const FOLDS = [['stage', 3], ['second', 2], ['work', 3], ['express', 3], ['zones', 3], ['avoid', 2], ['push', 2], ['privacy', 2], ['ai', 3],
+  const FOLDS = [['use', 2], ['stage', 3], ['second', 2], ['work', 3], ['express', 3], ['zones', 3], ['avoid', 3], ['push', 3], ['privacy', 3], ['ai', 3],
                  ['strategy', 3], ['formats', 3], ['roadmap', 3], ['growth', 3], ['about', 3]];
   FOLDS.forEach(([id, keep]) => {
     const sec = document.getElementById(id);
@@ -3252,7 +3298,7 @@
   });
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const NAMES = { 's-intro': 'intro', 's-quiz': 'quiz', 's-gate': 'gate', 's-result': 'result' };
+  const NAMES = { 's-intro': 'intro', 's-quiz': 'quiz', 's-gate': 'gate', 's-result': 'result', 's-playbook': 'playbook' };
 
   function show(id) {
     screens.forEach(s => { s.hidden = (s.id !== id); });
@@ -3520,7 +3566,13 @@
     }
     joinNext = !!(groupCode && !$('#gGroupOpt').hidden && $('#fGroup').checked);
     state.unlocked = true; save();
-    renderResult(true); show('s-result'); watchStats();
+    renderResult(true);
+    if (buying()) {
+      try { sessionStorage.removeItem(BUY_KEY); } catch (_) {}
+      openPlaybook(false);
+      return;
+    }
+    show('s-result'); watchStats();
   });
 
   /* ---------- Result ---------- */
@@ -3680,7 +3732,8 @@
   }
 
   /* ---------- What to post: the example screens ---------- */
-  const hookHTML = t => esc(t).replace(/\[(.+?)\]/g, '<span class="blank" data-ph="$1">$1</span>');
+  const PH_LABEL = { topic: 'your topic' };   // how an empty blank reads
+  const hookHTML = t => esc(t).replace(/\[(.+?)\]/g, (_, ph) => '<span class="blank" data-ph="' + ph + '">' + (PH_LABEL[ph] || ph) + '</span>');
   const RAIL = '<span class="mk-rail" aria-hidden="true">' + [
     'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
     'M4 5h16v11H9l-5 4z',
@@ -3770,7 +3823,7 @@
     const BTN = { offCh: '#chJoin', offCoach: '#coachBtn', offCore: '#stripJoin' };
     order.forEach(id => {
       const on = id === leadId, c = document.getElementById(id), b = $(BTN[id]);
-      c.classList.toggle('glow', on); c.classList.toggle('float', on);
+      c.classList.toggle('glow', on); c.classList.toggle('float', on); c.classList.toggle('compact', !on);
       c.querySelector('.pill').className = 'pill ' + (on ? 'pill-accent' : 'pill-grey');
       b.classList.toggle('btn-primary', on); b.classList.toggle('btn-ghost', !on);
     });
@@ -3782,6 +3835,9 @@
 
   /* ---------- The Creator Archetype Playbook ($47). Set the checkout link here when it's live; until then the button joins the early list ---------- */
   const PLAYBOOK = { name: 'Creator Archetype Playbook', price: 47, url: '' };
+  const pbSvg = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const PB_IC = { check: pbSvg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), bolt: pbSvg('<path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/>'),
+                  lock: pbSvg('<path d="M6 11h12v9H6z"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>'), refresh: pbSvg('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>') };
   const PB_KEY = 'wms_playbook_list';
   let pbJoinedNow = false;
   const pbJoined = () => pbJoinedNow || !!store.get('localStorage', PB_KEY);
@@ -3789,41 +3845,76 @@
     ['What is the Creator Archetype Playbook?', 'A step-by-step guide built on your creator type. It takes what your free result says about you and turns it into 30 days of posts, scripts and habits you can actually follow.'],
     ['What\'s inside?', '30 days of short lessons for your type, 30 post ideas with ready-to-film hooks, how to sell, price and get help around your type, a monthly retake that shows what moved, and a live Q&A every month.'],
     ['How is it different from my free result?', 'Your free result tells you who you are as a creator. The Playbook tells you what to do with it, day by day, with scripts written for your type and your topic.'],
-    ['How quickly do I get it?', 'Straight away. It opens the moment you pay, and the link is sent to your email so you can always find it.'],
-    ['Can I come back to it later?', 'Yes. It\'s saved to your account. Log in with your email on any phone or laptop.'],
+    ['How quickly do I get it?', 'It\'s launching soon. Join the early list and we\'ll email you the moment it opens, at the launch price.'],
+    ['Can I come back to it later?', 'Yes. It\'s yours to keep, and the link is sent to your email so you can open it on any phone or laptop.'],
     ['How much is it?', '$47 USD, paid once. No subscription, nothing to cancel.'],
+    ['Do I need to take the quiz first?', 'Yes, and it\'s free. Your Playbook is written for your creator type, so the 15 quick questions come first. It takes about 3 minutes.'],
     ['Do I have to be on camera?', 'No. If you\'d rather not show your face, your Playbook uses voiceovers, text videos and B-roll, and helps you build up to the camera only if you want to.'],
     ['What if my type changes?', 'Take the quiz again any time. Your Playbook updates to your new type for free.']
   ];
   $('#pbFaq').innerHTML = PB_FAQ.map(q => '<details><summary>' + esc(q[0]) + '<i aria-hidden="true"></i></summary><p class="a">' + esc(q[1]) + '</p></details>').join('');
+  // The small card on the result.
+  function paintPbCard(r) {
+    $('#pbcFig').innerHTML = charHTML(r.key, { g: r.g });
+    $('#pbcP').textContent = '30 days of posts, scripts and habits, made for ' + r.a.name + '. $47, one-off.';
+    $('#pbCard').href = './?go=playbook&r=' + resultCode() + (topic ? '&about=' + encodeURIComponent(topic) : '');
+  }
+  // The Playbook page. r is their result if we know it (from the link or this phone), or null for someone who hasn't taken the quiz.
+  let pbR = null;
   function paintPlaybook(r) {
-    const a = r.a, tp = (() => { try { return topic || ''; } catch (_) { return ''; } })();
-    $('#pbLead').textContent = 'Your free result shows how you\'re built. The Playbook turns it into 30 days of posts, scripts and habits made for ' + a.name +
-      ', so you\'re never stuck on what to post.';
+    pbR = r;
+    const tp = (() => { try { return topic || ''; } catch (_) { return ''; } })();
+    const name = r ? r.a.name : '';
+    $('#pbLead').textContent = 'Your free result shows how you\'re built. The Playbook turns it into 30 days of posts, scripts and habits made for ' +
+      (r ? name : 'your creator type') + ', so you\'re never stuck on what to post.';
+    $('#pbHello').hidden = !r;
+    if (r) $('#pbHello').innerHTML = 'Made for you: <b>' + esc(name) + '</b>' + (r.side ? ', with your ' + esc(MODES[r.side].label.toLowerCase()) + ' strength' : '') + '.';
     paintPbScripts(r, tp);
     $('#pbBuyH').textContent = 'Get your Playbook';
-    $('#pbBuyP').textContent = 'Made for ' + a.name + (r.side ? ', with your ' + MODES[r.side].label.toLowerCase() + ' strength built in' : '') + '. Short lessons, real scripts, one step a day.';
-    $('#pbSide').textContent = a.name + '\'s Playbook. Day 1 of 30.';
-    $('#pbFig').innerHTML = charHTML(r.key, { g: r.g });
+    $('#pbBuyP').textContent = r ? 'Made for ' + name + (r.side ? ', with your ' + MODES[r.side].label.toLowerCase() + ' strength built in' : '') + '. Short lessons, real scripts, one step a day.'
+      : 'It\'s written for your creator type, so we start with the free quiz: 15 quick questions, about 3 minutes. Then your Playbook is made for your result.';
+    $('#pbSide').textContent = r ? name + '\'s Playbook. Day 1 of 30.' : 'Your character, your type, your plan.';
+    const showKey = r ? r.key : 'talk_steady', g = r ? r.g : '';
+    $('#pbFig').innerHTML = charHTML(showKey, { g: g });
     const page = (cls, k, t, fig) => '<div class="pb-page ' + cls + '"><div class="k">' + esc(k) + '</div><div class="t">' + esc(t) + '</div>' +
       (fig ? '<span class="fig">' + fig + '</span>' : '<span class="ln"></span><span class="ln"></span><span class="ln s"></span><span class="ln"></span><span class="ln s"></span>') + '</div>';
-    $('#pbMock').innerHTML = page('l', 'Day 7', 'When a post flops') + page('r', 'Scripts', '30 hooks for you') + page('c', 'Your Playbook', a.name, charHTML(r.key, { g: r.g }));
+    $('#pbMock').innerHTML = page('l', 'Day 7', 'When a post flops') + page('r', 'Scripts', '30 hooks for you') + page('c', 'Your Playbook', r ? name : 'Made for your type', charHTML(showKey, { g: g }));
+    // Step 1: done if we know their type, otherwise it's the quiz.
+    $('#pbStep1').classList.toggle('done', !!r);
+    $('#pbStep1Done').hidden = !r;
+    $('#pbStep1P').textContent = r ? 'You\'ve done this part. Your type is saved.' : '15 quick questions, about 3 minutes. Your Playbook is written for your type.';
+    $('#pbStep3P').textContent = PLAYBOOK.url ? 'It opens straight away, and the link is sent to your email so you can come back any time.'
+      : 'It\'s launching soon. People on the early list get it first, at the launch price.';
+    $('#pbFacts').innerHTML = (PLAYBOOK.url ? [['check', '$47 one-off'], ['bolt', 'Opens instantly'], ['lock', 'Your answers stay private'], ['refresh', 'Free updates']]
+      : [['check', '$47 one-off'], ['bolt', 'Launch price'], ['lock', 'Your answers stay private'], ['refresh', 'Made for your type']])
+      .map(f => '<li>' + PB_IC[f[0]] + esc(f[1]) + '</li>').join('');
+    $('#pbBack').textContent = r ? '← Your free result' : '← Creator Archetype Quiz';
+    $('#pbHead').innerHTML = r ? 'Your result says who you are. <span>Your Playbook shows you what to do with it.</span>'
+      : 'Find out what kind of creator you are. <span>Then get the plan made for it.</span>';
     paintPbBtn();
   }
   function paintPbScripts(r, tp) {
-    $('#pbScripts').textContent = '30 post ideas with ready-to-film hooks, written for ' + r.a.name + (tp ? ' and for ' + tp : ' and your topic') + '.';
+    $('#pbScripts').textContent = '30 post ideas with ready-to-film hooks, written for ' + (r ? r.a.name : 'your type') + (tp ? ' and for ' + tp : ' and your topic') + '.';
   }
   function paintPbBtn() {
-    const b = $('#pbBtn'), on = pbJoined() && !PLAYBOOK.url;
+    const b = $('#pbBtn');
+    if (!pbR) {
+      b.classList.remove('joined'); b.setAttribute('aria-disabled', 'false');
+      b.innerHTML = 'Take the free quiz to get yours <span aria-hidden="true">→</span>';
+      $('#pbNote').textContent = 'Free · 15 questions · about 3 minutes';
+      return;
+    }
+    const on = pbJoined() && !PLAYBOOK.url;
     b.classList.toggle('joined', on);
     b.setAttribute('aria-disabled', on ? 'true' : 'false');
     b.innerHTML = PLAYBOOK.url ? 'Get my Playbook · $' + PLAYBOOK.price + ' <span aria-hidden="true">→</span>' : on ? 'You\'re on the list ✓' : 'Get early access <span aria-hidden="true">→</span>';
     $('#pbNote').textContent = PLAYBOOK.url ? '' : on ? 'Done. We\'ll email you the moment it opens.' : 'Launching soon. Join the list and get it first.';
   }
   function joinPlaybook() {
+    if (!pbR) { startBuyQuiz(); return; }
     if (PLAYBOOK.url) { window.open(PLAYBOOK.url, '_blank', 'noopener'); return; }
-    if (pbJoined() || !current) return;
-    const r = current, lead = store.get('localStorage', LEAD_KEY) || {};
+    if (pbJoined()) return;
+    const r = pbR, lead = store.get('localStorage', LEAD_KEY) || {};
     if (lead.email || lead.phone) {
       sendLead({
         date: 'Playbook early list: ' + typeLabelOf(r), time: '',
@@ -3837,6 +3928,51 @@
     paintPbBtn();
   }
   $('#pbBtn').addEventListener('click', joinPlaybook);
+  // Someone who wants the Playbook before taking the quiz: the quiz is step 1, then they land back here with their type.
+  const BUY_KEY = 'wms_buy';
+  function startBuyQuiz() {
+    try { sessionStorage.setItem(BUY_KEY, '1'); } catch (_) {}
+    try { history.replaceState(null, '', location.pathname); } catch (_) {}
+    state.answers = new Array(Q.length).fill(null); state.second = new Array(Q.length).fill(null); state.order = newOrder(); state.unlocked = false; state.i = 0; save();
+    show('s-quiz'); renderQ(1); qText.focus({ preventScroll: true });
+  }
+  const buying = () => { try { return sessionStorage.getItem(BUY_KEY) === '1'; } catch (_) { return false; } };
+  // Their result for the Playbook page: the one on screen, else the one saved on this phone, else none.
+  function knownResult() {
+    if (state.unlocked && complete()) return current || compute();
+    const m = store.get('localStorage', MINE_KEY);
+    return mineOk(m) ? computeFrom(m.answers, m.second) : null;
+  }
+  // Their result code for the Playbook link: from the quiz on screen, else from this phone.
+  function pbCode() {
+    if (state.unlocked && complete()) return resultCode();
+    const m = store.get('localStorage', MINE_KEY);
+    return mineOk(m) ? '1' + m.answers.join('') + '-' + MODE_QS.map(i => (m.second && m.second[i] != null) ? m.second[i] : 'x').join('') : '';
+  }
+  const pbUrl = () => './?go=playbook' + (pbR && pbCode() ? '&r=' + pbCode() : '');
+  function openPlaybook(push) {
+    paintPlaybook(knownResult());
+    show('s-playbook');
+    try { if (push) history.pushState({ pb: 1 }, '', pbUrl()); else history.replaceState(null, '', pbUrl()); } catch (_) {}
+  }
+  $('#pbCard').addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let people open it in a new tab
+    e.preventDefault(); openPlaybook(true);
+  });
+  $('#pbBack').addEventListener('click', e => {
+    e.preventDefault();
+    if (!pbR) { show('s-intro'); try { history.replaceState(null, '', location.pathname); } catch (_) {} return; }
+    if (!(state.unlocked && complete())) {
+      const m = store.get('localStorage', MINE_KEY);
+      if (mineOk(m)) { state.answers = m.answers; state.second = Array.isArray(m.second) && m.second.length === Q.length ? m.second : new Array(Q.length).fill(null); state.order = m.order; state.unlocked = true; save(); }
+    }
+    renderResult(); show('s-result'); watchStats(); showMyLink();
+  });
+  window.addEventListener('popstate', () => {
+    const onPb = new URLSearchParams(location.search).get('go') === 'playbook';
+    if (onPb) openPlaybook(false);
+    else if (state.unlocked && complete() && document.body.dataset.s === 'playbook') { renderResult(); show('s-result'); watchStats(); }
+  });
 
   /* ---------- Core Studio early list ---------- */
   const CORE_KEY = 'wms_core_list';
@@ -4080,9 +4216,13 @@
     $('#rFam').innerHTML = famHTML(a.like);
 
     $('#rAsk').textContent = a.ask;
+    $('#useAsk').textContent = '“' + a.ask + '”';
+    $('#avTease').innerHTML = '<b style="color:var(--ink);font-weight:600">Your biggest one:</b> ' + esc(a.blind);
+    $('#pbTease').innerHTML = '<b style="color:var(--ink);font-weight:600">What you tend to do:</b> ' + esc(MORE[r.key].pbTend);
+    $('#pvTease').innerHTML = '<b style="color:var(--ink);font-weight:600">What you tend to do:</b> ' + esc(MORE[r.key].shTend);
     paintSub(r);
     paintOpp(r);
-    paintPlaybook(r);
+    paintPbCard(r);
 
     const fp0 = firstPost(r);
     $('#oStart').innerHTML = 'Your first post in <b>Start here</b>: ' + esc(fp0.name) + '. Posted counts more than perfect.';
@@ -4712,7 +4852,7 @@
   function applyTopic() {
     document.querySelectorAll('.blank[data-ph]').forEach(el => {
       const fill = topic && FIELD_PH[el.dataset.ph];
-      el.textContent = fill ? topic : el.dataset.ph;
+      el.textContent = fill ? topic : (PH_LABEL[el.dataset.ph] || el.dataset.ph);
       el.classList.toggle('filled', !!fill);
     });
   }
@@ -4835,7 +4975,7 @@
       '<ol class="fp-steps mt-4">' + k[1].map(t => '<li>' + esc(t) + '</li>').join('') + '</ol>' +
       (fp.faceFree ? '<p class="sh-note mt-5">' + icon('M12 8v5 M12 16.5h.01 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z') + '<span>You said you\'d rather not be on camera, so this one keeps your face optional.</span></p>' : '');
     // This week: three ticks, kept per result on this phone
-    const items = [['Post your first post.', 'The one above. Before you post it, ask your question from Your winning strategy.'],
+    const items = [['Post your first post.', 'The one above. Before you post it, ask yourself: “' + r.a.ask + '”'],
       ['Your step for where you are.', weekStep(r)],
       ['Post two more quick versions.', 'Same format, a new idea each time, before the week is out. No edit longer than 20 minutes.']];
     const code = resultCode(), all = store.get('localStorage', WEEK_KEY) || {}, ticks = Array.isArray(all[code]) ? all[code] : [];
@@ -4851,7 +4991,7 @@
   $('#topicIn').addEventListener('input', e => {
     topic = cleanTopic(e.target.value);
     store.set('localStorage', TOPIC_KEY, topic);
-    applyTopic(); if (current) { showMyLink(); paintPbScripts(current, topic); }
+    applyTopic(); if (current) { showMyLink(); paintPbCard(current); }
   });
   $('#copyMine').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(myResultLink()); $('#keepNote').textContent = 'Copied. Save it in your notes or bookmarks.'; }
@@ -4952,7 +5092,10 @@
     try { history.replaceState(null, '', location.pathname + location.hash); } catch (_) {}
   }
   document.getElementById('year').textContent = new Date().getFullYear();
-  if (state.unlocked && complete()) {
+  if (new URLSearchParams(location.search).get('go') === 'playbook') {
+    if (state.unlocked && complete()) renderResult();
+    openPlaybook(false);
+  } else if (state.unlocked && complete()) {
     renderResult(); show('s-result'); watchStats();
     if (invited) goToPair();
     else if (groupCode) lastSync.then(() => setTimeout(() => scrollToEl($('#group')), 300));
