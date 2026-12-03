@@ -593,6 +593,22 @@
   .inv-figs .inv-fig{ width:54px; height:70px; }
   .inv-figs .inv-fig + .inv-fig{ margin-left:-20px; box-shadow:-3px 0 0 var(--card); }
   .btn-sm{ min-height:38px; padding:0 14px; font-size:13.5px; }
+  .pb-sort b{ min-width:92px; }
+  .off-list b{ min-width:112px; }
+  .core-list b{ min-width:112px; }
+  .core-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .core-chips i{ font-style:normal; padding:3px 10px; border-radius:980px; background:var(--accent-soft); color:var(--accent-ink); font-size:13.5px; font-weight:600; }
+  .dbox .sl{ margin-top:8px; font:500 16px/1.45 var(--display); color:var(--ink); }
+  .dbox.dim .sl{ color:var(--mute); }
+  .plain-try li > span{ margin-top:4px; color:var(--ink); font-size:15.5px; }
+  /* Three answers to your inner voice (inside What to avoid) */
+  .v3{ margin-top:14px; padding-top:12px; border-top:1px solid var(--hair); display:grid; gap:8px; }
+  .v3 .v3-i{ font-size:14px; line-height:1.5; color:var(--mute); }
+  .v3 p{ display:grid; grid-template-columns:86px minmax(0,1fr); gap:10px; font-size:15px; line-height:1.5; color:var(--mute); }
+  .v3 b{ font:600 10.5px/1.9 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--dim); }
+  .v3 p.st{ padding:8px 10px; margin:2px -10px 0; border-radius:12px; background:var(--accent-soft); color:var(--ink); }
+  .v3 p.st b{ color:var(--accent-ink); }
+  #pvAsk li > span{ margin-top:4px; color:var(--ink); font-size:15.5px; }
   .castc .cmp{ margin:10px 4px 0; }
   .gr-gap{ margin-top:14px; }
 
@@ -1030,7 +1046,22 @@
       <h2 class="t-large mt-2" id="rHead"></h2>
       <div class="you-line mt-5"><p id="rSentence"></p></div>
       <p class="body mt-5" id="rAbout"></p>
-      <div class="card card-pad mt-7 stats" id="statsWho"></div>
+      <div class="card card-pad mt-7">
+        <ul class="dlist core-list" id="coreList"></ul>
+        <p class="hint mt-3">Your strategy is how you act, decide and relate to people. Come back to it when you need clarity. Your core drivers are what keep you going. Your essence is what's naturally yours.</p>
+      </div>
+      <div class="card card-pad mt-4 stats" id="statsWho"></div>
+      <div class="dbox good mt-4"><div class="eyebrow">How people know it's you</div><p id="rKnown"></p></div>
+    </section>
+
+    <!-- Where you are right now: picked from their answer to "Where are you right now?" -->
+    <section class="rsec" id="stage" aria-labelledby="sgTitle">
+      <div class="eyebrow">Where you are right now</div>
+      <h2 class="t-large mt-2" id="sgTitle"></h2>
+      <p class="hint mt-2" id="sgFrom"></p>
+      <p class="lead mt-3" id="sgIntro"></p>
+      <div class="dgrid mt-6" id="sgBoxes"></div>
+      <p class="sh-note mt-4" id="sgFlat"></p>
     </section>
 
     <!-- Your secondary archetype: the type of your second-best way, plus the blend of the two -->
@@ -1121,6 +1152,14 @@
       </div>
     </section>
 
+    <!-- Using AI: what you do better than AI, what to watch, what to let AI do, what to keep -->
+    <section class="rsec" id="ai" aria-labelledby="aiTitle">
+      <div class="eyebrow">Using AI</div>
+      <h2 class="t-large mt-2" id="aiTitle">Your edge in a feed full of AI</h2>
+      <p class="lead mt-3" id="aiRule"></p>
+      <div class="card tri mt-6" id="aiList"></div>
+    </section>
+
     <!-- How you work: your rhythm, where you shine, how to film -->
     <section class="rsec" id="work" aria-labelledby="wkTitle">
       <div class="eyebrow">How you work</div>
@@ -1142,11 +1181,52 @@
       <div class="dbox good mt-4"><div class="eyebrow">You'll know it's working when</div><p id="litSign"></p></div>
     </section>
 
+    <!-- How you show up: unhealthy, healthy and balanced -->
+    <section class="rsec" id="express" aria-labelledby="exTitle">
+      <div class="eyebrow">How you show up</div>
+      <h2 class="t-large mt-2" id="exTitle">Unhealthy, healthy and balanced</h2>
+      <p class="lead mt-3">Every type has an unhealthy side, a healthy side, and a balanced one where your gift works for other people too. Most of us move between all three. Notice which one you're in.</p>
+      <div class="dgrid mt-6" id="exBoxes"></div>
+    </section>
+
     <!-- What to avoid -->
     <section class="rsec" id="avoid" aria-labelledby="avTitle">
       <div class="eyebrow">What to avoid</div>
       <h2 class="t-large mt-2" id="avTitle">The habits that slow you down</h2>
       <div class="card tri mt-6" id="avList"></div>
+    </section>
+
+    <!-- When people push back: sort it first, then what you tend to do and what to do instead -->
+    <section class="rsec" id="push" aria-labelledby="pbTitle">
+      <div class="eyebrow">When people push back</div>
+      <h2 class="t-large mt-2" id="pbTitle">Sort the comment first, then decide.</h2>
+      <div class="card card-pad mt-6"><ul class="dlist pb-sort" id="pbSort"></ul></div>
+      <div class="dgrid mt-4" id="pbBoxes"></div>
+      <div class="card card-pad mt-4">
+        <h3 class="t-card">Trust</h3>
+        <div class="dgrid mt-3" id="pbTrust"></div>
+        <h3 class="t-card mt-7">If you get called out</h3>
+        <ol class="try-list mt-3 plain-try" id="pbCall"></ol>
+      </div>
+    </section>
+
+    <!-- What to share: your habit, your rule, and four questions before a personal post -->
+    <section class="rsec" id="privacy" aria-labelledby="pvTitle">
+      <div class="eyebrow">What to share</div>
+      <h2 class="t-large mt-2" id="pvTitle">Decide what stays private, on purpose.</h2>
+      <div class="dgrid mt-6" id="pvBoxes"></div>
+      <div class="card card-pad mt-4">
+        <h3 class="t-card">The side you keep offline</h3>
+        <p class="body mt-1.5" id="offIntro"></p>
+        <ul class="dlist off-list mt-3" id="offList"></ul>
+        <p class="sh-note mt-3" id="offSign"></p>
+        <p class="hint mt-3" id="offSell"></p>
+      </div>
+      <div class="card card-pad mt-4">
+        <h3 class="t-card">Before a personal post, ask</h3>
+        <ol class="try-list mt-3" id="pvAsk"></ol>
+        <p class="body mt-3">If any answer feels shaky, keep it for now. You can always share it later.</p>
+      </div>
     </section>
 
     <!-- Superpower, strength, what to work towards, who to lean on -->
@@ -1162,6 +1242,13 @@
       <div class="eyebrow">How this will look for you</div>
       <h2 class="t-large mt-2" id="fmTitle">Your three best formats</h2>
       <p class="lead mt-3">What each one looks like, your first post, and how to make it.</p>
+      <div class="card glow card-pad md:!p-10 mt-6">
+        <div class="eyebrow">How you stand out</div>
+        <p class="body mt-2" id="soIntro"></p>
+        <p class="t-section mt-4" id="soWay"></p>
+        <p class="body mt-1.5" id="soMore"></p>
+        <div class="dbox good mt-4"><div class="eyebrow">Try</div><p id="soTry"></p></div>
+      </div>
       <ol class="fx-list mt-8" id="fmList"></ol>
 
       <h3 class="t-section sub-h">Creators who work like you</h3>
@@ -1171,6 +1258,15 @@
       <h3 class="t-section sub-h" id="rmTitle">30 days to post like you</h3>
       <p class="body mt-2">One focus a week. Small, rough and posted beats big and saved.</p>
       <ol class="rm mt-6" id="rmWeeks"></ol>
+
+      <h3 class="t-section sub-h">Your next growth move</h3>
+      <p class="body mt-2" id="gmIntro"></p>
+      <div class="card card-pad mt-5">
+        <p class="t-section" id="gmWay"></p>
+        <p class="body mt-1.5" id="gmMore"></p>
+        <div class="dbox good mt-4"><div class="eyebrow">Story first</div><p id="gmStory"></p></div>
+      </div>
+      <p class="hint mt-4" id="gmChange"></p>
     </section>
     </div>
 
@@ -1959,6 +2055,650 @@
     teach_spark: 'End with one real step and one piece of proof.',
     teach_steady: 'One idea per post, and put your face on it.'
   };
+  // Results upgrade (3 Dec 2026, from Raymond's Amanda Bucci course notes): how people know it's you, using AI,
+  // pushback, what to share, and one low-pressure invite. Copy as written in his file, for all 8 types.
+  const AI_RULE = 'You bring the ideas, stories and opinions. AI helps you shape them. Never the other way round.';
+  const PUSH_SORT = [
+    ['Noise', 'Insults with nothing behind them. Delete, block, move on.'],
+    ['Pushback', 'People against what you stand for. Don\'t feed it. You\'re talking to everyone watching, not them.'],
+    ['Feedback', 'Blunt, maybe, but it has a point. Fix what\'s fair and say thank you.']
+  ];
+  const SHARE_ASK = [
+    'Could you handle a stranger\'s careless comment about it?',
+    'What do you want it to do for the person watching?',
+    'Is now the time, or would writing it down privately be enough?',
+    'Who else is in it, and are they okay with it?'
+  ];
+  const MORE = {
+    talk_spark: {
+      known: 'A catchphrase, the same opening line, the same spot. Leave your real laugh in.',
+      pbTend: 'You fire back with a joke, and the comments turn into a fight.',
+      pbDo: 'Laugh off the noise, ignore people looking for a fight, and thank anyone with a fair point.',
+      shTend: 'You\'ll share anything that gets a laugh, including other people\'s business.',
+      shRule: 'Ask whoever\'s in the story before it goes up. Keep family and money off camera unless you\'ve decided otherwise.',
+      aiEdge: 'Your energy is live and can\'t be repeated. As feeds fill with AI avatars, a real person having fun on camera stands out more, not less.',
+      aiWatch: 'Reading AI scripts. Your timing and ad libs are the show, and a script flattens them.',
+      aiLet: 'Cut a long ramble into clips, write the captions, suggest five hooks.',
+      aiKeep: 'The talking, the jokes and your take.',
+      invite: 'Every few videos, end with one line on what you do and how to start with you. Make it as fun as the rest.' },
+    talk_steady: {
+      known: 'The same seat, the same light, the same way you say hello. Coming back to you should feel like picking up a conversation.',
+      pbTend: 'You take it to heart and go quiet.',
+      pbDo: 'A fair point gets a thank you. Anything cruel isn\'t feedback. Block it and keep talking to the people who stay.',
+      shTend: 'People open up to you, and it\'s tempting to pass their stories on.',
+      shRule: 'Someone else\'s story stays theirs unless they say yes. Share your own story before anyone else\'s.',
+      aiEdge: 'Trust is the one thing AI can\'t fake. People can tell when someone is really listening, and that\'s you.',
+      aiWatch: 'Letting AI write what you say. Your warmth lives in the pauses and plain words, and polish takes them out.',
+      aiLet: 'Find the best two minutes in a long chat, tidy the captions, turn a conversation into notes.',
+      aiKeep: 'The conversation itself.',
+      invite: 'Ask one real question at the end and answer every reply yourself. That\'s how viewers become regulars.' },
+    write_spark: {
+      known: 'A series name, a line you always open with, a stance people can quote back to you.',
+      pbTend: 'You argue in the comments until midnight.',
+      pbDo: 'You\'re writing for the people watching, not the person arguing. Answer once, with proof, then move on.',
+      shTend: 'Calling people out by name. It gets attention and costs trust.',
+      shRule: 'Go after ideas, not people. If you wouldn\'t say it to their face, don\'t post it.',
+      aiEdge: 'AI gives safe, balanced answers to everything. A clear opinion backed by your own proof is rarer now, and worth more.',
+      aiWatch: 'Letting AI write your hot takes. Borrowed opinions sound sure of themselves and fall apart when someone pushes back.',
+      aiLet: 'Pressure test your argument, find the weak spot, tighten the line.',
+      aiKeep: 'The opinion and the proof behind it.',
+      invite: 'Pin one post that says what you stand for and how to start with you. The people who agree will find it.' },
+    write_steady: {
+      known: 'The way you open, words you always use, words you never do, and a series people can follow.',
+      pbTend: 'You draft the perfect reply ten times, post nothing and replay it all night.',
+      pbDo: 'Reply once or not at all. A one line thank you to a fair point beats an essay.',
+      shTend: 'Writing about something hard while it\'s still raw.',
+      shRule: 'Write it privately first. Post it once it no longer stings, so a careless comment can\'t reopen it.',
+      aiEdge: 'AI writes smooth, average sentences for free. Noticing exactly what people feel, and saying it plainly, is still yours.',
+      aiWatch: 'Letting AI polish your drafts. It sands off your phrasing and you end up sounding like everyone else.',
+      aiLet: 'Turn voice notes into rough drafts, find the one line worth posting, turn an essay into a short script.',
+      aiKeep: 'The idea and the way you say it.',
+      invite: 'A short weekly email is your natural home. Invite people to it and to reply. Someone who has read ten of your pieces arrives already trusting you.' },
+    show_spark: {
+      known: 'A colour grade, a transition, a sound or a shot people know in half a second.',
+      pbTend: 'You read every comment about the edit and start changing your style.',
+      pbDo: 'Comments about taste are opinions. Comments about clarity, like "I didn\'t get it", are gold. Fix those.',
+      shTend: 'Filming everything, including people and places that never said yes.',
+      shRule: 'Get a yes before you film anyone, and check every background before you post.',
+      aiEdge: 'AI makes slick visuals cheap, so polish alone no longer impresses. Real footage, real places and your eye for the shot do.',
+      aiWatch: 'Competing on gloss, or making things look better than they are. If it\'s AI made or heavily edited, don\'t pass it off as real.',
+      aiLet: 'Shot lists, rough cuts, captions and resizing for every platform.',
+      aiKeep: 'The idea, the eye and the real footage.',
+      invite: 'Let your end frame do the work: one line on where to find you, the same on every video.' },
+    show_steady: {
+      known: 'One palette, one typeface, the same light. Sticking to them turns nice posts into a style.',
+      pbTend: 'You quietly delete the post.',
+      pbDo: 'Leave it up. Taste is personal. Only change something if the point didn\'t land.',
+      shTend: 'Showing your life so beautifully that it stops being true.',
+      shRule: 'Show the real version sometimes, mess included. Keep private things out of frame on purpose, not by accident.',
+      aiEdge: 'Anyone can generate a pretty picture now. Taste, choosing what matters and leaving the rest out, can\'t be generated.',
+      aiWatch: 'Letting AI make it pretty and empty. Beautiful with no point is easier than ever to make, and to scroll past.',
+      aiLet: 'Mood boards, colour matching, quick edits, captions and alt text.',
+      aiKeep: 'The choices: what\'s in the frame and what isn\'t.',
+      invite: 'Add one calm line of text to your best posts saying what you do and where to find you. It won\'t spoil the mood.' },
+    teach_spark: {
+      known: 'A phrase people repeat, a numbered method, the way you sign off.',
+      pbTend: 'You push back harder and louder.',
+      pbDo: 'Answer fair criticism with proof, not volume. If someone\'s right, say so in public. It builds more trust than winning.',
+      shTend: 'Sharing only the wins, so it all looks easy.',
+      shRule: 'Share the struggle too, once you\'re through it. Never promise results you can\'t control.',
+      aiEdge: 'AI can list steps all day. It can\'t get someone to actually do them. Your conviction and real results can.',
+      aiWatch: 'Hype. With AI everywhere, people trust big promises less. Specific proof beats energy.',
+      aiLet: 'Outlines, turning one talk into clips and carousels, collecting the questions people ask.',
+      aiKeep: 'The push, the proof and the stories of real people you\'ve helped.',
+      invite: 'Give one clear step for today, then one clear next step with you. No countdowns, no pressure.' },
+    teach_steady: {
+      known: 'A named method, a structure you repeat, like "3 questions before you...", and the same whiteboard.',
+      pbTend: 'You want to win with facts, and write a long correction.',
+      pbDo: 'Fix real mistakes quickly and thank whoever spotted them. Don\'t debate people who won\'t be persuaded. Everyone watching saw who stayed calm.',
+      shTend: 'Sharing so little of yourself that people trust your brain but don\'t know you.',
+      shRule: 'One story a month is enough: why you do this, a mistake you made, or someone who changed your mind.',
+      aiEdge: 'AI can answer "what is it?" It can\'t answer "what should I do, in my situation?" and stand behind it. Teach the judgement call.',
+      aiWatch: 'Explaining what AI already explains for free. And trusting AI with facts: one wrong number costs you trust.',
+      aiLet: 'Collect and group the questions people ask, draft outlines, check a beginner could follow you.',
+      aiKeep: 'The judgement call, and the honest "it depends, and here\'s on what".',
+      invite: 'Keep your explainers free of pitches. Put the invitation in one pinned post: if you\'d like help with your situation, here\'s how.' }
+  };
+
+  // Strategy, core drivers and essence (Who you are), and how each type shows up when it's unhealthy, healthy and balanced.
+  // Our own wording for each type (3 Dec 2026), after two reference posts Raymond shared. Draft for his review.
+  const CORE = {
+    talk_spark:   { strategy: 'Win people over in the moment, then give them a reason to come back.', drivers: ['Fun', 'Recognition', 'Connection'], essence: ['Magnetic energy', 'Quick wit'] },
+    talk_steady:  { strategy: 'Build trust one real conversation at a time, and let it spread by word of mouth.', drivers: ['Belonging', 'Trust', 'Care'], essence: ['Warm presence', 'Deep listening'] },
+    write_spark:  { strategy: 'Name what\'s wrong, show what\'s better, and back both with proof.', drivers: ['Truth', 'Change', 'Respect'], essence: ['Sharp clarity', 'Courage'] },
+    write_steady: { strategy: 'Find the words for what people feel, and let one clear idea do the work.', drivers: ['Meaning', 'Understanding', 'Craft'], essence: ['Quiet depth', 'Precise language'] },
+    show_spark:   { strategy: 'Show it before you tell it, and make people feel it in the first second.', drivers: ['Creation', 'Adventure', 'Impact'], essence: ['Visual imagination', 'Bold energy'] },
+    show_steady:  { strategy: 'Make beauty that means something, and keep one look people trust.', drivers: ['Beauty', 'Calm', 'Expression'], essence: ['Refined taste', 'Gentle consistency'] },
+    teach_spark:  { strategy: 'Turn belief into action: one push, one clear step, real proof.', drivers: ['Growth', 'Achievement', 'Momentum'], essence: ['Contagious drive', 'Conviction'] },
+    teach_steady: { strategy: 'Make the confusing parts clear, and stand behind your judgement.', drivers: ['Clarity', 'Mastery', 'Usefulness'], essence: ['Patient clarity', 'Trusted judgement'] }
+  };
+  // [what it looks like, what it sounds like] for unhealthy, healthy and balanced.
+  const EXPRESS = {
+    talk_spark: {
+      unhealthy: ['Performing for approval. Every post becomes a bit, and a quiet week feels like you\'ve vanished.', 'If they\'re not laughing, I\'m failing.'],
+      healthy: ['Using fun to make a point land. People leave entertained, and they know what you do.', 'Make it fun, then make it count.'],
+      balanced: ['Using your energy to lift other people. You hand the spotlight to guests, clients and your audience.', 'The best show makes everyone else feel like the star.'] },
+    talk_steady: {
+      unhealthy: ['Keeping everyone comfortable. You go quiet on what you think, and help others until you\'re empty.', 'If I say what I really think, they\'ll leave.'],
+      healthy: ['Being honest and kind at once. People feel heard, and they also know where you stand.', 'I care about you, so here\'s the truth.'],
+      balanced: ['Making a place where people feel safe to grow, and looking after yourself so you can keep showing up.', 'When I\'m looked after, I can look after them.'] },
+    write_spark: {
+      unhealthy: ['Fighting to be right. Every post is against someone, and the comments become a battle you have to win.', 'If they disagree, they\'re wrong.'],
+      healthy: ['Bold and fair. You say what others won\'t, with proof, and you say what you\'re for.', 'Here\'s what\'s broken, and here\'s what works.'],
+      balanced: ['Using your voice to make your field better, and giving credit when someone changes your mind.', 'I\'d rather move the conversation forward than win it.'] },
+    write_steady: {
+      unhealthy: ['Hiding in the drafts. Nothing is ready, and you quietly judge people who post more than you.', 'If it\'s not perfect, it\'s not worth saying.'],
+      healthy: ['Sharing your thinking while it\'s useful. Good enough goes out, and people feel understood.', 'Clear and true beats perfect and private.'],
+      balanced: ['Writing to help people see their own lives more clearly, not to look clever.', 'If it helps one person name what they feel, it\'s done its job.'] },
+    show_spark: {
+      unhealthy: ['Chasing the perfect shot. Big projects swallow weeks, and nothing goes out unless it\'s impressive.', 'If it doesn\'t wow them, it\'s a waste.'],
+      healthy: ['Strong visuals that carry a clear point, posted often enough to be seen.', 'Great to look at, easy to get.'],
+      balanced: ['Using your eye to tell other people\'s stories and show your field in a new light.', 'The camera is for showing what matters, not showing off.'] },
+    show_steady: {
+      unhealthy: ['Curating a life that isn\'t real. Only the perfect moments get posted, and the message gets lost.', 'If it doesn\'t look perfect, nobody should see it.'],
+      healthy: ['Calm, beautiful work that says one clear thing.', 'Lovely to look at, and it means something.'],
+      balanced: ['Helping people slow down and notice what matters, mess included.', 'Real and beautiful can live in the same frame.'] },
+    teach_spark: {
+      unhealthy: ['Hype over help. Bigger promises, louder posts, and no room for a bad day.', 'If I stop pushing, everyone will stop.'],
+      healthy: ['Energy with a real next step and proof behind it.', 'Here\'s the step. Here\'s someone who did it.'],
+      balanced: ['Helping people find their own drive, so they keep going without you.', 'My job is to make myself less needed.'] },
+    teach_steady: {
+      unhealthy: ['Hiding behind facts. Long corrections, more qualifications, and no sign of the person behind them.', 'I can\'t speak until I know everything.'],
+      healthy: ['Clear, useful teaching with your own judgement and a bit of you in it.', 'Here\'s how it works, and here\'s what I\'d do.'],
+      balanced: ['Teaching people to think for themselves, and being open about what you don\'t know.', 'Good teaching leaves people able to work it out next time.'] }
+  };
+
+  // Deeper layer (3 Dec 2026, from Raymond's notes on the book Followed): where you are right now (by stage answer),
+  // the side you keep offline, three answers to your inner voice (by inner-voice answer), how you stand out,
+  // your next growth move, and trust. Copy word for word from his file.
+  const DEEPER_SHARED = {
+    stageIntro: 'Building a brand happens in stages, and it\'s normal to slip back one now and then.',
+    stageFlat: ['If what used to work now feels flat:', 'You\'ve probably grown and your content hasn\'t caught up. Look at what\'s changed in you before reaching for new tactics.'],
+    offIntro: 'The parts of you that got praised became your personality. The parts that didn\'t went out of sight. Both shape your content.',
+    offSign: ['The warning sign:', 'If making your own content feels flat, you might be playing an older version of yourself.'],
+    offSell: ['On selling:', 'If selling makes you feel sleazy, that\'s worth looking at. It isn\'t a reason never to sell.'],
+    voiceIntro: 'When the voice in your head gets loud, you can puff up, shrink, or stay steady. Only steady gets you posting.',
+    standIntro: 'Most topics have been covered already. You stand out in one of three ways: a new twist, saying what others won\'t, or saying it better.',
+    growIntro: 'There are four ways to grow: wider (more topics or formats), deeper (more specialist), climbing (bigger stages) or changing direction.',
+    growChange: ['If you ever change direction completely:', 'Change privately first. Tell the story of what changed before you teach the new thing. Learn in public and say you\'re learning. Losing some followers means a better fit, not failure.'],
+    callout: ['Own your part, and say thank you.', 'Fix what you can, without promising the world.', 'Then set the record straight once, calmly.']
+  };
+  const STAGE_LABEL = { start: 'Just starting', grow: 'Up and running', est: 'Doing well, want to be the face' };
+  const DEEPER = {
+ "talk_spark": {
+  "stage": {
+   "start": [
+    "You're great in person, but on camera you freeze or overdo it. Part of you thinks posting is a bit cringe.",
+    "Copying other people's bits. Their jokes in your mouth sound off.",
+    "Film yourself telling a story you'd tell at dinner. Post the first take."
+   ],
+   "grow": [
+    "Some videos fly and most don't, and you can't see why.",
+    "Chasing whatever got laughs last time, until it's all jokes and no point.",
+    "Keep the fun, fix the topic. Pick one subject and stick with it for a month."
+   ],
+   "est": [
+    "You've built something real, but people know the business, not you.",
+    "Comfort. Things work well enough, so nothing pushes you to show up.",
+    "You don't need a new act. Take people behind the scenes of what you already do, once a week, in your own voice."
+   ]
+  },
+  "voice": {
+   "cred": [
+    "I'm funnier than the experts anyway.",
+    "I'm just the funny one. Nobody takes me seriously.",
+    "I'm not the expert. I'm the one who makes it fun to learn. I'll say that and get on with it."
+   ],
+   "perfect": [
+    "It's good. People just don't get my humour.",
+    "That take was awful. Again.",
+    "The energy was there in take one. I'm posting take one."
+   ],
+   "judge": [
+    "Anyone who doesn't laugh is just jealous.",
+    "They'll think I'm trying too hard.",
+    "Some won't like it. The ones who laugh are my people. Posting."
+   ],
+   "invisible": [
+    "The algorithm's broken.",
+    "Nobody cares what I say.",
+    "Five people watched. I'll make the next one for those five."
+   ]
+  },
+  "offline": [
+   "Being fun, so you became the funny one.",
+   "Your serious side, your doubts, and what you care about most.",
+   "You make a joke whenever things get real.",
+   "One post this month with no joke in it, about something that matters to you."
+  ],
+  "stand": [
+   "A new twist. You can make the most worn-out topic fun again.",
+   "Take the most boring question in your field and answer it as a game, a street interview or a quick sketch."
+  ],
+  "grow": [
+   "Climb. Bigger rooms: hosting a show or podcast, live events, collaborations with people bigger than you.",
+   "Before you launch it, tell people why you want to do it."
+  ],
+  "trust": [
+   "Saying how much you really know. Jokes can sound like expertise.",
+   "Make it clear when you're joking and when you mean it. \"I'm not an expert, but here's what happened to me\" works."
+  ]
+ },
+ "talk_steady": {
+  "stage": {
+   "start": [
+    "You're the one people talk to, but talking to a lens feels empty. You'd rather not be one of \"those\" people online.",
+    "Scrolling. Everyone looks more confident than you feel.",
+    "Mute the accounts that make you feel behind. Record a voice note to one person, then post it."
+   ],
+   "grow": [
+    "The people who find you love you. Not enough people find you.",
+    "Keeping everyone comfortable, and never saying anything someone might disagree with.",
+    "Once a week, say one thing the right people need to hear, even if it loses you a few."
+   ],
+   "est": [
+    "Word of mouth built your business. People trust you once they meet you.",
+    "Staying behind the business because it's working.",
+    "Let people meet you before they meet you. One real conversation a week on camera, like you'd have over coffee."
+   ]
+  },
+  "voice": {
+   "cred": [
+    "I don't need credentials. People just trust me.",
+    "I'm not an expert. I just listen.",
+    "I'm not an expert. I'm someone people talk to, and I'll say that plainly."
+   ],
+   "perfect": [
+    "My stuff's too real for social media anyway.",
+    "I sounded awkward. I'll delete it.",
+    "It sounded a bit awkward because it was real. That's why it works."
+   ],
+   "judge": [
+    "Everyone online is fake except me.",
+    "They'll think I'm oversharing.",
+    "Some might. The person who needed this won't. I'll post it for them."
+   ],
+   "invisible": [
+    "People prefer loud creators. I'm too genuine for this.",
+    "No one wants to hear from me.",
+    "Three people wrote back. That's three real conversations. I'll keep going."
+   ]
+  },
+  "offline": [
+   "Being kind and a good listener, so you became the one who makes room for everyone else.",
+   "Your own opinions, your frustrations, and that you'd like to be listened to too.",
+   "You ask your audience questions but never answer them yourself.",
+   "Share one opinion this month that someone might disagree with."
+  ],
+  "stand": [
+   "Say what others won't. People tell you what they only admit in private. Say it out loud, gently.",
+   "What do people confess to you that nobody posts about? Make that your next video."
+  ],
+  "grow": [
+   "Go deeper. Longer and closer: a podcast of real conversations, a small community, a group that meets.",
+   "Share the conversation that made you want to start it."
+  ],
+  "trust": [
+   "Saying where your help ends. People can treat you like a counsellor.",
+   "Be warm and clear: \"I'm not the right person for this one. Here's who is.\""
+  ]
+ },
+ "write_spark": {
+  "stage": {
+   "start": [
+    "You have strong views and a notes app full of rants, but posting them feels risky.",
+    "Borrowing other people's takes. They sound strong until someone asks why.",
+    "Pick one opinion you can back with something you've seen yourself. Post it with that proof."
+   ],
+   "grow": [
+    "Your spicy posts get attention. Your useful ones get less.",
+    "Letting the comments decide what you think, and getting louder each time.",
+    "For every post against something, make one for something. People follow what you stand for."
+   ],
+   "est": [
+    "You've earned your opinions the hard way, but you keep them for meetings.",
+    "Protecting your reputation. Being careful has kept you safe so far.",
+    "Say in public what you already say in private to people you trust. Start with one view your industry avoids."
+   ]
+  },
+  "voice": {
+   "cred": [
+    "I don't need credentials to see what's obvious.",
+    "Someone will ask what qualifies me, and I won't have an answer.",
+    "I'll say what I've seen myself and leave out what I haven't."
+   ],
+   "perfect": [
+    "It's sharp enough. If they don't get it, that's on them.",
+    "It's not airtight. Someone will tear it apart.",
+    "It doesn't need to be airtight. It needs one solid example. Adding it, then posting."
+   ],
+   "judge": [
+    "If they hate it, I'm doing something right.",
+    "They'll think I'm just negative.",
+    "Some will disagree. I'll make sure they also know what I'm for."
+   ],
+   "invisible": [
+    "People can't handle the truth.",
+    "Nobody cares what I think.",
+    "Low views means it wasn't clear yet. Sharper point, same opinion."
+   ]
+  },
+  "offline": [
+   "Being sharp and brave, so you became the one who says it.",
+   "Doubt, softness, and the times you were wrong.",
+   "You've never posted \"I changed my mind\".",
+   "Post about something you got wrong, and what you think now."
+  ],
+  "stand": [
+   "Say what others won't. Your field has things everyone knows and nobody says. You're the one who'll say them.",
+   "Finish this: \"Nobody in my field will tell you...\" Then back it with something you've seen."
+  ],
+  "grow": [
+   "Climb. Bigger platforms for your views: guest spots, panels, articles, debates.",
+   "Tell the story of what turned you into someone who says it out loud."
+  ],
+  "trust": [
+   "Saying where your view comes from.",
+   "Add one line on what you've seen that made you think this. It turns a hot take into a fair one."
+  ]
+ },
+ "write_steady": {
+  "stage": {
+   "start": [
+    "Notes full of good lines, almost nothing posted. Part of you thinks people who post every day are a bit shallow.",
+    "Reading too much. Every polished account makes your draft feel worse.",
+    "Mute the three writers you compare yourself to for a month. Post one line a week, unfinished on purpose."
+   ],
+   "grow": [
+    "Some posts get saved and shared, others vanish, and you can't tell why.",
+    "Rewriting to please the numbers until it stops sounding like you.",
+    "Keep a list of what people ask you or tell you. Answer one a week in your own words."
+   ],
+   "est": [
+    "People respect your work, but they know the business better than they know you.",
+    "Careful, polished writing that sounds like the company, not you.",
+    "Write one piece a month in the first person: what you've seen, and what changed your mind."
+   ]
+  },
+  "voice": {
+   "cred": [
+    "Most people writing about this haven't thought it through like I have.",
+    "Everyone's already said it better.",
+    "It's been said. Not by me, and not like this. Posting."
+   ],
+   "perfect": [
+    "People don't appreciate careful writing any more.",
+    "One more draft. Then another.",
+    "It's 90 per cent there. The last 10 is for me, not them. Posting."
+   ],
+   "judge": [
+    "Shallow people won't get it anyway.",
+    "They'll think it's pretentious.",
+    "Some will. The ones who save it are who I'm writing for."
+   ],
+   "invisible": [
+    "Deep stuff never does well online.",
+    "Who'd want to read this?",
+    "I'm nervous about this one. I'll post it and see who it helps."
+   ]
+  },
+  "offline": [
+   "Being thoughtful, so you became the calm, wise one.",
+   "That you want to be seen, and the strong opinions you sand down.",
+   "You'd rather share a quote than your own take.",
+   "One opinion this month that you'd normally soften."
+  ],
+  "stand": [
+   "Say it better. Most ideas have been said, but not clearly, and not in your words.",
+   "Pick the most overused saying in your field. Write the truer, sharper version."
+  ],
+  "grow": [
+   "Climb. Longer and more lasting: a newsletter, long essays, one day a book.",
+   "Before you teach a new idea, write about what changed your mind."
+  ],
+  "trust": [
+   "Leaving out the \"always\" and \"never\".",
+   "One line truths sound true for everyone. Add \"for me\" or \"often\", and they get more believable, not less."
+  ]
+ },
+ "show_spark": {
+  "stage": {
+   "start": [
+    "You have big ideas and a camera roll of unused footage. Nothing feels ready.",
+    "Comparing your first videos to people with ten years and a crew.",
+    "Borrow a format you like, not someone's look. Make a phone version in one afternoon and post it."
+   ],
+   "grow": [
+    "Your videos look great, but the views don't match the effort.",
+    "Spending more on production every time one doesn't land.",
+    "Before you shoot, write the point in one sentence. If you can't, don't film yet."
+   ],
+   "est": [
+    "Your work speaks for itself, and you've let it. You stay behind the camera.",
+    "Comfort behind the lens. Your brand is your portfolio, not you.",
+    "Turn the camera round for 10 seconds a video and say why you made it."
+   ]
+  },
+  "voice": {
+   "cred": [
+    "My work speaks for itself. I don't need to explain.",
+    "Real filmmakers would laugh at this.",
+    "I'm still learning, and I'll show that. People like watching someone get better."
+   ],
+   "perfect": [
+    "It'll be amazing when it's done. People can wait.",
+    "The colour's off, the sound's off, I'm scrapping it.",
+    "Nobody notices what I notice. It's good enough to post, and the next one will be better."
+   ],
+   "judge": [
+    "They just don't have the eye.",
+    "They'll think it's try-hard.",
+    "Some won't like the style. That's fine. Did the point land? That's what I'll check."
+   ],
+   "invisible": [
+    "The algorithm doesn't reward real craft.",
+    "All that work for 200 views.",
+    "200 people watched something I made. Next time, a faster first second."
+   ]
+  },
+  "offline": [
+   "Being talented, so you became the one who makes impressive things.",
+   "Anything small, simple or unfinished, and yourself, behind the camera.",
+   "You won't post anything that isn't impressive.",
+   "Post a 30-second phone clip this month with nothing fancy in it."
+  ],
+  "stand": [
+   "A new twist. You can show a familiar idea in a way people haven't seen.",
+   "Take a topic everyone talks about to camera, and tell it with no talking at all."
+  ],
+  "grow": [
+   "Grow wider. New formats, a series, a new platform, collaborations with other creators.",
+   "Film the making of the new thing. The process is the story."
+  ],
+  "trust": [
+   "Saying how much you really know. Great-looking video makes anything look true.",
+   "When you're new to a topic, say so on screen."
+  ]
+ },
+ "show_steady": {
+  "stage": {
+   "start": [
+    "Your taste is clear, but posting feels like hanging your work in public.",
+    "Scrolling beautiful feeds until yours feels like it'll never be good enough.",
+    "Look less, make more. Pick one look and post three things in it this week."
+   ],
+   "grow": [
+    "People love how it looks. Fewer know what you do.",
+    "Polishing the feed instead of saying anything.",
+    "Let people see what's behind the work: why you chose it, and what you left out."
+   ],
+   "est": [
+    "Your work has a following. You don't.",
+    "Letting a perfect feed stand in for you.",
+    "Show the real studio, desk or process once a week, mess included."
+   ]
+  },
+  "voice": {
+   "cred": [
+    "My taste is better than most of what's out there.",
+    "I'm not a real artist.",
+    "I don't need a title. I'll show what I see and let people decide."
+   ],
+   "perfect": [
+    "My standards are just higher than everyone's.",
+    "It doesn't fit the feed. Delete.",
+    "It doesn't match perfectly, and it's still true. It goes up."
+   ],
+   "judge": [
+    "They wouldn't understand the work anyway.",
+    "They'll think it's self-indulgent.",
+    "Some will scroll past. The ones who stop are the ones I made it for."
+   ],
+   "invisible": [
+    "Quiet work isn't made for the algorithm.",
+    "It's pretty, but nobody's looking.",
+    "A few people saved it. I'll add one line so the next ten know what it's about."
+   ]
+  },
+  "offline": [
+   "Having a good eye, so you became the one with the beautiful life.",
+   "Mess, struggle, strong opinions, and wanting your work to sell.",
+   "You only post on good days.",
+   "Post the unfinished or messy version of something this month."
+  ],
+  "stand": [
+   "A new twist: say it with less. When everyone's loud, a calm, beautiful take feels new.",
+   "Take a busy topic in your field and show it with one image and one line."
+  ],
+  "grow": [
+   "Go deeper. A body of work: a signature series, a collection, something people can keep.",
+   "Show why it matters to you before you show the finished thing."
+  ],
+  "trust": [
+   "Saying what made it work for you.",
+   "A calm routine looks easy. Mention the time, money or help behind it, so nobody feels they've failed."
+  ]
+ },
+ "teach_spark": {
+  "stage": {
+   "start": [
+    "You fire people up in person, but online it feels like shouting into nothing.",
+    "Copying the big motivational accounts. Their lines sound hollow from you.",
+    "Tell the story of one time you pushed through, with the real details. That's your first proof."
+   ],
+   "grow": [
+    "People love your energy, but few come back or act on it.",
+    "Turning it up when it isn't working. Louder isn't deeper.",
+    "Follow one person you've helped from start to finish, and share their story with their permission."
+   ],
+   "est": [
+    "You have results and people who'd vouch for you. Online, you're still the logo.",
+    "Being so busy doing the work that you never show it.",
+    "Go live once a month and coach one person through something real."
+   ]
+  },
+  "voice": {
+   "cred": [
+    "I know more than these so-called experts.",
+    "I'm not where I want to be yet. Who am I to push anyone?",
+    "I'm a few steps ahead, and I'll say exactly which steps. That's enough to help someone."
+   ],
+   "perfect": [
+    "When I post it, it'll blow up. It just needs to be bigger.",
+    "I sounded flat. I'm not motivating anyone like this.",
+    "Not every day's a 10. A real 6 helps more than a fake 10. Posting."
+   ],
+   "judge": [
+    "Critics are just people who never tried.",
+    "They'll think I'm full of it.",
+    "Some will. I'll show the proof and let it speak."
+   ],
+   "invisible": [
+    "People aren't ready for this.",
+    "If nobody's watching, I've failed.",
+    "One person said they did the thing. That's the job. Next one."
+   ]
+  },
+  "offline": [
+   "Being strong and full of energy, so you became the one who never has a bad day.",
+   "Tired days, fear, and the times you nearly gave up.",
+   "You feel you can't post when you're low.",
+   "Once you're through it, share a day that was hard and what got you moving again."
+  ],
+  "stand": [
+   "Say it better. Everyone says \"just start\". You can show exactly how, with proof.",
+   "Take one piece of common advice and show the real first step, with someone who did it."
+  ],
+  "grow": [
+   "Climb. Rooms and stages: workshops, talks, live events, your own programme.",
+   "Tell your own before and after first, honestly, including the part that didn't work."
+  ],
+  "trust": [
+   "Leaving out the big promises.",
+   "Swap \"anyone can do this\" for \"here's what it took me\". Real numbers beat guarantees."
+  ]
+ },
+ "teach_steady": {
+  "stage": {
+   "start": [
+    "You know your topic inside out, but you feel you need more qualifications before you speak.",
+    "Copying how other explainers do it so closely that you disappear.",
+    "Answer the question people ask you most, in under a minute, the way you'd say it to a friend."
+   ],
+   "grow": [
+    "People save your posts, but don't remember who made them.",
+    "Being useful but easy to replace. The facts are available anywhere.",
+    "Add \"here's what I'd do\" to every explainer. Your judgement is what they can't get from a search."
+   ],
+   "est": [
+    "You're already the expert people in your field know.",
+    "Staying formal and careful, because that's what your reputation is built on.",
+    "Once a month, explain one thing the way you would over coffee, with your own opinion in it."
+   ]
+  },
+  "voice": {
+   "cred": [
+    "I know this better than anyone posting about it.",
+    "I need another qualification before I speak.",
+    "I know this well enough to help, and I'll say where my knowledge stops."
+   ],
+   "perfect": [
+    "Short videos are beneath what I do.",
+    "I left out three things. It's misleading. Scrap it.",
+    "One idea, explained well. The rest can be part two."
+   ],
+   "judge": [
+    "People who argue just don't understand the topic.",
+    "Someone will correct me in public.",
+    "If someone corrects me and they're right, I'll thank them. That builds more trust than being perfect."
+   ],
+   "invisible": [
+    "People prefer entertainment to real information.",
+    "It's useful, but nobody cares.",
+    "People save it even when they don't comment. Next time I'll open with the question they actually ask."
+   ]
+  },
+  "offline": [
+   "Being clever and right, so you became the one with the answers.",
+   "Your personality, your humour, and the things you don't know yet.",
+   "You'd rather be correct than liked.",
+   "Post \"I don't know yet\" about something, or one story with no lesson attached."
+  ],
+  "stand": [
+   "Say it better. The information is everywhere. A clear explanation with your judgement in it isn't.",
+   "Find the topic people in your field explain worst. Make the clearest version on the internet."
+  ],
+  "grow": [
+   "Go deeper. Become the go-to for one specific problem, with a method people can name.",
+   "Share how you learned it, including what you got wrong."
+  ],
+  "trust": [
+   "Saying where your knowledge ends.",
+   "Say \"this is outside my area\" when it is. People trust the expert who knows their limits."
+  ]
+ }
+};
+
   // What to work towards: how to practise a way that has room to grow.
   const STRETCH_MODE = {
     talk: 'Record one short clip a week, just for practice. You get better out loud by doing it, not by planning it.',
@@ -2422,15 +3162,20 @@
   function avoidHTML(r) {
     const a = r.a, d = DEEP[r.key], opp = ARCH[r.mode + '_' + (r.energy === 'spark' ? 'steady' : 'spark')];
     const bl = a.blind.match(/^(.+?\.)\s+([\s\S]*)$/) || [a.blind, a.blind, ''];
-    const row = (ic, title, text, ins, insLabel, extra) => '<div class="tri-row"><span class="tri-ic" aria-hidden="true">' + icon(AV_IC[ic]) + '</span><div>' +
+    const row = (ic, title, text, ins, insLabel, extra, after) => '<div class="tri-row"><span class="tri-ic" aria-hidden="true">' + icon(AV_IC[ic]) + '</span><div>' +
       (extra ? '<div class="flex items-center gap-3"><h3 class="t-card">' + title + '</h3>' + extra + '</div>' : '<h3 class="t-card">' + title + '</h3>') +
-      '<p class="body mt-1.5">' + text + '</p>' + (ins ? '<p class="ins"><b>' + (insLabel || 'Instead') + '</b>' + ins + '</p>' : '') + '</div></div>';
+      '<p class="body mt-1.5">' + text + '</p>' + (ins ? '<p class="ins"><b>' + (insLabel || 'Instead') + '</b>' + ins + '</p>' : '') + (after || '') + '</div></div>';
+    // Three answers to their own inner voice: puffed up, shrunk, steady.
+    const v = DEEPER[r.key].voice[r.imp];
+    const v3 = '<div class="v3"><p class="v3-i" style="display:block">' + esc(DEEPER_SHARED.voiceIntro) + '</p>' +
+      '<p><b>Puffed up</b><span>“' + esc(v[0]) + '”</span></p><p><b>Shrunk</b><span>“' + esc(v[1]) + '”</span></p>' +
+      '<p class="st"><b>Steady</b><span>“' + esc(v[2]) + '”</span></p></div>';
     return [
       row('blind', esc(bl[1]), esc(bl[2]), esc(BLIND_FIX[r.key])),
       row('copy', 'Copying ' + esc(opp.name), esc(a.dont) + ' ' + esc(opp.name) + ', like ' + esc(listJoin(opp.like)) + ', is great at that. It\'s just not your style.', '', '',
         '<span class="avs" aria-hidden="true">' + avsHTML(opp.like) + '</span>'),
       row('flop', 'When a post gets 12 views', esc(d.flopTend), esc(d.flopDo)),
-      row('voice', 'Believing “' + esc(IMP[r.imp][0]) + '”', 'You said this is the voice you hear before you post. ' + esc(IMP[r.imp][1]), esc(d.imp), 'As ' + esc(aName(r.key))),
+      row('voice', 'Believing “' + esc(IMP[r.imp][0]) + '”', 'You said this is the voice you hear before you post. ' + esc(IMP[r.imp][1]), esc(d.imp), 'As ' + esc(aName(r.key)), '', v3),
       row('money', 'Telling yourself “' + esc(d.stuck) + '”', 'This is the money story that keeps you charging too little, and posting without asking for the sale.', '“' + esc(d.healthy) + '”', 'Say instead')
     ].join('');
   }
@@ -2688,6 +3433,11 @@
     $('#rHead').textContent = a.head;
     $('#rSentence').innerHTML = boldMarks(SENTENCE[r.key]);
     $('#rAbout').textContent = a.about;
+    const core = CORE[r.key], chips = arr => '<span class="core-chips">' + arr.map(t => '<i>' + esc(t) + '</i>').join('') + '</span>';
+    $('#coreList').innerHTML = '<li><b>Your strategy</b><span>' + esc(core.strategy) + '</span></li>' +
+      '<li><b>Core drivers</b>' + chips(core.drivers) + '</li><li><b>Essence</b>' + chips(core.essence) + '</li>';
+    const ex = EXPRESS[r.key], exBox = (label, v, cls) => '<div class="dbox' + (cls ? ' ' + cls : '') + '"><div class="eyebrow">' + label + '</div><p>' + esc(v[0]) + '</p><p class="sl">“' + esc(v[1]) + '”</p></div>';
+    $('#exBoxes').innerHTML = exBox('Unhealthy', ex.unhealthy, 'dim') + exBox('Healthy', ex.healthy) + exBox('Balanced', ex.balanced, 'good');
     $('#statsWho').innerHTML = elementHTML(r);
     // What this is: how we worked out yours
     $('#hwYours').innerHTML = howYoursHTML(r);
@@ -2697,7 +3447,42 @@
     $('#stBody').textContent = st.body;
     $('#stWhy').innerHTML = icon('M12 8v5 M12 16.5h.01 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z') + '<span><b>Why this fits you:</b> ' + MODES[r.mode].label +
       ' is your superpower (' + r.pct[r.mode] + '% of your answers), and you\'re ' + elemPct(r) + '% ' + ENERGY[r.energy] + ', so ' + ENERGY_WHY[r.energy] + '.</span>';
-    $('#stBoxes').innerHTML = box('Your week', st.week) + box('In real life', st.real, 'good');
+    const more = MORE[r.key];
+    $('#stBoxes').innerHTML = box('Your week', st.week) + box('In real life', st.real, 'good') + box('How to invite people in', more.invite);
+    $('#rKnown').textContent = more.known;
+    // Using AI
+    $('#aiRule').textContent = AI_RULE;
+    const aiRow = (ic, title, text) => '<div class="tri-row"><span class="tri-ic" aria-hidden="true">' + icon(ic) + '</span><div><h3 class="t-card">' + title + '</h3><p class="body mt-1.5">' + esc(text) + '</p></div></div>';
+    $('#aiList').innerHTML =
+      aiRow('M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z', 'What you do better than AI', more.aiEdge) +
+      aiRow('M12 9v4 M12 16.5h.01 M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z', 'Watch out for', more.aiWatch) +
+      aiRow('M13 2 4 14h7l-1 8 9-12h-7l1-8z', 'Let AI do this', more.aiLet) +
+      aiRow('M7 11V8a5 5 0 0 1 10 0v3 M5 11h14v10H5z', 'Keep this for yourself', more.aiKeep);
+    // When people push back
+    $('#pbSort').innerHTML = PUSH_SORT.map(p => '<li><b>' + p[0] + '</b><span>' + esc(p[1]) + '</span></li>').join('');
+    $('#pbBoxes').innerHTML = box('What you tend to do', more.pbTend, 'dim') + box('Do this instead', more.pbDo, 'good');
+    // What to share
+    $('#pvBoxes').innerHTML = box('What you tend to do', more.shTend, 'dim') + box('Your rule', more.shRule, 'good');
+    $('#pvAsk').innerHTML = SHARE_ASK.map(q => '<li><span>' + esc(q) + '</span></li>').join('');
+    // Deeper layer
+    const dl = DEEPER[r.key], DS = DEEPER_SHARED, firstSentence = t => { const m = t.match(/^(.+?\.)\s+([\s\S]*)$/); return m ? [m[1], m[2]] : [t, '']; };
+    const sg = dl.stage[r.stage], stageAnswer = Q[STAGE_Q].o.find(o => o[1].stage === r.stage);
+    $('#sgTitle').textContent = STAGE_LABEL[r.stage];
+    $('#sgFrom').textContent = stageAnswer ? 'From your answer: “' + stageAnswer[0] + '”' : '';
+    $('#sgIntro').textContent = DS.stageIntro;
+    $('#sgBoxes').innerHTML = box('How it feels', sg[0]) + box('What\'s in the way', sg[1], 'dim') + box('Your next step', sg[2], 'good');
+    $('#sgFlat').innerHTML = icon('M12 8v5 M12 16.5h.01 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z') + '<span><b>' + esc(DS.stageFlat[0]) + '</b> ' + esc(DS.stageFlat[1]) + '</span>';
+    $('#offIntro').textContent = DS.offIntro;
+    $('#offList').innerHTML = ['Praised for', 'What you hide', 'The sign', 'Try'].map((l, n) => '<li><b>' + l + '</b><span>' + esc(dl.offline[n]) + '</span></li>').join('');
+    $('#offSign').innerHTML = icon('M12 9v4 M12 16.5h.01 M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z') + '<span><b>' + esc(DS.offSign[0]) + '</b> ' + esc(DS.offSign[1]) + '</span>';
+    $('#offSell').innerHTML = '<b>' + esc(DS.offSell[0]) + '</b> ' + esc(DS.offSell[1]);
+    $('#pbTrust').innerHTML = box('The habit you skip', dl.trust[0], 'dim') + box('Do this', dl.trust[1], 'good');
+    $('#pbCall').innerHTML = DS.callout.map(t => '<li><span>' + esc(t) + '</span></li>').join('');
+    const so = firstSentence(dl.stand[0]);
+    $('#soIntro').textContent = DS.standIntro; $('#soWay').textContent = so[0]; $('#soMore').textContent = so[1]; $('#soTry').textContent = dl.stand[1];
+    const gm = firstSentence(dl.grow[0]);
+    $('#gmIntro').textContent = DS.growIntro; $('#gmWay').textContent = gm[0]; $('#gmMore').textContent = gm[1]; $('#gmStory').textContent = dl.grow[1];
+    $('#gmChange').innerHTML = '<b>' + esc(DS.growChange[0]) + '</b> ' + esc(DS.growChange[1]);
     // How you work
     $('#wkTitle').textContent = WORK[r.key][0];
     $('#wkBody').textContent = WORK[r.key][1];
