@@ -187,17 +187,11 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   .amb{ position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; transition:opacity .6s ease; }
   body[data-s="result"] .amb{ opacity:.75; }
-  .amb canvas{ position:absolute; inset:0; }
-  .amb-leak::before, .amb-leak::after{ content:""; position:absolute; width:70vmax; height:70vmax; border-radius:50%; will-change:transform; }
-  .amb-leak::before{ left:-25vmax; top:-30vmax; background:radial-gradient(closest-side, rgba(224,145,58,.09), transparent); animation:leakA 46s ease-in-out infinite alternate; }
-  .amb-leak::after{ right:-30vmax; bottom:-35vmax; background:radial-gradient(closest-side, rgba(240,179,102,.06), transparent); animation:leakB 58s ease-in-out infinite alternate; }
-  @keyframes leakA{ to{ transform:translate3d(18vw, 14vh, 0) scale(1.12); } }
-  @keyframes leakB{ to{ transform:translate3d(-16vw, -12vh, 0) scale(.9); } }
   .amb-grain{ position:absolute; inset:-60%; opacity:.045;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     animation:grain 1.2s steps(6) infinite; }
   @keyframes grain{ 0%{ transform:translate3d(0,0,0); } 20%{ transform:translate3d(-4%,3%,0); } 40%{ transform:translate3d(3%,-5%,0); } 60%{ transform:translate3d(-6%,-2%,0); } 80%{ transform:translate3d(5%,4%,0); } 100%{ transform:translate3d(-2%,6%,0); } }
-  @media (prefers-reduced-motion:reduce){ .amb-leak::before, .amb-leak::after, .amb-grain{ animation:none; } }
+  @media (prefers-reduced-motion:reduce){ .amb-grain{ animation:none; } }
   .vf i{ position:fixed; z-index:45; width:22px; height:22px; border:0 solid rgba(246,242,234,.5); pointer-events:none; transition:opacity .5s ease; }
   .vf .tl{ top:72px; left:12px; border-top-width:2px; border-left-width:2px; }
   .vf .tr{ top:72px; right:12px; border-top-width:2px; border-right-width:2px; }
@@ -233,21 +227,21 @@
   .intro-learn{ grid-area:learn; margin-top:28px; }
 
   /* The deck: playing cards drifting past (sideways on phones, up and down in two columns on laptops) */
-  .deck{ grid-area:deck; position:relative; height:340px; margin:34px -20px 0; overflow:hidden;
+  .deck{ grid-area:deck; position:relative; height:250px; margin:34px -20px 0; overflow:hidden;
     -webkit-mask-image:linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image:linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
-  @media (min-width:768px){ .deck{ height:376px; margin-inline:-32px; } }
+  @media (min-width:768px){ .deck{ height:292px; margin-inline:-32px; } }
   .deck-in{ position:absolute; inset:0; }
   .deck-track{ display:flex; align-items:center; width:max-content; height:100%; animation:deckX 52s linear infinite; }
   .deck-track.b{ display:none; }
   .deck:hover .deck-track{ animation-play-state:paused; }
   .pcard-w{ flex:none; padding:0 7px; }
-  .pcard{ position:relative; display:flex; flex-direction:column; width:190px; aspect-ratio:5/8; padding:12px 12px 0; border-radius:16px; overflow:hidden;
+  .pcard{ position:relative; display:flex; flex-direction:column; width:156px; aspect-ratio:5/7; padding:12px 12px 0; border-radius:16px; overflow:hidden;
     background:radial-gradient(90% 58% at 50% 42%, rgba(255,255,255,.075), transparent 70%), linear-gradient(180deg, #1a1816, #0e0d0c);
     border:1px solid rgba(237,178,102,.26);
     box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 24px 40px -28px rgba(0,0,0,.95), 0 16px 32px -24px rgba(224,145,58,.32);
     transform:rotate(var(--tilt, 0deg)); transition:transform .45s var(--spring); }
   .pcard:hover{ transform:translateY(-6px) rotate(0deg) scale(1.03); }
-  @media (min-width:768px){ .pcard{ width:212px; } }
+  @media (min-width:768px){ .pcard{ width:184px; } }
   .pcard::before{ content:""; position:absolute; inset:7px; border-radius:11px; border:1px solid rgba(255,255,255,.07); pointer-events:none; }
   .pc-idx{ position:absolute; z-index:1; display:flex; flex-direction:column; align-items:center; gap:4px; font:600 11px/1 var(--mono); letter-spacing:.04em; color:var(--accent-ink); }
   .pc-idx svg{ width:12px; height:12px; }
@@ -255,8 +249,7 @@
   .pc-idx.br{ bottom:14px; right:14px; transform:rotate(180deg); }
   .pc-fig{ flex:1; min-height:0; display:flex; align-items:flex-end; justify-content:center; padding:6px 10px 0; }
   .pc-fig img{ height:100%; width:auto; max-width:100%; object-fit:contain; }
-  .pc-name{ margin:6px 0 0; text-align:center; font:500 15px/1.15 var(--display); letter-spacing:-.015em; white-space:nowrap; }
-  .pc-line{ display:block; min-height:7em; margin:5px 2px 28px; text-align:center; font-size:12px; line-height:1.4; color:var(--mute); text-wrap:balance; }
+  .pc-name{ margin:6px 0 38px; text-align:center; font:500 15px/1.15 var(--display); letter-spacing:-.015em; white-space:nowrap; }
   @keyframes deckX{ to{ transform:translateX(-50%); } }
   @keyframes deckY{ to{ transform:translateY(-50%); } }
   @keyframes deckYr{ from{ transform:translateY(-50%); } to{ transform:translateY(0); } }
@@ -565,6 +558,43 @@
   .tri-row .zt small{ font:600 10.5px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--dim); }
   .tri-row.hot .zt small{ color:var(--accent-ink); }
   .tri-row .pc{ margin-left:auto; font:600 13px/1 var(--mono); color:var(--dim); }
+
+  /* ---------- SINCE LAST TIME: what moved between this result and the one before ---------- */
+  .moved{ border-color:rgba(224,145,58,.4); background:var(--glow), var(--card); }
+  .mv-top{ display:grid; gap:16px; align-items:center; }
+  @media (min-width:640px){ .mv-top{ grid-template-columns:auto minmax(0,1fr); gap:24px; } }
+  .mv-figs{ display:flex; align-items:center; gap:8px; }
+  .mv-fig{ position:relative; display:block; width:84px; height:110px; overflow:hidden; border-radius:14px; background:#0e0d0c; border:1px solid var(--hair); }
+  .mv-fig img{ position:absolute; left:50%; bottom:0; height:94%; width:auto; max-width:none; transform:translateX(-50%); }
+  .mv-fig.old{ opacity:.6; }
+  .mv-fig.old img{ filter:grayscale(.5); }
+  .mv-arrow{ width:20px; height:20px; color:var(--accent-ink); flex:none; }
+  .mv-rows{ display:grid; gap:12px; margin:0; padding:0; list-style:none; }
+  .mv-row{ display:grid; grid-template-columns:76px minmax(0,1fr) auto; gap:4px 12px; align-items:center; }
+  .mv-l{ font-size:14.5px; font-weight:600; }
+  .mv-track{ position:relative; height:10px; border-radius:99px; background:rgba(255,255,255,.07); }
+  .mv-track b{ position:absolute; left:0; top:0; bottom:0; border-radius:99px; background:var(--accent); }
+  .mv-track i{ position:absolute; top:-4px; bottom:-4px; width:2px; margin-left:-1px; border-radius:2px; background:var(--ink); opacity:.55; }
+  .mv-n{ font:600 12.5px/1 var(--mono); color:var(--mute); white-space:nowrap; }
+  .mv-d{ grid-column:3; justify-self:end; padding:3px 8px; border-radius:980px; font:600 11.5px/1.2 var(--mono); background:var(--fill); color:var(--mute); }
+  .mv-d.up{ background:var(--accent-soft); color:var(--accent-ink); }
+  .mv-row .mv-n{ grid-column:2; }
+  .mv-row .mv-l{ grid-row:span 2; }
+  .hist-list{ display:grid; gap:2px; margin:0; padding:0; list-style:none; }
+  .hist-list li{ display:flex; align-items:center; gap:12px; padding:9px 0; border-top:1px solid var(--hair); font-size:14.5px; }
+  .hist-list li:first-child{ border-top:0; }
+  .hist-list .d{ flex:none; width:64px; font:600 12px/1.3 var(--mono); color:var(--dim); }
+  .hist-list .n{ flex:1; min-width:0; }
+  .hist-list .me{ font-size:12px; font-weight:600; color:var(--accent-ink); }
+  .cmp summary{ display:inline-flex; align-items:center; gap:8px; min-height:44px; cursor:pointer; list-style:none; font-size:14.5px; font-weight:600; color:var(--accent-ink); border-radius:8px; }
+  .cmp summary::-webkit-details-marker{ display:none; }
+  .cmp summary:hover{ text-decoration:underline; text-underline-offset:3px; }
+  .cmp summary:focus-visible{ outline:2px solid var(--accent-ink); outline-offset:3px; }
+  .cmp summary i{ width:8px; height:8px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) translateY(-2px); transition:transform .3s var(--spring); }
+  .cmp[open] summary i{ transform:rotate(225deg) translateY(-2px); }
+  .cmp-row{ display:flex; gap:8px; }
+  .cmp-row input{ flex:1; min-width:0; }
+  .cmp-row .btn{ flex:none; min-height:52px; }
 
   /* ---------- FOOTER: Instagram, WhatsApp, WMS, then the tagline ---------- */
   #foot{ border-top:1px solid var(--hair); }
@@ -992,8 +1022,8 @@
   <div class="stage-shade"></div>
   <div class="stage-grain"></div>
 </div>
-<!-- Ambience on every screen: slow light, a little film grain, dust in the light, and now and then a falling spark -->
-<div class="amb" aria-hidden="true"><div class="amb-leak"></div><div class="amb-grain"></div><canvas id="dust"></canvas></div>
+<!-- Ambience on every screen: a very faint film grain -->
+<div class="amb" aria-hidden="true"><div class="amb-grain"></div></div>
 <div class="vf" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
 <div class="hud" aria-hidden="true"><span class="rec"><b></b><span id="hudRec">Ready</span></span><span id="hudTake">Creator Archetype</span><span id="hudTc">About 3 min</span></div>
 <div class="flash" id="flash" aria-hidden="true"></div>
@@ -1161,6 +1191,22 @@
       </div>
     </div>
 
+    <!-- Since last time: shows when this phone (or the link) has an earlier result to compare with -->
+    <section class="card card-pad md:!p-8 mt-6 moved" id="moved" hidden aria-labelledby="mvTitle">
+      <div class="eyebrow" id="mvWhen">Since last time</div>
+      <div class="mv-top mt-4">
+        <div class="mv-figs" aria-hidden="true">
+          <span class="mv-fig old" id="mvOld"></span>
+          <svg class="mv-arrow" id="mvArrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span class="mv-fig" id="mvNew"></span>
+        </div>
+        <div><h2 class="t-section" id="mvTitle"></h2><p class="body mt-1" id="mvSub"></p></div>
+      </div>
+      <ul class="mv-rows mt-6" id="mvRows"></ul>
+      <div class="dgrid mt-5" id="mvBoxes"></div>
+      <p class="hint mt-4">Your result can change as you practise. Take it again in a month and see what moves.</p>
+    </section>
+
     <!-- Jump to a part -->
     <nav class="jump mt-6" aria-label="Jump to a part of your result">
       <a href="#part-you">About you</a><a href="#part-watch">Watch-outs</a><a href="#part-plan">Your plan</a><a href="#playbook">Playbook</a><a href="#rec">Want help?</a>
@@ -1190,6 +1236,19 @@
         <button type="button" class="btn btn-ghost" id="copyMine">Copy my link</button>
       </div>
       <p class="hint mt-3" id="keepNote" aria-live="polite"></p>
+      <div class="hist mt-6" id="histBox" hidden>
+        <div class="eyebrow">Your results on this phone</div>
+        <ul class="hist-list mt-3" id="histList"></ul>
+      </div>
+      <details class="cmp mt-5" id="cmpBox">
+        <summary>Have an older result link? Compare it<i aria-hidden="true"></i></summary>
+        <div class="cmp-row field !mb-0 mt-3">
+          <label for="cmpIn" class="sr-only">Your older result link</label>
+          <input type="url" id="cmpIn" placeholder="Paste your old link here" autocomplete="off" inputmode="url" />
+          <button type="button" class="btn btn-ghost" id="cmpBtn">Compare</button>
+        </div>
+        <p class="hint mt-2" id="cmpNote" aria-live="polite"></p>
+      </details>
     </div>
 
     <!-- Part 1 -->
@@ -3163,58 +3222,6 @@
   const screens = Array.from(document.querySelectorAll('.screen'));
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Dust in the light: a few slow specks drifting up, and now and then a falling spark. Still if motion is reduced ---------- */
-  (function dust() {
-    const c = document.getElementById('dust');
-    if (!c || !c.getContext) return;
-    const ctx = c.getContext('2d');
-    let W = 0, H = 0, P = [], spark = null, last = 0, next = performance.now() + 5000;
-    function size() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      W = window.innerWidth; H = window.innerHeight;
-      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
-      c.style.width = W + 'px'; c.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(56, Math.max(22, W * H / 24000)));
-      P = Array.from({ length: n }, () => ({
-        x: Math.random() * W, y: Math.random() * H, r: .4 + Math.random() * 1.2,
-        vx: (Math.random() - .5) * .08, vy: -(.03 + Math.random() * .11),
-        a: .12 + Math.random() * .4, t: Math.random() * 6.28, s: .004 + Math.random() * .012, warm: Math.random() < .55
-      }));
-    }
-    function draw(now) {
-      ctx.clearRect(0, 0, W, H);
-      for (const p of P) {
-        if (!reduce) {
-          p.x += p.vx; p.y += p.vy; p.t += p.s;
-          if (p.y < -4) { p.y = H + 4; p.x = Math.random() * W; }
-          if (p.x < -4) p.x = W + 4; else if (p.x > W + 4) p.x = -4;
-        }
-        const al = p.a * (.55 + .45 * Math.sin(p.t));
-        ctx.fillStyle = p.warm ? 'rgba(237,178,102,' + al + ')' : 'rgba(246,242,234,' + (al * .8) + ')';
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
-      }
-      if (reduce) return;
-      if (!spark && now > next) {
-        const left = Math.random() < .5;
-        spark = { x: left ? Math.random() * W * .5 : W * .5 + Math.random() * W * .5, y: Math.random() * H * .35,
-                  vx: (left ? 1 : -1) * (4.5 + Math.random() * 3), vy: 2 + Math.random() * 1.6, life: 0, max: 50 };
-      }
-      if (spark) {
-        spark.life++; spark.x += spark.vx; spark.y += spark.vy;
-        const al = Math.sin(Math.PI * spark.life / spark.max) * .5, tx = spark.x - spark.vx * 14, ty = spark.y - spark.vy * 14;
-        const g = ctx.createLinearGradient(spark.x, spark.y, tx, ty);
-        g.addColorStop(0, 'rgba(246,220,168,' + al + ')'); g.addColorStop(1, 'rgba(246,220,168,0)');
-        ctx.strokeStyle = g; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(spark.x, spark.y); ctx.lineTo(tx, ty); ctx.stroke();
-        if (spark.life >= spark.max) { spark = null; next = now + 8000 + Math.random() * 8000; }
-      }
-    }
-    function loop(now) { if (now - last > 33) { draw(now); last = now; } requestAnimationFrame(loop); }
-    size();
-    window.addEventListener('resize', () => { size(); if (reduce) draw(0); });
-    if (reduce) draw(0); else requestAnimationFrame(loop);
-  })();
   const NAMES = { 's-intro': 'intro', 's-quiz': 'quiz', 's-gate': 'gate', 's-result': 'result' };
 
   function show(id) {
@@ -3248,8 +3255,7 @@
     return '<li class="pcard-w"><div class="pcard" style="--tilt:' + (n % 2 ? 1.4 : -1.4) + 'deg">' + corner('tl') +
       '<span class="pc-fig">' + charHTML(k, { g: g, eager: true, video: !reduce, lazy: true }) + '</span>' +
       '<span class="pc-name">' + esc(ARCH[k].name) + '</span>' +
-      '<span class="pc-line">' + esc(ARCH[k].blurb) + '</span>' +
-      corner('br') + '</div></li>'; // no way or element on the front page, so the result stays a surprise; a short description instead
+      corner('br') + '</div></li>'; // no way or element on the front page, so the result stays a surprise
   }
   // Column A shows each type as first made, column B (laptops) the other version, so both women and men are in the deck.
   const deckSet = (keys, alt) => keys.map(k => deckCard(k, alt ? otherG(SLUG[k]) : '')).join('');
@@ -3954,6 +3960,7 @@
 
   function renderResult(fresh) {
     const r = compute(); current = r;
+    trackHistory(r); paintMoved(r); paintHistory();
     const a = r.a;
     const lead = store.get('localStorage', LEAD_KEY);
     const first = myFirst();
@@ -4687,12 +4694,100 @@
     m[2].split('').forEach((ch, n) => { const i = MODE_QS[n], v = +ch; if (ch !== 'x' && v < Q[i].o.length && v !== answers[i]) second[i] = v; });
     return { answers, second };
   }
-  const myQuery = () => '?r=' + resultCode() + (topic ? '&about=' + encodeURIComponent(topic) : '');
+  const myQuery = () => '?r=' + resultCode() + (prevEntry ? '&was=' + prevEntry.c : '') + (topic ? '&about=' + encodeURIComponent(topic) : '');
   const myResultLink = () => SITE + myQuery();
   function showMyLink() {
     $('#myLinkText').textContent = myResultLink();
     try { history.replaceState(null, '', location.pathname + myQuery()); } catch (_) {}
   }
+  /* ---------- Since last time ----------
+     Every result is kept in a short history on this phone (newest last). The one before the current result is "last time".
+     The link also carries it (&was=), so the comparison still shows on another phone, and an old link can be pasted in to compare. */
+  const HIST_KEY = 'wms_history';
+  let prevEntry = null;
+  function computeFrom(answers, second) {
+    const a0 = state.answers, s0 = state.second;
+    state.answers = answers; state.second = second;
+    try { return compute(); } finally { state.answers = a0; state.second = s0; }
+  }
+  const keyOfCode = c => { const x = readResultCode(c); return x ? computeFrom(x.answers, x.second).key : ''; };
+  function readHist() {
+    const h = store.get('localStorage', HIST_KEY);
+    return Array.isArray(h) ? h.filter(e => e && typeof e.c === 'string' && readResultCode(e.c)) : [];
+  }
+  function trackHistory(r) {
+    const code = resultCode();
+    let h = readHist(), i = h.findIndex(e => e.c === code);
+    const was = new URLSearchParams(location.search).get('was');
+    if (was && was !== code && readResultCode(was) && !h.some(e => e.c === was)) {
+      const w = { c: was, k: keyOfCode(was), at: null };
+      if (i === -1) h.push(w); else { h.splice(i, 0, w); i++; }
+    }
+    if (i === -1) { h.push({ c: code, k: r.key, at: Date.now() }); i = h.length - 1; }
+    if (h.length > 10) { const cut = h.length - 10; h = h.slice(cut); i -= cut; }
+    store.set('localStorage', HIST_KEY, h);
+    prevEntry = i > 0 ? h[i - 1] : null;
+  }
+  const shortDate = at => at ? new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+  function paintMoved(r) {
+    const card = $('#moved'), p = prevEntry && readResultCode(prevEntry.c);
+    card.hidden = !p;
+    if (!p) return;
+    const o = computeFrom(p.answers, p.second), same = o.key === r.key, way = m => MODES[m].label;
+    $('#mvWhen').textContent = prevEntry.at ? 'Since ' + shortDate(prevEntry.at) : 'Since your last result';
+    $('#mvOld').hidden = same; $('#mvArrow').style.display = same ? 'none' : '';
+    $('#mvOld').innerHTML = same ? '' : charHTML(o.key, { g: r.g });
+    $('#mvNew').innerHTML = charHTML(r.key, { g: r.g });
+    $('#mvTitle').textContent = same ? 'Still ' + r.a.name + '.' : 'You were ' + o.a.name + '. Now you\'re ' + r.a.name + '.';
+    const d = m => r.pct[m] - o.pct[m];
+    const big = MODE_ORDER.slice().sort((x, y) => Math.abs(d(y)) - Math.abs(d(x)))[0];
+    $('#mvSub').textContent = d(big) !== 0 ? 'Biggest move: ' + way(big) + ', ' + (d(big) > 0 ? 'up ' : 'down ') + Math.abs(d(big)) + ' points.'
+      : o.energy !== r.energy ? 'Your ways stayed the same. Your element moved from ' + ENERGY[o.energy] + ' to ' + ENERGY[r.energy] + '.'
+      : 'Your answers came out much the same. Your ways didn\'t move.';
+    $('#mvRows').innerHTML = MODE_ORDER.map(m => {
+      const x = d(m), tag = x === 0 ? 'same' : (x > 0 ? '+' : '−') + Math.abs(x);
+      return '<li class="mv-row"><span class="mv-l">' + way(m) + '</span><span class="mv-track"><b style="width:' + r.pct[m] + '%"></b><i style="left:' + o.pct[m] + '%"></i></span>' +
+        '<span class="mv-d' + (x > 0 ? ' up' : '') + '">' + tag + '</span><span class="mv-n">' + o.pct[m] + '% → ' + r.pct[m] + '%</span></li>';
+    }).join('');
+    const fire = x => Math.round(100 * x.spark / ((x.spark + x.steady) || 1));
+    const el = o.energy === r.energy
+      ? 'Still ' + ENERGY[r.energy] + '. Fire went from ' + fire(o) + '% to ' + fire(r) + '% of your energy.'
+      : 'You moved from ' + ENERGY[o.energy] + ' to ' + ENERGY[r.energy] + '. Fire went from ' + fire(o) + '% to ' + fire(r) + '% of your energy.';
+    const st = r.side === o.side ? (r.side ? 'Still ' + way(r.side) + '.' : 'No clear strength yet, same as last time.')
+      : r.side ? (o.side ? 'Now ' + way(r.side) + ', was ' + way(o.side) + '.' : 'New: ' + way(r.side) + '. You had no clear strength last time.')
+      : 'No clear strength this time. It was ' + way(o.side) + '.';
+    $('#mvBoxes').innerHTML = box('Your element', el) + box('Your strength', st, r.side && r.side !== o.side ? 'good' : '');
+  }
+  function paintHistory() {
+    const h = readHist(), code = resultCode();
+    $('#histBox').hidden = h.length < 2;
+    $('#histList').innerHTML = h.slice().reverse().slice(0, 6).map(e => {
+      const name = ARCH[e.k] ? ARCH[e.k].name : 'A result', me = e.c === code;
+      return '<li><span class="d">' + (shortDate(e.at) || 'Earlier') + '</span><span class="n">' + esc(name) + '</span>' +
+        (me ? '<span class="me">This one</span>' : '<a class="lnk text-[14px]" href="' + SITE + '?r=' + e.c + '">Open</a>') + '</li>';
+    }).join('');
+  }
+  function compareOld() {
+    const raw = $('#cmpIn').value.trim(), note = $('#cmpNote');
+    let c = raw;
+    try { const u = new URL(raw); c = u.searchParams.get('r') || ''; } catch (_) { const m = /[?&]r=([0-9x-]+)/.exec(raw); if (m) c = m[1]; }
+    if (!readResultCode(c)) { note.textContent = 'That doesn\'t look like a Creator Archetype result link. It should have ?r= in it.'; return; }
+    if (c === resultCode()) { note.textContent = 'That\'s this result. Paste an older one to compare.'; return; }
+    let h = readHist();
+    let e = h.find(x => x.c === c);
+    if (!e) {
+      e = { c: c, k: keyOfCode(c), at: null };
+      const i = h.findIndex(x => x.c === resultCode());
+      if (i === -1) h.push(e); else h.splice(i, 0, e);
+      store.set('localStorage', HIST_KEY, h.slice(-10));
+    }
+    prevEntry = e;
+    paintMoved(current); paintHistory(); showMyLink();
+    note.textContent = 'Done. It\'s at the top, under your character.';
+    scrollToEl($('#moved'));
+  }
+  $('#cmpBtn').addEventListener('click', compareOld);
+  $('#cmpIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); compareOld(); } });
   // Their stage step, with a face-free way to do it when they said they'd rather not be on camera.
   const weekStep = r => {
     const st = DEEPER[r.key].stage[r.stage][2], shy = r.cam === 'avoid' || r.cam === 'voice';
