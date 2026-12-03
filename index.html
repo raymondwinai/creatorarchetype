@@ -934,7 +934,7 @@
     <div class="mt-3"><span class="eyebrow" id="qPart">Part 1 · You</span><span class="sr-only" id="qCount" aria-live="polite">Question 1 of 14</span></div>
     <div id="qSlide" class="mt-8 md:mt-12">
       <h2 class="qtext" id="qText" tabindex="-1" data-focus></h2>
-      <p class="qhint" id="qHint" hidden><b>Pick one, or two if you're torn.</b> Your first pick counts more.</p>
+      <p class="qhint" id="qHint" hidden></p>
       <div class="opts mt-7 md:mt-9" id="qOpts" role="group" aria-labelledby="qText"></div>
     </div>
     <div class="q-actions mt-6 flex items-center justify-between gap-4">
@@ -1799,60 +1799,60 @@
       ['A man.', { g: 'm' }],
       ['Either is fine.', { g: '' }] ] },
     { part: 1, tie: 1, q: 'You\'ve got an idea you want to share. What do you do first?', o: [
-      ['Talk about it with someone straight away.', { m: 'talk' }],
-      ['Write it down to work out what I think.', { m: 'write' }],
+      ['Tell someone straight away.', { m: 'talk' }],
+      ['Write it down.', { m: 'write' }],
       ['Picture how it would look.', { m: 'show' }],
-      ['Turn it into a how-to others can follow.', { m: 'teach' }] ] },
-    { part: 1, q: 'You walk into a party where you don\'t know anyone. What do you do?', o: [
-      ['Go up to a group and introduce myself.', { e: 'spark', p: 2 }],
-      ['Make a joke to get a conversation going.', { e: 'spark', p: 1 }],
-      ['Find one person and have a good chat.', { e: 'steady', p: 1 }],
-      ['Stay near the edge and let people come to me.', { e: 'steady', p: 2 }] ] },
-    { part: 1, tie: 3, q: 'What are you known for among friends or colleagues?', o: [
-      ['Being easy to talk to.', { m: 'talk' }],
-      ['Always finding the right words.', { m: 'write' }],
-      ['Having great taste.', { m: 'show' }],
-      ['Explaining things simply.', { m: 'teach' }] ] },
+      ['Plan how to explain it.', { m: 'teach' }] ] },
+    { part: 1, fixed: true, hint: 'Pick what you do most of the time.', q: 'You walk into a party where you don\'t know anyone. What do you do?', o: [
+      ['Walk up to a group and say hi.', { e: 'spark', p: 2 }],
+      ['Move around and chat to a few people.', { e: 'spark', p: 1 }],
+      ['Find one person and talk properly.', { e: 'steady', p: 1 }],
+      ['Wait for people to come to me.', { e: 'steady', p: 2 }] ] },
+    { part: 1, tie: 3, q: 'What do friends come to you for?', o: [
+      ['A good chat.', { m: 'talk' }],
+      ['Help writing a message or caption.', { m: 'write' }],
+      ['Help making something look good.', { m: 'show' }],
+      ['Help understanding how something works.', { m: 'teach' }] ] },
     { part: 1, tie: 5, q: 'A friend asks about your last holiday. What do you do?', o: [
-      ['Tell them all about it, there and then.', { m: 'talk' }],
-      ['Send them a long message about it later.', { m: 'write' }],
+      ['Tell them all about it.', { m: 'talk' }],
+      ['Write them a long message.', { m: 'write' }],
       ['Show them my photos and videos.', { m: 'show' }],
-      ['Send them a list of tips to plan their own.', { m: 'teach' }] ] },
-    { part: 1, q: 'When you tell a story, how do you usually tell it?', o: [
-      ['Loud and lively, with lots of hand movements.', { e: 'spark', p: 2 }],
-      ['Quick and funny.', { e: 'spark', p: 1 }],
-      ['Warm and personal.', { e: 'steady', p: 1 }],
-      ['Calm and to the point.', { e: 'steady', p: 2 }] ] },
-    { part: 1, tie: 4, q: 'When you\'re stuck on a problem, what helps most?', o: [
-      ['Talking it through out loud.', { m: 'talk' }],
-      ['Writing it down or journalling.', { m: 'write' }],
-      ['A change of scenery, or looking at something inspiring.', { m: 'show' }],
+      ['Send them tips for their own trip.', { m: 'teach' }] ] },
+    { part: 1, fixed: true, hint: 'Pick what you do most of the time.', q: 'When you tell a story, how does it come out?', o: [
+      ['Loud and animated, hands going.', { e: 'spark', p: 2 }],
+      ['Quick and upbeat.', { e: 'spark', p: 1 }],
+      ['Relaxed and warm.', { e: 'steady', p: 1 }],
+      ['Quiet and calm.', { e: 'steady', p: 2 }] ] },
+    { part: 1, tie: 4, q: 'You\'re stuck on a problem. What helps most?', o: [
+      ['Talking it through with someone.', { m: 'talk' }],
+      ['Writing it down.', { m: 'write' }],
+      ['Looking at things that inspire me.', { m: 'show' }],
       ['Researching it and making a plan.', { m: 'teach' }] ] },
-    { part: 1, etie: true, q: 'Something goes wrong at work. What do you do?', o: [
-      ['Take charge and get everyone moving.', { e: 'spark', p: 2 }],
-      ['Lighten the mood, then sort it out.', { e: 'spark', p: 1 }],
-      ['Stay calm and help everyone settle.', { e: 'steady', p: 1 }],
-      ['Quietly fix it in the background.', { e: 'steady', p: 2 }] ] },
+    { part: 1, etie: true, fixed: true, hint: 'Pick what you do most of the time.', q: 'Something goes wrong at work. What do you do first?', o: [
+      ['Jump in and take charge.', { e: 'spark', p: 2 }],
+      ['Get everyone talking and moving.', { e: 'spark', p: 1 }],
+      ['Calm everyone down first.', { e: 'steady', p: 1 }],
+      ['Quietly fix it myself.', { e: 'steady', p: 2 }] ] },
     { part: 1, tie: 6, q: 'You have to give a talk tomorrow. How do you prepare?', o: [
-      ['Know my main points and just speak naturally.', { m: 'talk' }],
-      ['Write out exactly what I\'ll say.', { m: 'write' }],
+      ['Know my main points, then just talk.', { m: 'talk' }],
+      ['Write it out word for word.', { m: 'write' }],
       ['Make the slides look great.', { m: 'show' }],
-      ['Build a clear structure people can follow.', { m: 'teach' }] ] },
-    { part: 1, q: 'Pick a weekend.', o: [
+      ['Plan clear steps people can follow.', { m: 'teach' }] ] },
+    { part: 1, hint: 'Pick what you do most of the time.', q: 'Pick a weekend.', o: [
       ['Busy and fun, trying something new.', { e: 'spark', p: 1 }],
       ['Slow and easy, with a few close friends.', { e: 'steady', p: 1 }] ] },
     { part: 1, tie: 2, q: 'Which compliment would mean the most to you?', o: [
-      ['“You always make my day.”', { m: 'talk' }],
-      ['“You put into words exactly what I was feeling.”', { m: 'write' }],
-      ['“I can always tell when something\'s yours.”', { m: 'show' }],
+      ['“I could listen to you talk all day.”', { m: 'talk' }],
+      ['“Your message said exactly how I felt.”', { m: 'write' }],
+      ['“Everything you make looks so good.”', { m: 'show' }],
       ['“You explained that better than anyone.”', { m: 'teach' }] ] },
     // Part 2 doesn't change your type. It picks the camera tips and the inner-voice advice on the result.
-    { part: 2, fixed: true, q: 'The camera is on and it\'s your turn to talk. Honestly, how do you feel?', o: [
-      ['I love it. It\'s hard to get me to stop.', { cam: 'love' }],
-      ['Awkward for a minute, then I\'m fine.', { cam: 'warm' }],
+    { part: 2, fixed: true, hint: 'Be honest. This changes your advice, not your type.', q: 'The camera is on and it\'s your turn to talk. Honestly, how do you feel?', o: [
+      ['I love it.', { cam: 'love' }],
+      ['Awkward at first, then I\'m fine.', { cam: 'warm' }],
       ['I\'d rather talk over footage than be in it.', { cam: 'voice' }],
       ['I\'d rather not be on camera at all.', { cam: 'avoid' }] ] },
-    { part: 2, q: 'Right before you share something online, what does the voice in your head say?', o: [
+    { part: 2, hint: 'They might all sound familiar. Pick the loudest one.', q: 'Right before you share something online, which voice in your head is loudest?', o: [
       ['“Who am I to talk about this?”', { imp: 'cred' }],
       ['“It\'s not good enough yet.”', { imp: 'perfect' }],
       ['“What will people think of me?”', { imp: 'judge' }],
@@ -2919,7 +2919,9 @@
     qText.textContent = q.q;
     qOpts.innerHTML = '';
     const multi = isMulti(state.i);
-    $('#qHint').hidden = !multi;
+    const hint = $('#qHint');
+    hint.hidden = !(multi || q.hint);
+    hint.innerHTML = multi ? '<b>Two feel true? Pick both.</b> Your first pick counts more.' : (q.hint ? esc(q.hint) : '');
     $('#qNext').hidden = !multi;
     state.order[state.i].forEach((idx, pos) => {
       const b = document.createElement('button');
