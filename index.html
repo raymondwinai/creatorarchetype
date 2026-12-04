@@ -612,6 +612,22 @@
   .foot-c{ font-size:12.5px; color:var(--dim); }
 
   /* ---------- THE CREATOR PLAYBOOK ($47) ---------- */
+  /* Free vs Playbook table */
+  .pb-cmp{ border-radius:20px; border:1px solid var(--hair); background:var(--card); overflow:hidden; box-shadow:var(--lift-1); }
+  .pb-cmp-row{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.1fr); }
+  .pb-cmp-row > span{ display:block; padding:13px 12px; font-size:13.5px; line-height:1.4; border-top:1px solid var(--hair); min-width:0; }
+  @media (min-width:640px){ .pb-cmp-row > span{ padding:15px 18px; font-size:15px; } }
+  .pb-cmp-row.head > span{ border-top:0; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:3px; font:600 15px/1.2 var(--display); letter-spacing:-.01em; }
+  .pb-cmp-row.head small{ font:600 11px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--dim); }
+  .pb-cmp-row.head .p small{ color:var(--accent-ink); }
+  .pb-cmp-row .l{ color:var(--ink); font-weight:600; }
+  .pb-cmp-row .f{ color:var(--mute); }
+  .pb-cmp-row .p{ background:rgba(224,145,58,.08); border-left:1px solid rgba(224,145,58,.3); color:var(--ink); }
+  .pb-cmp-row.head .p{ background:rgba(224,145,58,.16); }
+  .pb-cmp-row .p b{ font-weight:600; color:var(--accent-ink); }
+  .pb-cmp-row svg{ display:block; width:18px; height:18px; color:var(--accent-ink); }
+  .pb-cmp-row .f svg{ color:var(--mute); }
+  .pb-cmp-row .no{ color:var(--dim); font-size:18px; }
   .pb-solo{ padding-top:28px; }
   .pb-hello{ margin:0 auto 18px; max-width:46ch; font-size:15px; line-height:1.55; color:var(--mute); }
   .pb-hello b{ color:var(--ink); font-weight:600; }
@@ -1555,9 +1571,10 @@
 
     <!-- Your first 30 days -->
     <section class="rsec" id="roadmap" aria-labelledby="rmTitle">
-      <div class="eyebrow">Your first 30 days</div>
+      <div class="eyebrow">Your first month, week by week</div>
       <h2 class="t-large mt-2" id="rmTitle">30 days to post like you</h2>
       <p class="body mt-2">One focus a week. Small, rough and posted beats big and saved.</p>
+      <p class="hint mt-2">Want it day by day, with scripts? <a class="lnk font-semibold js-pb" href="./?go=playbook">That's the Playbook →</a></p>
       <ol class="rm mt-6" id="rmWeeks"></ol>
     </section>
 
@@ -1589,7 +1606,7 @@
         <span class="pbc-fig" id="pbcFig" aria-hidden="true"></span>
         <span class="pbc-txt">
           <span class="pb-pill"><i></i>Creator Archetype Playbook · $47</span>
-          <span class="pbc-h" id="pbcTitle">Your result says who you are. <span>Your Playbook shows you what to do with it.</span></span>
+          <span class="pbc-h" id="pbcTitle">You know your type. <span>Now get the day-by-day plan.</span></span>
           <span class="pbc-p" id="pbcP"></span>
           <span class="pbc-go">See what's inside <span aria-hidden="true">→</span></span>
         </span>
@@ -1718,6 +1735,24 @@
         <p class="lead mt-5" id="pbLead"></p>
       </div>
 
+      <!-- Free vs Playbook: what the free result gives and what the $47 adds, side by side -->
+      <div class="rcol pb-block">
+        <div class="pb-center">
+          <div class="eyebrow">Free vs Playbook</div>
+          <h3 class="pb-h2">What you get free, <span>and what $47 adds</span></h3>
+        </div>
+        <div class="pb-cmp mt-7" role="table" aria-label="What's in the free result and what's in the Playbook">
+          <div class="pb-cmp-row head" role="row"><span class="l" role="columnheader"><span class="sr-only">What you get</span></span><span class="f" role="columnheader">Free result<small>Free</small></span><span class="p" role="columnheader">Playbook<small>$47 one-off</small></span></div>
+          <div class="pb-cmp-row" role="row"><span class="l" role="rowheader">Your type, sub-type and strengths</span><span class="f" role="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="p" role="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+          <div class="pb-cmp-row" role="row"><span class="l" role="rowheader">Your first post and first week</span><span class="f" role="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="p" role="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+          <div class="pb-cmp-row" role="row"><span class="l" role="rowheader">Your month</span><span class="f" role="cell">A 4-week outline</span><span class="p" role="cell"><b>30 daily lessons</b>, 5 minutes each</span></div>
+          <div class="pb-cmp-row" role="row"><span class="l" role="rowheader">What to post</span><span class="f" role="cell">3 formats, one example each</span><span class="p" role="cell"><b>30 ready-to-film scripts</b> for your topic</span></div>
+          <div class="pb-cmp-row" role="row"><span class="l" role="rowheader">Watch-outs</span><span class="f" role="cell">What trips you up</span><span class="p" role="cell"><b>What to do</b> when a post flops or gets a bad comment</span></div>
+          <div class="pb-cmp-row" role="row"><span class="l" role="rowheader">Pricing, selling, who to hire</span><span class="f" role="cell"><span class="no" aria-label="Not included">–</span></span><span class="p" role="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+          <div class="pb-cmp-row" role="row"><span class="l" role="rowheader">Live Q&amp;A every month</span><span class="f" role="cell"><span class="no" aria-label="Not included">–</span></span><span class="p" role="cell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        </div>
+      </div>
+
       <div class="rcol pb-center pb-block">
         <div class="eyebrow">Who it's for</div>
         <h3 class="pb-h2">For anyone who knows they should post, <span>but keeps putting it off</span></h3>
@@ -1732,11 +1767,11 @@
         </div>
         <div class="pb-mock" id="pbMock" aria-hidden="true"></div>
         <div class="pb-cards">
-          <article class="pb-card"><span class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M9 14l2 2 4-4"/></svg></span><h4>30 days, guided</h4><p>One short lesson a day for your type: what to post, how to film it, and what to do when a post flops.</p></article>
-          <article class="pb-card"><span class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span><h4>Scripts and hooks</h4><p id="pbScripts"></p></article>
-          <article class="pb-card"><span class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3"/><path d="M4 13h16"/></svg></span><h4>Your type at work</h4><p>How to sell, price and get help around your type, plus how to quiet your inner voice and the money story that holds you back.</p></article>
+          <article class="pb-card"><span class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M9 14l2 2 4-4"/></svg></span><h4>30 daily lessons</h4><p>One 5-minute lesson a day for your type: what to post, how to film it, and what to do when a post flops, gets a bad comment or goes quiet.</p></article>
+          <article class="pb-card"><span class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span><h4>30 ready-to-film scripts</h4><p id="pbScripts"></p></article>
+          <article class="pb-card"><span class="pb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3"/><path d="M4 13h16"/></svg></span><h4>Your type at work</h4><p>How to price, how to sell without feeling salesy, and who to hire first, written for your type.</p></article>
         </div>
-        <p class="pb-plus"><b>Plus</b> a monthly retake that shows what moved, and a live Q&amp;A every month.</p>
+        <p class="pb-plus"><b>Plus</b> a live Q&amp;A every month.</p>
       </div>
 
       <div class="pb-block">
@@ -3276,7 +3311,7 @@
   /* ---------- Folds: the long result sections show their heading and first line, with "Read more" for the rest ----------
      [section id, how many of its first children stay open]. Everything after that moves into a hidden body. */
   const FOLDS = [['use', 2], ['stage', 3], ['second', 2], ['work', 3], ['express', 3], ['zones', 3], ['avoid', 3], ['push', 3], ['privacy', 3], ['ai', 3],
-                 ['strategy', 3], ['formats', 3], ['roadmap', 3], ['growth', 3], ['about', 3]];
+                 ['strategy', 3], ['formats', 3], ['roadmap', 4], ['growth', 3], ['about', 3]];
   FOLDS.forEach(([id, keep]) => {
     const sec = document.getElementById(id);
     if (!sec || sec.children.length <= keep) return;
@@ -3842,9 +3877,9 @@
   let pbJoinedNow = false;
   const pbJoined = () => pbJoinedNow || !!store.get('localStorage', PB_KEY);
   const PB_FAQ = [
-    ['What is the Creator Archetype Playbook?', 'A step-by-step guide built on your creator type. It takes what your free result says about you and turns it into 30 days of posts, scripts and habits you can actually follow.'],
-    ['What\'s inside?', '30 days of short lessons for your type, 30 post ideas with ready-to-film hooks, how to sell, price and get help around your type, a monthly retake that shows what moved, and a live Q&A every month.'],
-    ['How is it different from my free result?', 'Your free result tells you who you are as a creator. The Playbook tells you what to do with it, day by day, with scripts written for your type and your topic.'],
+    ['What is the Creator Archetype Playbook?', 'A 30-day, step-by-step guide built on your creator type. One short lesson and one ready-to-film script a day, so you always know what to post next.'],
+    ['What\'s inside?', '30 daily lessons (5 minutes each), 30 ready-to-film scripts for your topic, what to do when a post flops or gets a bad comment, how to price, sell and who to hire first for your type, and a live Q&A every month.'],
+    ['How is it different from my free result?', 'Your free result tells you who you are, and gives you your first post, your first week and a 4-week outline. The Playbook is the day-by-day version: 30 daily lessons, 30 ready-to-film scripts for your topic, what to do when things go wrong, and pricing, selling and who to hire for your type.'],
     ['How quickly do I get it?', 'It\'s launching soon. Join the early list and we\'ll email you the moment it opens, at the launch price.'],
     ['Can I come back to it later?', 'Yes. It\'s yours to keep, and the link is sent to your email so you can open it on any phone or laptop.'],
     ['How much is it?', '$47 USD, paid once. No subscription, nothing to cancel.'],
@@ -3856,7 +3891,7 @@
   // The small card on the result.
   function paintPbCard(r) {
     $('#pbcFig').innerHTML = charHTML(r.key, { g: r.g });
-    $('#pbcP').textContent = '30 days of posts, scripts and habits, made for ' + r.a.name + '. $47, one-off.';
+    $('#pbcP').textContent = '30 daily lessons and 30 ready-to-film scripts, made for ' + r.a.name + '. $47, one-off.';
     $('#pbCard').href = './?go=playbook&r=' + resultCode() + (topic ? '&about=' + encodeURIComponent(topic) : '');
   }
   // The Playbook page. r is their result if we know it (from the link or this phone), or null for someone who hasn't taken the quiz.
@@ -3865,8 +3900,8 @@
     pbR = r;
     const tp = (() => { try { return topic || ''; } catch (_) { return ''; } })();
     const name = r ? r.a.name : '';
-    $('#pbLead').textContent = 'Your free result shows how you\'re built. The Playbook turns it into 30 days of posts, scripts and habits made for ' +
-      (r ? name : 'your creator type') + ', so you\'re never stuck on what to post.';
+    $('#pbLead').textContent = r ? 'Your free result shows how you\'re built and gives you your first week. The Playbook takes you through the next 30 days: one short lesson and one ready-to-film script a day, made for ' + name + '.'
+      : 'One short lesson and one ready-to-film script a day, for 30 days. It starts with the free quiz (3 minutes), and the Playbook is $47.';
     $('#pbHello').hidden = !r;
     if (r) $('#pbHello').innerHTML = 'Made for you: <b>' + esc(name) + '</b>' + (r.side ? ', with your ' + esc(MODES[r.side].label.toLowerCase()) + ' strength' : '') + '.';
     paintPbScripts(r, tp);
@@ -3889,12 +3924,12 @@
       : [['check', '$47 one-off'], ['bolt', 'Launch price'], ['lock', 'Your answers stay private'], ['refresh', 'Made for your type']])
       .map(f => '<li>' + PB_IC[f[0]] + esc(f[1]) + '</li>').join('');
     $('#pbBack').textContent = r ? '← Your free result' : '← Creator Archetype Quiz';
-    $('#pbHead').innerHTML = r ? 'Your result says who you are. <span>Your Playbook shows you what to do with it.</span>'
-      : 'Find out what kind of creator you are. <span>Then get the plan made for it.</span>';
+    $('#pbHead').innerHTML = r ? 'You know your type. <span>Now get the day-by-day plan.</span>'
+      : 'The Creator Archetype Playbook. <span>30 days of lessons and scripts for your creator type.</span>';
     paintPbBtn();
   }
   function paintPbScripts(r, tp) {
-    $('#pbScripts').textContent = '30 post ideas with ready-to-film hooks, written for ' + (r ? r.a.name : 'your type') + (tp ? ' and for ' + tp : ' and your topic') + '.';
+    $('#pbScripts').textContent = '30 post ideas, each with a hook, a script and how to film it, written for ' + (r ? r.a.name : 'your type') + (tp ? ' and for ' + tp : ' and your topic') + '.';
   }
   function paintPbBtn() {
     const b = $('#pbBtn');
@@ -3955,6 +3990,10 @@
     show('s-playbook');
     try { if (push) history.pushState({ pb: 1 }, '', pbUrl()); else history.replaceState(null, '', pbUrl()); } catch (_) {}
   }
+  document.querySelectorAll('.js-pb').forEach(a => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); openPlaybook(true);
+  }));
   $('#pbCard').addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let people open it in a new tab
     e.preventDefault(); openPlaybook(true);
